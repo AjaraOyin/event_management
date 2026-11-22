@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body style="margin:0;padding:24px;background:#f5f5f7;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#18181b">
+    <table role="presentation" width="100%" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px">
+      <tr><td>
+        <h1 style="margin:0 0 8px;font-size:22px">Sign in to Gather</h1>
+        <p style="margin:0 0 24px;color:#52525b">Click the button below to sign in. This link expires in 1 hour.</p>
+        <p style="margin:0 0 24px"><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#4F46E5;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600">Sign in / Se connecter</a></p>
+        <p style="margin:0 0 4px;color:#52525b">Or enter this code: <strong style="font-size:18px;letter-spacing:2px">{{ .Token }}</strong></p>
+        <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0">
+        <h2 style="margin:0 0 8px;font-size:18px">Connexion à Gather</h2>
+        <p style="margin:0 0 8px;color:#52525b">Cliquez sur le bouton ci-dessus pour vous connecter. Ce lien expire dans 1 heure. Ou saisissez ce code : <strong>{{ .Token }}</strong></p>
+        <p style="margin:24px 0 0;font-size:12px;color:#a1a1aa">If you didn't ask for this, you can ignore this email. / Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>
+      </td></tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Gather",
+    "description": "Découvrez des événements, inscrivez-vous en un clic et enregistrez votre présence avec un code QR."
+  },
+  "nav": {
+    "home": "Accueil",
+    "dashboard": "Tableau de bord",
+    "myEvents": "Mes événements",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "skipToContent": "Aller au contenu",
+    "language": "Langue",
+    "account": "Compte"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "home": {
+    "eyebrow": "Les événements, en toute simplicité",
+    "title": "Tous les événements de votre communauté, au même endroit",
+    "subtitle": "Découvrez ce qui arrive, inscrivez-vous en quelques secondes et enregistrez votre présence avec un code QR. Choisissez votre organisation pour commencer.",
+    "orgsHeading": "Organisations",
+    "viewEvents": "Voir les événements",
+    "emptyTitle": "Aucune organisation pour l'instant",
+    "emptyBody": "Dès qu'une organisation sera configurée, ses événements apparaîtront ici."
+  },
+  "org": {
+    "upcoming": "Événements à venir",
+    "groups": "Groupes",
+    "noEventsTitle": "Rien de prévu pour le moment",
+    "noEventsBody": "Les nouveaux événements apparaîtront ici dès leur publication. Revenez bientôt !",
+    "notFound": "Organisation introuvable."
+  },
+  "event": {
+    "spotsLeft": "{count, plural, =0 {Complet} one {# place restante} other {# places restantes}}",
+    "online": "En ligne",
+    "inPerson": "En présentiel",
+    "hybrid": "Hybride"
+  },
+  "login": {
+    "title": "Connexion à Gather",
+    "subtitle": "Nous vous envoyons un lien de connexion sécurisé par e-mail. Aucun mot de passe requis.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "sendLink": "Recevoir un lien de connexion",
+    "sending": "Envoi…",
+    "orDivider": "ou",
+    "google": "Continuer avec Google",
+    "checkInboxTitle": "Consultez votre boîte de réception",
+    "checkInboxBody": "Nous avons envoyé un lien de connexion à {email}. Cliquez dessus ou saisissez ci-dessous le code à 6 chiffres reçu par e-mail.",
+    "codeLabel": "Code à 6 chiffres",
+    "verify": "Se connecter",
+    "verifying": "Vérification…",
+    "useDifferentEmail": "Utiliser une autre adresse",
+    "resend": "Envoyer un nouveau lien",
+    "devHint": "Développement local : les e-mails sont interceptés par Mailpit sur {url}",
+    "errors": {
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+      "invalidCode": "Ce code est invalide ou a expiré. Réessayez ou demandez un nouveau lien.",
+      "linkExpired": "Ce lien de connexion est invalide ou a expiré. Demandez-en un nouveau ci-dessous.",
+      "rateLimited": "Trop de tentatives. Patientez une minute puis réessayez.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bon retour, {name}",
+    "yourOrgs": "Vos organisations",
+    "role": {
+      "admin": "Administrateur",
+      "moderator": "Modérateur"
+    },
+    "stats": {
+      "upcoming": "Événements à venir",
+      "ongoing": "En cours",
+      "past": "Événements passés"
+    },
+    "notStaffTitle": "Vous ne gérez encore aucun événement",
+    "notStaffBody": "Si vous animez un club ou un groupe, demandez à l'administrateur de votre organisation de vous inviter. En attendant, vous pouvez parcourir les événements et retrouver vos billets dans Mes événements.",
+    "browseEvents": "Parcourir les événements",
+    "platformAdmin": "Propriétaire de la plateforme"
+  },
+  "me": {
+    "title": "Mes événements",
+    "emptyTitle": "Aucun billet pour l'instant",
+    "emptyBody": "Lorsque vous vous inscrivez à un événement, votre billet et son code QR apparaissent ici."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  }
+}

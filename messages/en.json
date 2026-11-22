@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Gather",
+    "description": "Discover events, register in one tap, and check in with a QR code."
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "myEvents": "My events",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "account": "Account"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "home": {
+    "eyebrow": "Events, made simple",
+    "title": "Every event in your community, in one place",
+    "subtitle": "Browse what's coming up, register in seconds and check in with a QR code. Pick your organization to get started.",
+    "orgsHeading": "Organizations",
+    "viewEvents": "View events",
+    "emptyTitle": "No organizations yet",
+    "emptyBody": "Once an organization is set up, its events will show up here."
+  },
+  "org": {
+    "upcoming": "Upcoming events",
+    "groups": "Groups",
+    "noEventsTitle": "Nothing planned just yet",
+    "noEventsBody": "New events will show up here as soon as they're published. Check back soon!",
+    "notFound": "We couldn't find that organization."
+  },
+  "event": {
+    "spotsLeft": "{count, plural, =0 {Full} one {# spot left} other {# spots left}}",
+    "online": "Online",
+    "inPerson": "In person",
+    "hybrid": "Hybrid"
+  },
+  "login": {
+    "title": "Sign in to Gather",
+    "subtitle": "We'll email you a secure sign-in link. No password needed.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "sendLink": "Email me a sign-in link",
+    "sending": "Sending…",
+    "orDivider": "or",
+    "google": "Continue with Google",
+    "checkInboxTitle": "Check your inbox",
+    "checkInboxBody": "We sent a sign-in link to {email}. Click it, or type the 6-digit code from the email below.",
+    "codeLabel": "6-digit code",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "useDifferentEmail": "Use a different email",
+    "resend": "Send a new link",
+    "devHint": "Local development: emails are caught by Mailpit at {url}",
+    "errors": {
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidCode": "That code is invalid or has expired. Try again or request a new link.",
+      "linkExpired": "That sign-in link is invalid or has expired. Request a new one below.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}",
+    "yourOrgs": "Your organizations",
+    "role": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "stats": {
+      "upcoming": "Upcoming events",
+      "ongoing": "Happening now",
+      "past": "Past events"
+    },
+    "notStaffTitle": "You don't manage any events yet",
+    "notStaffBody": "If you run a club or group, ask your organization's admin to send you an invite. Meanwhile, you can browse events and find your tickets in My events.",
+    "browseEvents": "Browse events",
+    "platformAdmin": "Platform owner"
+  },
+  "me": {
+    "title": "My events",
+    "emptyTitle": "No tickets yet",
+    "emptyBody": "When you register for an event, your ticket and QR code will appear here."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "back": "Back to home"
+  }
+}
