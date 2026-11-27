@@ -64,9 +64,3 @@ export async function verifyEmailCode(input: { email: string; code: string; next
   await syncLocaleAfterSignIn(supabase, data.user.id);
   redirect(safeNextPath(parsed.data.next));
 }
-
-export async function signOut() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
-  redirect("/");
-}

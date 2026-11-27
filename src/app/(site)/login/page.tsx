@@ -32,6 +32,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <LoginForm
           next={next}
           initialError={params.error === "link" ? "linkExpired" : null}
+          defaultEmail={typeof params.email === "string" ? params.email.slice(0, 254) : ""}
           googleEnabled={publicEnv.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true"}
         />
         {isDev ? (

@@ -30,7 +30,7 @@ Fill `.env.local`:
 
 ### Signing in locally
 
-Every email sent by the local stack (magic links included) is caught by **Mailpit** at <http://127.0.0.1:54324>. Nothing reaches a real inbox. Seeded accounts:
+Every email sent locally is caught by **Mailpit** at <http://127.0.0.1:54324>: magic links, and app emails such as moderator invites (`EMAIL_PROVIDER=mailpit`). Nothing reaches a real inbox. Seeded accounts:
 
 | Role | Email |
 |---|---|
@@ -38,7 +38,19 @@ Every email sent by the local stack (magic links included) is caught by **Mailpi
 | Moderators | `robotics.president@…`, `debate.president@…` (2 clubs), `startup.president@…` |
 | Participants | `student01@demo.example.test` … `student40@…` |
 
-To make yourself the platform owner: sign in once, then run `npm run make-platform-admin -- you@example.com`.
+To make yourself the platform owner: sign in once, then run `npm run make-platform-admin -- you@example.com`. You'll get an **Organizations** page in the dashboard for creating orgs (e.g. CMU Africa) and inviting their first admin.
+
+From a terminal, `scripts/dev-login.sh admin@demo.example.test cookies.txt` signs a seeded user in and saves the session as a curl cookie jar. It's handy for testing pages without a browser.
+
+### Email providers
+
+| `EMAIL_PROVIDER` | Use |
+|---|---|
+| `mailpit` | Local development (default): real-looking emails in the Mailpit inbox |
+| `console` | Prints emails to the terminal |
+| `brevo` | Real delivery (needs `BREVO_API_KEY` + a verified `EMAIL_FROM_ADDRESS`) |
+
+Every email is logged in the `email_outbox` table, which also counts the daily quota (`EMAIL_DAILY_LIMIT`, platform-wide). Over the limit, emails are queued rather than dropped. Real providers never send to reserved test domains like `@demo.example.test`.
 
 ### Google sign-in (optional)
 

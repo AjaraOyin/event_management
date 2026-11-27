@@ -14,10 +14,17 @@ const db = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process
   auth: { persistSession: false },
 });
 
-const { data, error } = await db.from("profiles").update({ is_platform_admin: true }).eq("email", email).select("id");
-if (error) throw error;
-if (!data.length) {
-  console.error(`No profile for ${email}. Sign in once first, then re-run.`);
-  process.exit(1);
+async function main() {
+  const { data, error } = await db.from("profiles").update({ is_platform_admin: true }).eq("email", email).select("id");
+  if (error) throw error;
+  if (!data.length) {
+    console.error(`No profile for ${email}. Sign in once first, then re-run.`);
+    process.exit(1);
+  }
+  console.log(`✔ ${email} is now a platform owner.`);
 }
-console.log(`✔ ${email} is now a platform owner.`);
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

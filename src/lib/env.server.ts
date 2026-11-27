@@ -8,7 +8,7 @@ const schema = z.object({
   TOKEN_SECRET: z.string().min(32, "TOKEN_SECRET must be at least 32 chars"),
   CRON_SECRET: z.string().min(16),
   SINGLE_ORG_SLUG: optional,
-  EMAIL_PROVIDER: z.enum(["brevo", "console"]).default("console"),
+  EMAIL_PROVIDER: z.enum(["brevo", "mailpit", "console"]).default("console"),
   BREVO_API_KEY: optional,
   EMAIL_FROM_ADDRESS: optional,
   EMAIL_FROM_NAME: z.string().default("Gather"),

@@ -82,7 +82,39 @@
     "notStaffTitle": "You don't manage any events yet",
     "notStaffBody": "If you run a club or group, ask your organization's admin to send you an invite. Meanwhile, you can browse events and find your tickets in My events.",
     "browseEvents": "Browse events",
-    "platformAdmin": "Platform owner"
+    "platformAdmin": "Platform owner",
+    "switchOrg": "Switch organization",
+    "statsLabel": "Event counts",
+    "welcomeNew": "Welcome to {org}! You're all set. Your events and tools will appear here.",
+    "setup": {
+      "title": "Get set up",
+      "branding": "Add your logo and brand color",
+      "groups": "Create your {label}",
+      "moderators": "Invite moderators"
+    },
+    "quick": {
+      "invite": "Invite moderators",
+      "groups": "Manage {label}",
+      "settings": "Settings"
+    },
+    "myGroups": "Your {label}",
+    "noMyGroups": "You aren't assigned to any {label} yet. Ask your admin to add you.",
+    "noMyGroupsAdmin": "As an admin you can manage every event. Assign yourself to {label} on the Team page if you also run one.",
+    "nav": {
+      "manage": "Manage",
+      "overview": "Overview",
+      "team": "Team",
+      "settings": "Settings",
+      "platform": "Organizations",
+      "platformSection": "Platform",
+      "toggleSidebar": "Toggle sidebar",
+      "publicPage": "Public page"
+    },
+    "accessDenied": {
+      "title": "Admins only",
+      "body": "This page is only available to your organization's admins.",
+      "back": "Back to overview"
+    }
   },
   "me": {
     "title": "My events",
@@ -93,5 +125,278 @@
     "title": "Page not found",
     "body": "The page you're looking for doesn't exist or has moved.",
     "back": "Back to home"
+  },
+  "errors": {
+    "forbidden": "You don't have permission to do that.",
+    "invalid": "Some information is missing or invalid. Please check the form.",
+    "notFound": "We couldn't find that. It may have been deleted.",
+    "conflict": "That already exists.",
+    "slugTaken": "That URL is already used. Pick another one.",
+    "hasEvents": "This can't be deleted because it has events.",
+    "alreadyMember": "This person is already part of your team.",
+    "alreadyInvited": "This person already has a pending invite. You can resend it from the list.",
+    "quota": "The daily email limit has been reached. Try again tomorrow.",
+    "emailFailed": "Saved, but the email couldn't be sent. Try resending it later.",
+    "lastAdmin": "An organization needs at least one admin.",
+    "generic": "Something went wrong. Please try again.",
+    "invalidEmail": "Please enter a valid email address."
+  },
+  "groups": {
+    "title": "Groups",
+    "description": "The {label} that run events in your organization. Moderators are assigned to them.",
+    "moderatorCount": "{count, plural, =0 {No moderators} one {# moderator} other {# moderators}}",
+    "eventCount": "{count, plural, =0 {No events} one {# event} other {# events}}",
+    "archived": "Archived",
+    "emptyTitle": "No {label} yet",
+    "emptyBody": "Create your first {label} so moderators can start publishing events.",
+    "new": "New {label}",
+    "createTitle": "Create {label}",
+    "editTitle": "Edit {label}",
+    "dialogDescription": "The name and color appear on event cards and flyers.",
+    "fields": {
+      "name": "Name",
+      "slug": "URL name",
+      "slugHelp": "Lowercase letters, numbers and dashes. Used in links.",
+      "description": "Description (optional)",
+      "color": "Color"
+    },
+    "errors": {
+      "name": "Please enter a name (2–120 characters).",
+      "slug": "Use lowercase letters, numbers and dashes only."
+    },
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "create": "Create",
+    "created": "{name} created",
+    "saved": "Changes saved",
+    "edit": "Edit",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete",
+    "archivedToast": "Archived. It's hidden from new events but keeps its history.",
+    "restored": "Restored",
+    "deleted": "{name} deleted",
+    "hasEvents": "It has events, so it can't be deleted. Archive it instead.",
+    "actionsFor": "Actions for {name}",
+    "deleteTitle": "Delete {name}?",
+    "deleteBody": "This can't be undone. Moderator assignments for it will be removed.",
+    "deleteBlocked": "{count, plural, one {It has # event} other {It has # events}}, so deleting it would lose history. Archive it instead: it disappears from new events but its past stays intact.",
+    "archiveInstead": "Archive instead"
+  },
+  "team": {
+    "title": "Team",
+    "description": "Admins and moderators. Moderators can create and manage events for the {label} they're assigned to.",
+    "members": "Members",
+    "you": "(you)",
+    "noGroups": "No {label} assigned",
+    "pendingInvites": "Pending invites ({count})",
+    "expired": "Expired",
+    "expiredOn": "Expired on {date}",
+    "expiresIn": "Expires {when}",
+    "noInvitesTitle": "No pending invites",
+    "noInvitesBody": "Invite moderators one by one, or upload a CSV to invite many at once.",
+    "onlyYou": "You're the only member so far.",
+    "inviteActions": "Actions for invite to {email}",
+    "memberActions": "Actions for {name}",
+    "resend": "Resend invite",
+    "revoke": "Revoke invite",
+    "resent": "New invite sent to {email}",
+    "revoked": "Invite revoked",
+    "assignGroups": "Assign {label}",
+    "assignTitle": "Assign {name}",
+    "assignDescription": "Pick the {label} this person can create events for.",
+    "noGroupsYet": "Create {label} first, then assign them here.",
+    "groupsSaved": "Assignments saved for {name}",
+    "remove": "Remove from team",
+    "removeTitle": "Remove {name}?",
+    "removeDescription": "{count, plural, =0 {They don't own any events. They'll lose access to the dashboard.} one {They own # event. It stays published; choose who takes it over.} other {They own # events. They stay published; choose who takes them over.}}",
+    "newOwner": "New owner of their events",
+    "removeConfirm": "Remove",
+    "removed": "{name} removed{count, plural, =0 {} one {, # event handed over} other {, # events handed over}}",
+    "cancel": "Cancel",
+    "save": "Save",
+    "invite": {
+      "button": "Invite",
+      "title": "Invite to your team",
+      "description": "They'll get an email with a link to join. The link expires in 7 days.",
+      "email": "Email",
+      "name": "Name (optional)",
+      "role": "Role",
+      "roleHelp": {
+        "moderator": "Runs events for their assigned groups",
+        "admin": "Manages everything in the organization"
+      },
+      "emailLanguage": "Email language",
+      "cancel": "Cancel",
+      "send": "Send invite",
+      "sent": "Invite sent to {email}",
+      "queued": "Invite saved. The email will go out as soon as the daily limit resets."
+    },
+    "csv": {
+      "button": "Import CSV",
+      "title": "Invite from a CSV file",
+      "description": "Columns: email, name, group. Repeat an email on several rows to give someone several groups. Up to {max} people per file.",
+      "choose": "Choose a CSV file",
+      "template": "Download template",
+      "format": "Your file preview will appear here. Excel and Google Sheets exports work (comma or semicolon).",
+      "tooBig": "That file is too large (1 MB max).",
+      "tooMany": "Too many people in one file (max {max}). Split it into several files.",
+      "invalidLines": "Skipped lines with an invalid email: {lines}",
+      "summary": "{count, plural, =0 {No one to invite} one {# person will be invited} other {# people will be invited}}",
+      "colEmail": "Email",
+      "colName": "Name",
+      "colGroups": "Groups",
+      "colResult": "Result",
+      "unknownGroup": "No group with this name: it will be ignored",
+      "unknownGroupsNote": "Groups marked with ? don't exist and will be ignored. Create them first if needed.",
+      "send": "{count, plural, one {Send # invite} other {Send # invites}}",
+      "close": "Close",
+      "cancel": "Cancel",
+      "quota": "Not enough email quota left today: {needed} needed, {remaining} remaining. Try a smaller file or wait until tomorrow.",
+      "done": "{count, plural, =0 {No new invites sent} one {# invite sent} other {# invites sent}}",
+      "status": {
+        "invited": "Sent",
+        "emailQueued": "Queued",
+        "alreadyMember": "Already a member",
+        "alreadyInvited": "Already invited",
+        "failed": "Failed"
+      }
+    }
+  },
+  "acceptInvite": {
+    "metaTitle": "Invitation",
+    "title": "Join {org}",
+    "bodyWithInviter": "{inviter} invited you to join as a {role}.",
+    "body": "You've been invited to join as a {role}.",
+    "forEmail": "This invite is for {email}.",
+    "signInToAccept": "Sign in to accept",
+    "accept": "Accept invite",
+    "wrongAccount": "You're signed in as {current}, but this invite is for {invited}.",
+    "switchAccount": "Sign in with the invited email",
+    "notFoundTitle": "Invite not found",
+    "notFoundBody": "This link is invalid. If it was resent, use the newest email.",
+    "revokedTitle": "Invite revoked",
+    "revokedBody": "This invite to {org} was cancelled. Ask an admin for a new one.",
+    "expiredTitle": "Invite expired",
+    "expiredBody": "This invite to {org} has expired. Ask an admin to resend it.",
+    "acceptedTitle": "Invite already accepted",
+    "acceptedMine": "You're already a member of {org}.",
+    "acceptedOther": "This invite has already been used.",
+    "goToDashboard": "Go to dashboard",
+    "errors": {
+      "notFound": "This invite doesn't exist.",
+      "expired": "This invite has expired.",
+      "revoked": "This invite was revoked.",
+      "already_accepted": "This invite has already been used.",
+      "email_mismatch": "This invite is for a different email address.",
+      "generic": "Something went wrong. Please try again.",
+      "forbidden": "Please sign in first."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Branding, language and registration defaults for your organization.",
+    "save": "Save settings",
+    "saved": "Settings saved",
+    "invalidField": "Please check: {field}",
+    "fieldNames": {
+      "name": "Organization name",
+      "primary_color": "Brand color",
+      "timezone": "Time zone",
+      "default_locale": "Default language",
+      "default_registration_mode": "Default registration mode",
+      "allowed_email_domains": "Allowed email domains",
+      "require_event_approval": "Require admin approval before publishing",
+      "is_public": "Public organization page",
+      "group_label_singular": "Group name (singular)",
+      "group_label_plural": "Group name (plural)"
+    },
+    "logoType": "Use a PNG, JPG, WebP or SVG image.",
+    "logoSize": "The logo must be under 2 MB.",
+    "logoSaved": "Logo updated",
+    "logoFailed": "The logo couldn't be uploaded. Please try again.",
+    "branding": {
+      "title": "Branding",
+      "description": "Used on public pages, emails and flyers.",
+      "logo": "Logo",
+      "upload": "Upload logo",
+      "removeLogo": "Remove",
+      "logoHelp": "Square images look best. PNG, JPG, WebP or SVG, up to 2 MB.",
+      "preview": "Preview",
+      "lowContrast": "This color has low contrast with text. Buttons may be hard to read."
+    },
+    "regional": {
+      "title": "Region & language",
+      "description": "Event times are shown in this time zone, with its label."
+    },
+    "groups": {
+      "title": "What do you call your groups?",
+      "description": "Schools often say clubs; companies may say teams or departments.",
+      "singular": "Singular",
+      "plural": "Plural"
+    },
+    "registration": {
+      "title": "Registration defaults",
+      "description": "New events start with this mode. Each event can override it.",
+      "domainsHelp": "Only for members-only events. One per line, e.g. andrew.cmu.edu. Leave empty to allow any email.",
+      "modes": {
+        "members_only": {
+          "title": "Members only (sign-in required)",
+          "body": "Participants sign in with Google or an email link. Best for schools and companies: no fake names, no duplicates."
+        },
+        "email_verified": {
+          "title": "Open, with email verification",
+          "body": "No account needed. People confirm their email with a 6-digit code. Best for public events."
+        },
+        "open": {
+          "title": "Open, no verification",
+          "body": "Fastest sign-up, for informal events. Protected by a CAPTCHA and rate limits."
+        }
+      }
+    },
+    "publishing": {
+      "title": "Publishing",
+      "approvalHelp": "Moderators' events wait for an admin to approve them before they go live.",
+      "publicHelp": "When off, the organization page and its events are hidden from the public list."
+    },
+    "email": {
+      "title": "Email usage today",
+      "description": "The free email plan allows a limited number of emails per day, shared by the whole platform.",
+      "usage": "{sent} of {limit} emails sent",
+      "remaining": "{count} remaining"
+    }
+  },
+  "platform": {
+    "title": "Organizations",
+    "description": "Platform owner tools. Create organizations and invite their first admin.",
+    "orgs": "All organizations ({count})",
+    "stats": "{staff, plural, one {# staff member} other {# staff members}} · {events, plural, one {# event} other {# events}}",
+    "private": "Private",
+    "createTitle": "New organization",
+    "name": "Name",
+    "slug": "Public URL",
+    "timezone": "Time zone",
+    "language": "Default language",
+    "firstAdmin": "First admin's email (optional)",
+    "firstAdminHelp": "They'll get an admin invite. You can also manage the org yourself.",
+    "create": "Create organization",
+    "created": "{name} created",
+    "createdInvited": "{name} created, invite sent to {email}"
+  },
+  "emails": {
+    "invite": {
+      "subject": "You're invited to join {org} on Gather",
+      "greeting": "Hello,",
+      "greetingName": "Hello {name},",
+      "intro": "{inviter} invited you to join {org} as a {role}.",
+      "groups": "You'll manage events for:",
+      "cta": "Accept the invitation",
+      "expires": "This invitation expires in {days} days.",
+      "footer": "If you weren't expecting this, you can ignore this email.",
+      "role": {
+        "admin": "admin",
+        "moderator": "moderator"
+      }
+    }
   }
 }

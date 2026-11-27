@@ -82,7 +82,39 @@
     "notStaffTitle": "Vous ne gérez encore aucun événement",
     "notStaffBody": "Si vous animez un club ou un groupe, demandez à l'administrateur de votre organisation de vous inviter. En attendant, vous pouvez parcourir les événements et retrouver vos billets dans Mes événements.",
     "browseEvents": "Parcourir les événements",
-    "platformAdmin": "Propriétaire de la plateforme"
+    "platformAdmin": "Propriétaire de la plateforme",
+    "switchOrg": "Changer d'organisation",
+    "statsLabel": "Nombre d'événements",
+    "welcomeNew": "Bienvenue dans {org} ! Tout est prêt. Vos événements et outils apparaîtront ici.",
+    "setup": {
+      "title": "Pour bien démarrer",
+      "branding": "Ajoutez votre logo et votre couleur",
+      "groups": "Créez vos {label}",
+      "moderators": "Invitez des modérateurs"
+    },
+    "quick": {
+      "invite": "Inviter des modérateurs",
+      "groups": "Gérer : {label}",
+      "settings": "Paramètres"
+    },
+    "myGroups": "Vos {label}",
+    "noMyGroups": "Vous n'êtes encore assigné à aucun groupe ({label}). Demandez à votre administrateur de vous ajouter.",
+    "noMyGroupsAdmin": "En tant qu'administrateur, vous gérez tous les événements. Si vous animez aussi un groupe ({label}), assignez-vous depuis la page Équipe.",
+    "nav": {
+      "manage": "Gestion",
+      "overview": "Vue d'ensemble",
+      "team": "Équipe",
+      "settings": "Paramètres",
+      "platform": "Organisations",
+      "platformSection": "Plateforme",
+      "toggleSidebar": "Afficher ou masquer le menu",
+      "publicPage": "Page publique"
+    },
+    "accessDenied": {
+      "title": "Réservé aux administrateurs",
+      "body": "Cette page est réservée aux administrateurs de votre organisation.",
+      "back": "Retour à la vue d'ensemble"
+    }
   },
   "me": {
     "title": "Mes événements",
@@ -93,5 +125,278 @@
     "title": "Page introuvable",
     "body": "La page que vous cherchez n'existe pas ou a été déplacée.",
     "back": "Retour à l'accueil"
+  },
+  "errors": {
+    "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
+    "invalid": "Des informations manquent ou sont invalides. Vérifiez le formulaire.",
+    "notFound": "Introuvable. L'élément a peut-être été supprimé.",
+    "conflict": "Cela existe déjà.",
+    "slugTaken": "Cette adresse est déjà utilisée. Choisissez-en une autre.",
+    "hasEvents": "Suppression impossible : des événements y sont liés.",
+    "alreadyMember": "Cette personne fait déjà partie de votre équipe.",
+    "alreadyInvited": "Cette personne a déjà une invitation en attente. Vous pouvez la renvoyer depuis la liste.",
+    "quota": "La limite quotidienne d'e-mails est atteinte. Réessayez demain.",
+    "emailFailed": "Enregistré, mais l'e-mail n'a pas pu être envoyé. Réessayez plus tard.",
+    "lastAdmin": "Une organisation doit avoir au moins un administrateur.",
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
+  },
+  "groups": {
+    "title": "Groupes",
+    "description": "Les {label} qui organisent des événements dans votre organisation. Les modérateurs y sont assignés.",
+    "moderatorCount": "{count, plural, =0 {Aucun modérateur} one {# modérateur} other {# modérateurs}}",
+    "eventCount": "{count, plural, =0 {Aucun événement} one {# événement} other {# événements}}",
+    "archived": "Archivé",
+    "emptyTitle": "Rien pour l'instant ({label})",
+    "emptyBody": "Créez un premier groupe ({label}) pour que les modérateurs puissent publier des événements.",
+    "new": "Nouveau : {label}",
+    "createTitle": "Créer : {label}",
+    "editTitle": "Modifier : {label}",
+    "dialogDescription": "Le nom et la couleur apparaissent sur les cartes d'événements et les affiches.",
+    "fields": {
+      "name": "Nom",
+      "slug": "Nom dans l'adresse",
+      "slugHelp": "Lettres minuscules, chiffres et tirets. Utilisé dans les liens.",
+      "description": "Description (facultatif)",
+      "color": "Couleur"
+    },
+    "errors": {
+      "name": "Saisissez un nom (2 à 120 caractères).",
+      "slug": "Utilisez uniquement des minuscules, des chiffres et des tirets."
+    },
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "create": "Créer",
+    "created": "{name} créé",
+    "saved": "Modifications enregistrées",
+    "edit": "Modifier",
+    "archive": "Archiver",
+    "restore": "Restaurer",
+    "delete": "Supprimer",
+    "archivedToast": "Archivé. Il n'est plus proposé pour les nouveaux événements mais garde son historique.",
+    "restored": "Restauré",
+    "deleted": "{name} supprimé",
+    "hasEvents": "Des événements y sont liés : impossible de le supprimer. Archivez-le plutôt.",
+    "actionsFor": "Actions pour {name}",
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteBody": "Cette action est irréversible. Les assignations de modérateurs seront retirées.",
+    "deleteBlocked": "{count, plural, one {# événement y est lié} other {# événements y sont liés}} : le supprimer effacerait l'historique. Archivez-le plutôt : il disparaît des nouveaux événements et son passé reste intact.",
+    "archiveInstead": "Archiver plutôt"
+  },
+  "team": {
+    "title": "Équipe",
+    "description": "Administrateurs et modérateurs. Les modérateurs créent et gèrent les événements des groupes ({label}) qui leur sont assignés.",
+    "members": "Membres",
+    "you": "(vous)",
+    "noGroups": "Aucun groupe assigné ({label})",
+    "pendingInvites": "Invitations en attente ({count})",
+    "expired": "Expirée",
+    "expiredOn": "Expirée le {date}",
+    "expiresIn": "Expire {when}",
+    "noInvitesTitle": "Aucune invitation en attente",
+    "noInvitesBody": "Invitez des modérateurs un par un, ou importez un fichier CSV pour en inviter plusieurs à la fois.",
+    "onlyYou": "Vous êtes le seul membre pour l'instant.",
+    "inviteActions": "Actions pour l'invitation de {email}",
+    "memberActions": "Actions pour {name}",
+    "resend": "Renvoyer l'invitation",
+    "revoke": "Annuler l'invitation",
+    "resent": "Nouvelle invitation envoyée à {email}",
+    "revoked": "Invitation annulée",
+    "assignGroups": "Assigner : {label}",
+    "assignTitle": "Assigner {name}",
+    "assignDescription": "Choisissez les groupes ({label}) pour lesquels cette personne peut créer des événements.",
+    "noGroupsYet": "Créez d'abord des groupes ({label}), puis assignez-les ici.",
+    "groupsSaved": "Assignations enregistrées pour {name}",
+    "remove": "Retirer de l'équipe",
+    "removeTitle": "Retirer {name} ?",
+    "removeDescription": "{count, plural, =0 {Cette personne ne possède aucun événement. Elle perdra l'accès au tableau de bord.} one {Cette personne possède # événement. Il reste publié ; choisissez qui le reprend.} other {Cette personne possède # événements. Ils restent publiés ; choisissez qui les reprend.}}",
+    "newOwner": "Nouveau responsable de ses événements",
+    "removeConfirm": "Retirer",
+    "removed": "{name} retiré{count, plural, =0 {} one {, # événement transféré} other {, # événements transférés}}",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "invite": {
+      "button": "Inviter",
+      "title": "Inviter dans votre équipe",
+      "description": "La personne recevra un e-mail avec un lien pour rejoindre l'équipe. Le lien expire au bout de 7 jours.",
+      "email": "E-mail",
+      "name": "Nom (facultatif)",
+      "role": "Rôle",
+      "roleHelp": {
+        "moderator": "Gère les événements de ses groupes",
+        "admin": "Gère toute l'organisation"
+      },
+      "emailLanguage": "Langue de l'e-mail",
+      "cancel": "Annuler",
+      "send": "Envoyer l'invitation",
+      "sent": "Invitation envoyée à {email}",
+      "queued": "Invitation enregistrée. L'e-mail partira dès que la limite quotidienne sera réinitialisée."
+    },
+    "csv": {
+      "button": "Importer un CSV",
+      "title": "Inviter depuis un fichier CSV",
+      "description": "Colonnes : email, nom, groupe. Répétez une adresse sur plusieurs lignes pour lui donner plusieurs groupes. Jusqu'à {max} personnes par fichier.",
+      "choose": "Choisir un fichier CSV",
+      "template": "Télécharger le modèle",
+      "format": "L'aperçu de votre fichier apparaîtra ici. Les exports Excel et Google Sheets fonctionnent (virgule ou point-virgule).",
+      "tooBig": "Ce fichier est trop volumineux (1 Mo maximum).",
+      "tooMany": "Trop de personnes dans un seul fichier (maximum {max}). Divisez-le en plusieurs fichiers.",
+      "invalidLines": "Lignes ignorées (e-mail invalide) : {lines}",
+      "summary": "{count, plural, =0 {Personne à inviter} one {# personne sera invitée} other {# personnes seront invitées}}",
+      "colEmail": "E-mail",
+      "colName": "Nom",
+      "colGroups": "Groupes",
+      "colResult": "Résultat",
+      "unknownGroup": "Aucun groupe de ce nom : il sera ignoré",
+      "unknownGroupsNote": "Les groupes marqués d'un ? n'existent pas et seront ignorés. Créez-les d'abord si besoin.",
+      "send": "{count, plural, one {Envoyer # invitation} other {Envoyer # invitations}}",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "quota": "Quota d'e-mails insuffisant aujourd'hui : {needed} nécessaires, {remaining} restants. Essayez un fichier plus petit ou attendez demain.",
+      "done": "{count, plural, =0 {Aucune nouvelle invitation envoyée} one {# invitation envoyée} other {# invitations envoyées}}",
+      "status": {
+        "invited": "Envoyée",
+        "emailQueued": "En file d'attente",
+        "alreadyMember": "Déjà membre",
+        "alreadyInvited": "Déjà invité",
+        "failed": "Échec"
+      }
+    }
+  },
+  "acceptInvite": {
+    "metaTitle": "Invitation",
+    "title": "Rejoindre {org}",
+    "bodyWithInviter": "{inviter} vous invite à rejoindre l'équipe en tant que {role}.",
+    "body": "Vous êtes invité à rejoindre l'équipe en tant que {role}.",
+    "forEmail": "Cette invitation est destinée à {email}.",
+    "signInToAccept": "Se connecter pour accepter",
+    "accept": "Accepter l'invitation",
+    "wrongAccount": "Vous êtes connecté en tant que {current}, mais cette invitation est destinée à {invited}.",
+    "switchAccount": "Se connecter avec l'adresse invitée",
+    "notFoundTitle": "Invitation introuvable",
+    "notFoundBody": "Ce lien n'est pas valide. Si l'invitation a été renvoyée, utilisez le dernier e-mail reçu.",
+    "revokedTitle": "Invitation annulée",
+    "revokedBody": "Cette invitation à {org} a été annulée. Demandez-en une nouvelle à un administrateur.",
+    "expiredTitle": "Invitation expirée",
+    "expiredBody": "Cette invitation à {org} a expiré. Demandez à un administrateur de la renvoyer.",
+    "acceptedTitle": "Invitation déjà acceptée",
+    "acceptedMine": "Vous êtes déjà membre de {org}.",
+    "acceptedOther": "Cette invitation a déjà été utilisée.",
+    "goToDashboard": "Aller au tableau de bord",
+    "errors": {
+      "notFound": "Cette invitation n'existe pas.",
+      "expired": "Cette invitation a expiré.",
+      "revoked": "Cette invitation a été annulée.",
+      "already_accepted": "Cette invitation a déjà été utilisée.",
+      "email_mismatch": "Cette invitation est destinée à une autre adresse e-mail.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer.",
+      "forbidden": "Veuillez d'abord vous connecter."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "description": "Identité visuelle, langue et paramètres d'inscription de votre organisation.",
+    "save": "Enregistrer",
+    "saved": "Paramètres enregistrés",
+    "invalidField": "Veuillez vérifier : {field}",
+    "fieldNames": {
+      "name": "Nom de l'organisation",
+      "primary_color": "Couleur principale",
+      "timezone": "Fuseau horaire",
+      "default_locale": "Langue par défaut",
+      "default_registration_mode": "Mode d'inscription par défaut",
+      "allowed_email_domains": "Domaines e-mail autorisés",
+      "require_event_approval": "Validation par un administrateur avant publication",
+      "is_public": "Page publique de l'organisation",
+      "group_label_singular": "Nom des groupes (singulier)",
+      "group_label_plural": "Nom des groupes (pluriel)"
+    },
+    "logoType": "Utilisez une image PNG, JPG, WebP ou SVG.",
+    "logoSize": "Le logo doit faire moins de 2 Mo.",
+    "logoSaved": "Logo mis à jour",
+    "logoFailed": "Le logo n'a pas pu être envoyé. Veuillez réessayer.",
+    "branding": {
+      "title": "Identité visuelle",
+      "description": "Utilisée sur les pages publiques, les e-mails et les affiches.",
+      "logo": "Logo",
+      "upload": "Envoyer un logo",
+      "removeLogo": "Retirer",
+      "logoHelp": "Les images carrées rendent le mieux. PNG, JPG, WebP ou SVG, jusqu'à 2 Mo.",
+      "preview": "Aperçu",
+      "lowContrast": "Cette couleur offre peu de contraste avec le texte. Les boutons risquent d'être peu lisibles."
+    },
+    "regional": {
+      "title": "Région et langue",
+      "description": "Les horaires des événements s'affichent dans ce fuseau horaire, avec son indication."
+    },
+    "groups": {
+      "title": "Comment appelez-vous vos groupes ?",
+      "description": "Les écoles parlent souvent de clubs ; les entreprises d'équipes ou de services.",
+      "singular": "Singulier",
+      "plural": "Pluriel"
+    },
+    "registration": {
+      "title": "Inscriptions par défaut",
+      "description": "Les nouveaux événements démarrent avec ce mode. Chaque événement peut le modifier.",
+      "domainsHelp": "Uniquement pour les événements réservés aux membres. Un domaine par ligne, par ex. andrew.cmu.edu. Laissez vide pour accepter toute adresse.",
+      "modes": {
+        "members_only": {
+          "title": "Réservé aux membres (connexion requise)",
+          "body": "Les participants se connectent avec Google ou un lien par e-mail. Idéal pour les écoles et entreprises : pas de faux noms, pas de doublons."
+        },
+        "email_verified": {
+          "title": "Ouvert, avec vérification de l'e-mail",
+          "body": "Aucun compte requis. Les participants confirment leur e-mail avec un code à 6 chiffres. Idéal pour les événements publics."
+        },
+        "open": {
+          "title": "Ouvert, sans vérification",
+          "body": "Inscription la plus rapide, pour les événements informels. Protégé par un CAPTCHA et une limitation du nombre de requêtes."
+        }
+      }
+    },
+    "publishing": {
+      "title": "Publication",
+      "approvalHelp": "Les événements des modérateurs attendent la validation d'un administrateur avant d'être publiés.",
+      "publicHelp": "Désactivé, la page de l'organisation et ses événements n'apparaissent plus dans la liste publique."
+    },
+    "email": {
+      "title": "E-mails envoyés aujourd'hui",
+      "description": "L'offre gratuite autorise un nombre limité d'e-mails par jour, partagé par toute la plateforme.",
+      "usage": "{sent} e-mails envoyés sur {limit}",
+      "remaining": "{count} restants"
+    }
+  },
+  "platform": {
+    "title": "Organisations",
+    "description": "Outils du propriétaire de la plateforme. Créez des organisations et invitez leur premier administrateur.",
+    "orgs": "Toutes les organisations ({count})",
+    "stats": "{staff, plural, one {# membre d'équipe} other {# membres d'équipe}} · {events, plural, one {# événement} other {# événements}}",
+    "private": "Privée",
+    "createTitle": "Nouvelle organisation",
+    "name": "Nom",
+    "slug": "Adresse publique",
+    "timezone": "Fuseau horaire",
+    "language": "Langue par défaut",
+    "firstAdmin": "E-mail du premier administrateur (facultatif)",
+    "firstAdminHelp": "Cette personne recevra une invitation d'administrateur. Vous pouvez aussi gérer l'organisation vous-même.",
+    "create": "Créer l'organisation",
+    "created": "{name} créée",
+    "createdInvited": "{name} créée, invitation envoyée à {email}"
+  },
+  "emails": {
+    "invite": {
+      "subject": "Vous êtes invité à rejoindre {org} sur Gather",
+      "greeting": "Bonjour,",
+      "greetingName": "Bonjour {name},",
+      "intro": "{inviter} vous invite à rejoindre {org} en tant que {role}.",
+      "groups": "Vous gérerez les événements de :",
+      "cta": "Accepter l'invitation",
+      "expires": "Cette invitation expire dans {days} jours.",
+      "footer": "Si vous n'attendiez pas cet e-mail, vous pouvez l'ignorer.",
+      "role": {
+        "admin": "administrateur",
+        "moderator": "modérateur"
+      }
+    }
   }
 }

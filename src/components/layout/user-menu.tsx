@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { signOut } from "@/app/login/actions";
+import { signOut } from "@/lib/auth/actions";
 
 type Props = {
   name: string;

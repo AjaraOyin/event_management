@@ -18,17 +18,18 @@ type Props = {
   next: string;
   initialError: "linkExpired" | null;
   googleEnabled: boolean;
+  defaultEmail?: string;
 };
 
 const emailForm = z.object({ email: z.email() });
 
-export function LoginForm({ next, initialError, googleEnabled }: Props) {
+export function LoginForm({ next, initialError, googleEnabled, defaultEmail = "" }: Props) {
   const t = useTranslations("login");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [pending, startTransition] = useTransition();
 
-  const form = useForm<z.infer<typeof emailForm>>({ resolver: zodResolver(emailForm), defaultValues: { email: "" } });
+  const form = useForm<z.infer<typeof emailForm>>({ resolver: zodResolver(emailForm), defaultValues: { email: defaultEmail } });
 
   const showError = (code: LoginErrorCode) => toast.error(t(`errors.${code}`));
 

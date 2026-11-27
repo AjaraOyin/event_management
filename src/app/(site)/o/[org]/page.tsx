@@ -6,6 +6,7 @@ import { OrgAvatar } from "@/components/org-avatar";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/server";
 import { dateBadge, formatEventStart, timeZoneLabel } from "@/lib/dates";
+import { brandStyle } from "@/lib/brand";
 
 // Phase 1: simple list so seeded data is visible. Phase 4 replaces this with
 // the full landing page (cards, cover images, filters, search).
@@ -35,7 +36,7 @@ export default async function OrgPage({ params }: PageProps<"/o/[org]">) {
   ]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6" style={brandStyle(org.primary_color)}>
       <section className="flex items-center gap-4 py-10">
         <OrgAvatar name={org.name} logoUrl={org.logo_url} color={org.primary_color} className="size-14" />
         <div>

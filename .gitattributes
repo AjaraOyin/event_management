@@ -1,0 +1,5 @@
+# Keep LF everywhere (shell scripts break with CRLF; avoids noisy diffs on Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
