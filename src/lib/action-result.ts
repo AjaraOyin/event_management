@@ -5,7 +5,8 @@
  */
 export type ActionError =
   | "forbidden" | "invalid" | "notFound" | "conflict" | "slugTaken" | "hasEvents"
-  | "alreadyMember" | "alreadyInvited" | "quota" | "emailFailed" | "lastAdmin" | "generic";
+  | "alreadyMember" | "alreadyInvited" | "quota" | "emailFailed" | "lastAdmin" | "hasRegistrations"
+  | "rateLimited" | "captcha" | "generic";
 
 export type ActionResult<T = undefined> =
   | { ok: true; data: T }

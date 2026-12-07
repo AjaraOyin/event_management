@@ -108,7 +108,8 @@
       "platform": "Organizations",
       "platformSection": "Platform",
       "toggleSidebar": "Toggle sidebar",
-      "publicPage": "Public page"
+      "publicPage": "Public page",
+      "events": "Events"
     },
     "accessDenied": {
       "title": "Admins only",
@@ -139,7 +140,10 @@
     "emailFailed": "Saved, but the email couldn't be sent. Try resending it later.",
     "lastAdmin": "An organization needs at least one admin.",
     "generic": "Something went wrong. Please try again.",
-    "invalidEmail": "Please enter a valid email address."
+    "invalidEmail": "Please enter a valid email address.",
+    "hasRegistrations": "People have already registered. Cancel the event instead, so they're notified.",
+    "rateLimited": "Too many attempts. Please wait a minute and try again.",
+    "captcha": "Please complete the security check and try again."
   },
   "groups": {
     "title": "Groups",
@@ -397,6 +401,297 @@
         "admin": "admin",
         "moderator": "moderator"
       }
+    },
+    "common": {
+      "greeting": "Hello,",
+      "greetingName": "Hello {name},",
+      "when": "When:",
+      "where": "Where:",
+      "footer": "You're receiving this because you registered for an event by {org} on Gather."
+    },
+    "notice": {
+      "cancelled": {
+        "subject": "Cancelled: {event}",
+        "body": "Unfortunately, {event} has been cancelled.",
+        "reason": "Message from the organizers:",
+        "cta": "View event"
+      },
+      "updated": {
+        "subject": "Updated: {event}",
+        "body": "The date, time or place of {event} has changed. Here are the new details.",
+        "cta": "View your ticket"
+      }
+    }
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied!"
+  },
+  "editor": {
+    "toolbar": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "heading": "Heading",
+    "bulletList": "Bulleted list",
+    "orderedList": "Numbered list",
+    "quote": "Quote",
+    "link": "Link",
+    "linkPrompt": "Link address (leave empty to remove the link)",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "eventStatus": {
+    "draft": "Draft",
+    "pending_approval": "Awaiting approval",
+    "published": "Published",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "registrationStatus": {
+    "pending_verification": "Unverified",
+    "confirmed": "Confirmed",
+    "waitlisted": "Waitlisted",
+    "cancelled": "Cancelled"
+  },
+  "events": {
+    "title": "Events",
+    "descriptionAdmin": "Every event in your organization.",
+    "descriptionModerator": "Events you created or help run.",
+    "new": "New event",
+    "tabsLabel": "Event timing",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "ongoing": "Ongoing",
+      "past": "Past"
+    },
+    "createdBy": "Created by {name} {when}",
+    "editedBy": "edited by {name} {when}",
+    "someone": "someone",
+    "waitlisted": "+{count} waitlisted",
+    "empty": {
+      "upcoming": {
+        "title": "No upcoming events",
+        "body": "Create an event: save it as a draft, then publish when it's ready."
+      },
+      "ongoing": {
+        "title": "Nothing happening right now",
+        "body": "Events appear here while they're in progress."
+      },
+      "past": {
+        "title": "No past events yet",
+        "body": "Finished events will be archived here with their attendance."
+      }
+    }
+  },
+  "eventForm": {
+    "newTitle": "New event",
+    "newDescription": "Save as a draft anytime. Nothing is public until you publish.",
+    "editTitle": "Edit event",
+    "noGroupsTitle": "No group to create events for",
+    "noGroupsAdmin": "Create a {label} first, then come back to create its events.",
+    "noGroupsModerator": "You aren't assigned to any {label} yet. Ask your admin to add you.",
+    "createGroup": "Create a {label}",
+    "sections": {
+      "basics": "Basics",
+      "description": "Description",
+      "when": "Date & time",
+      "where": "Location",
+      "registration": "Registration",
+      "questions": "Registration questions",
+      "checkin": "Check-in",
+      "contact": "Contact person"
+    },
+    "fields": {
+      "title": "Title",
+      "group": "Organized by",
+      "category": "Category",
+      "tags": "Tags",
+      "cover": "Cover image",
+      "writtenIn": "Written in",
+      "description": "Description",
+      "starts": "Starts",
+      "ends": "Ends",
+      "timezone": "Time zone",
+      "venue": "Venue",
+      "address": "Address",
+      "onlineUrl": "Online link",
+      "capacity": "Capacity",
+      "waitlist": "Waitlist when full",
+      "opens": "Registration opens",
+      "deadline": "Registration deadline",
+      "checkinMethod": "Check-in method",
+      "checkinOpens": "Check-in opens (minutes before start)",
+      "walkIns": "Allow walk-ins",
+      "contactName": "Name",
+      "contactEmail": "Email"
+    },
+    "placeholders": {
+      "title": "e.g. Intro to Robotics Workshop",
+      "group": "Choose…",
+      "description": "What will happen? Who is it for? What should people bring?",
+      "venue": "e.g. Main Auditorium",
+      "unlimited": "Unlimited"
+    },
+    "help": {
+      "category": "One word that describes the event type.",
+      "tags": "Press Enter after each tag. Up to 10.",
+      "timezone": "Times are shown to everyone in this time zone, with its label.",
+      "address": "Shown with a map link.",
+      "onlineUrl": "Only shared with registered people (in their confirmation email and ticket).",
+      "unlimited": "Leave empty for no limit.",
+      "waitlist": "When the event is full, new people join a waitlist and are moved in automatically if someone cancels.",
+      "optional": "Optional",
+      "questions": "Extra questions people answer when registering. Answers appear in your exports.",
+      "domains": "Only emails from your organization's allowed domains can register (Settings).",
+      "walkIns": "People who didn't register can register and check in at the venue in one step.",
+      "contact": "Shown on the event page so people can ask questions.",
+      "notifyOnChange": "People have registered: if you change the date, time or place, they'll be emailed automatically."
+    },
+    "location": {
+      "in_person": "In person",
+      "online": "Online",
+      "hybrid": "Hybrid"
+    },
+    "modes": {
+      "members_only": {
+        "title": "Members only",
+        "body": "Sign-in required (Google or email link)."
+      },
+      "email_verified": {
+        "title": "Open, email verified",
+        "body": "No account; people confirm their email with a code."
+      },
+      "open": {
+        "title": "Open",
+        "body": "Name and email only. Fastest, protected by a CAPTCHA."
+      }
+    },
+    "checkin": {
+      "ticket": "Personal ticket QR (most secure)",
+      "venue": "Venue QR (self check-in)",
+      "both": "Both"
+    },
+    "translation": {
+      "add": "Add a version in {language}",
+      "title": "Version in {language}",
+      "description": "Translated description",
+      "remove": "Remove"
+    },
+    "cover": {
+      "add": "Add a cover image",
+      "help": "Landscape photos look best. We'll resize it for you.",
+      "replace": "Replace",
+      "remove": "Remove image",
+      "uploading": "Uploading…",
+      "notImage": "Please choose an image file.",
+      "tooBig": "That image is too large (15 MB max).",
+      "failed": "The image couldn't be uploaded. Please try again."
+    },
+    "questions": {
+      "legend": "Question {n}",
+      "label": "Question",
+      "labelPlaceholder": "e.g. Dietary restrictions?",
+      "type": "Answer type",
+      "required": "Required",
+      "options": "Choices",
+      "optionsHelp": "One per line.",
+      "help": "Help text (optional)",
+      "add": "Add a question",
+      "up": "Move up",
+      "down": "Move down",
+      "delete": "Delete question",
+      "types": {
+        "short_text": "Short text",
+        "long_text": "Long text",
+        "single_choice": "Single choice",
+        "multiple_choice": "Multiple choice",
+        "checkbox": "Checkbox (yes/no)",
+        "number": "Number"
+      }
+    },
+    "errors": {
+      "required": "This field is required.",
+      "invalid": "Please check this field.",
+      "endBeforeStart": "The end must be after the start.",
+      "deadlineAfterEnd": "The deadline must be before the event ends.",
+      "opensAfterDeadline": "Registration must open before the deadline.",
+      "minOptions": "Add at least two choices."
+    },
+    "removeTag": "Remove tag {tag}",
+    "tagsPlaceholder": "e.g. robotics, beginner",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "saveDraft": "Save draft",
+    "publish": "Publish",
+    "submitForApproval": "Submit for approval",
+    "saved": "Changes saved",
+    "draftSaved": "Draft saved",
+    "published": "Event published!",
+    "submittedForApproval": "Submitted. An admin will review it.",
+    "fixErrors": "Some fields need your attention."
+  },
+  "eventPage": {
+    "edit": "Edit",
+    "viewPublic": "Public page",
+    "moreActions": "More actions",
+    "publish": "Publish",
+    "approve": "Approve & publish",
+    "submitForApproval": "Submit for approval",
+    "publishedToast": "Event published!",
+    "approved": "Approved and published",
+    "submitted": "Submitted for approval",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created as a draft. Review the dates.",
+    "unpublish": "Back to draft",
+    "unpublished": "Moved back to draft",
+    "cancelEvent": "Cancel event",
+    "cancelTitle": "Cancel this event?",
+    "cancelBody": "The event page will show it as cancelled. This can't be undone.",
+    "cancelBodyNotify": "Everyone who registered will be emailed. The event page will show it as cancelled. This can't be undone.",
+    "cancelReason": "Message to attendees (optional)",
+    "cancelConfirm": "Cancel event",
+    "cancelledToast": "Event cancelled",
+    "keep": "Keep",
+    "delete": "Delete",
+    "deleteTitle": "Delete this event?",
+    "deleteBody": "It will be removed permanently.",
+    "deleted": "Event deleted",
+    "pendingAdmin": "This event is waiting for your approval. Review it and approve to publish.",
+    "pendingModerator": "Submitted. An admin needs to approve this event before it goes live.",
+    "cancelledBanner": "This event was cancelled.",
+    "createdBy": "Created by {name} on {when}",
+    "editedBy": "last edited by {name} {when}",
+    "ownedBy": "owner: {name}",
+    "someone": "someone",
+    "statsLabel": "Registration numbers",
+    "stats": {
+      "registered": "Registered",
+      "waitlist": "Waitlist",
+      "checkedIn": "Checked in"
+    },
+    "details": "Details",
+    "deadline": "closes {when}",
+    "questionCount": "{count, plural, =0 {No extra questions} one {# question} other {# questions}}",
+    "qr": {
+      "title": "Registration QR code",
+      "description": "Print it or share it: it opens the event page where people register.",
+      "notPublic": "Works once the event is published.",
+      "alt": "QR code linking to {url}"
+    },
+    "comods": {
+      "title": "Co-moderators",
+      "description": "Give another team member access to this event only (e.g. to help at check-in).",
+      "choose": "Choose a team member",
+      "add": "Add",
+      "added": "Co-moderator added",
+      "removed": "Co-moderator removed",
+      "remove": "Remove {name}"
+    },
+    "recent": {
+      "title": "Latest registrations",
+      "total": "{count} total",
+      "empty": "No registrations yet."
     }
   }
 }

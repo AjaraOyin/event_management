@@ -108,7 +108,8 @@
       "platform": "Organisations",
       "platformSection": "Plateforme",
       "toggleSidebar": "Afficher ou masquer le menu",
-      "publicPage": "Page publique"
+      "publicPage": "Page publique",
+      "events": "Événements"
     },
     "accessDenied": {
       "title": "Réservé aux administrateurs",
@@ -139,7 +140,10 @@
     "emailFailed": "Enregistré, mais l'e-mail n'a pas pu être envoyé. Réessayez plus tard.",
     "lastAdmin": "Une organisation doit avoir au moins un administrateur.",
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
-    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "hasRegistrations": "Des personnes sont déjà inscrites. Annulez plutôt l'événement pour qu'elles soient prévenues.",
+    "rateLimited": "Trop de tentatives. Patientez une minute puis réessayez.",
+    "captcha": "Veuillez compléter la vérification de sécurité et réessayer."
   },
   "groups": {
     "title": "Groupes",
@@ -397,6 +401,297 @@
         "admin": "administrateur",
         "moderator": "modérateur"
       }
+    },
+    "common": {
+      "greeting": "Bonjour,",
+      "greetingName": "Bonjour {name},",
+      "when": "Quand :",
+      "where": "Où :",
+      "footer": "Vous recevez cet e-mail car vous vous êtes inscrit à un événement de {org} sur Gather."
+    },
+    "notice": {
+      "cancelled": {
+        "subject": "Annulé : {event}",
+        "body": "Malheureusement, {event} a été annulé.",
+        "reason": "Message des organisateurs :",
+        "cta": "Voir l'événement"
+      },
+      "updated": {
+        "subject": "Modifié : {event}",
+        "body": "La date, l'heure ou le lieu de {event} a changé. Voici les nouvelles informations.",
+        "cta": "Voir votre billet"
+      }
+    }
+  },
+  "common": {
+    "copy": "Copier",
+    "copied": "Copié !"
+  },
+  "editor": {
+    "toolbar": "Mise en forme",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "heading": "Titre",
+    "bulletList": "Liste à puces",
+    "orderedList": "Liste numérotée",
+    "quote": "Citation",
+    "link": "Lien",
+    "linkPrompt": "Adresse du lien (laissez vide pour retirer le lien)",
+    "undo": "Annuler",
+    "redo": "Rétablir"
+  },
+  "eventStatus": {
+    "draft": "Brouillon",
+    "pending_approval": "En attente de validation",
+    "published": "Publié",
+    "completed": "Terminé",
+    "cancelled": "Annulé"
+  },
+  "registrationStatus": {
+    "pending_verification": "Non vérifiée",
+    "confirmed": "Confirmée",
+    "waitlisted": "Liste d'attente",
+    "cancelled": "Annulée"
+  },
+  "events": {
+    "title": "Événements",
+    "descriptionAdmin": "Tous les événements de votre organisation.",
+    "descriptionModerator": "Les événements que vous avez créés ou que vous aidez à organiser.",
+    "new": "Nouvel événement",
+    "tabsLabel": "Période",
+    "tabs": {
+      "upcoming": "À venir",
+      "ongoing": "En cours",
+      "past": "Passés"
+    },
+    "createdBy": "Créé par {name} {when}",
+    "editedBy": "modifié par {name} {when}",
+    "someone": "quelqu'un",
+    "waitlisted": "+{count} en liste d'attente",
+    "empty": {
+      "upcoming": {
+        "title": "Aucun événement à venir",
+        "body": "Créez un événement : enregistrez-le en brouillon, puis publiez-le quand il est prêt."
+      },
+      "ongoing": {
+        "title": "Rien en cours pour le moment",
+        "body": "Les événements apparaissent ici pendant leur déroulement."
+      },
+      "past": {
+        "title": "Aucun événement passé",
+        "body": "Les événements terminés seront archivés ici avec leur fréquentation."
+      }
+    }
+  },
+  "eventForm": {
+    "newTitle": "Nouvel événement",
+    "newDescription": "Enregistrez un brouillon à tout moment. Rien n'est public avant la publication.",
+    "editTitle": "Modifier l'événement",
+    "noGroupsTitle": "Aucun groupe pour lequel créer un événement",
+    "noGroupsAdmin": "Créez d'abord un groupe ({label}), puis revenez créer ses événements.",
+    "noGroupsModerator": "Vous n'êtes encore assigné à aucun groupe ({label}). Demandez à votre administrateur de vous ajouter.",
+    "createGroup": "Créer : {label}",
+    "sections": {
+      "basics": "L'essentiel",
+      "description": "Description",
+      "when": "Date et heure",
+      "where": "Lieu",
+      "registration": "Inscriptions",
+      "questions": "Questions d'inscription",
+      "checkin": "Enregistrement des présences",
+      "contact": "Personne à contacter"
+    },
+    "fields": {
+      "title": "Titre",
+      "group": "Organisé par",
+      "category": "Catégorie",
+      "tags": "Mots-clés",
+      "cover": "Image de couverture",
+      "writtenIn": "Rédigé en",
+      "description": "Description",
+      "starts": "Début",
+      "ends": "Fin",
+      "timezone": "Fuseau horaire",
+      "venue": "Lieu",
+      "address": "Adresse",
+      "onlineUrl": "Lien en ligne",
+      "capacity": "Capacité",
+      "waitlist": "Liste d'attente si complet",
+      "opens": "Ouverture des inscriptions",
+      "deadline": "Date limite d'inscription",
+      "checkinMethod": "Mode d'enregistrement",
+      "checkinOpens": "Ouverture de l'enregistrement (minutes avant le début)",
+      "walkIns": "Accepter les participants non inscrits",
+      "contactName": "Nom",
+      "contactEmail": "E-mail"
+    },
+    "placeholders": {
+      "title": "ex. Atelier d'initiation à la robotique",
+      "group": "Choisir…",
+      "description": "Que va-t-il se passer ? Pour qui ? Que faut-il apporter ?",
+      "venue": "ex. Grand amphithéâtre",
+      "unlimited": "Illimitée"
+    },
+    "help": {
+      "category": "Un mot qui décrit le type d'événement.",
+      "tags": "Appuyez sur Entrée après chaque mot-clé. Jusqu'à 10.",
+      "timezone": "Les horaires sont affichés à tous dans ce fuseau horaire, avec son indication.",
+      "address": "Affichée avec un lien vers la carte.",
+      "onlineUrl": "Communiqué uniquement aux inscrits (dans leur e-mail de confirmation et leur billet).",
+      "unlimited": "Laissez vide pour ne pas limiter.",
+      "waitlist": "Une fois l'événement complet, les nouveaux inscrits rejoignent une liste d'attente et passent automatiquement si quelqu'un se désiste.",
+      "optional": "Facultatif",
+      "questions": "Questions supplémentaires posées à l'inscription. Les réponses figurent dans vos exports.",
+      "domains": "Seules les adresses des domaines autorisés de votre organisation peuvent s'inscrire (Paramètres).",
+      "walkIns": "Les personnes non inscrites peuvent s'inscrire et enregistrer leur présence sur place en une seule étape.",
+      "contact": "Affiché sur la page de l'événement pour que l'on puisse poser des questions.",
+      "notifyOnChange": "Des personnes sont inscrites : si vous modifiez la date, l'heure ou le lieu, elles seront prévenues par e-mail automatiquement."
+    },
+    "location": {
+      "in_person": "En présentiel",
+      "online": "En ligne",
+      "hybrid": "Hybride"
+    },
+    "modes": {
+      "members_only": {
+        "title": "Réservé aux membres",
+        "body": "Connexion requise (Google ou lien par e-mail)."
+      },
+      "email_verified": {
+        "title": "Ouvert, e-mail vérifié",
+        "body": "Sans compte ; les participants confirment leur e-mail avec un code."
+      },
+      "open": {
+        "title": "Ouvert",
+        "body": "Nom et e-mail uniquement. Le plus rapide, protégé par un CAPTCHA."
+      }
+    },
+    "checkin": {
+      "ticket": "Billet QR personnel (le plus sûr)",
+      "venue": "QR affiché sur place (auto-enregistrement)",
+      "both": "Les deux"
+    },
+    "translation": {
+      "add": "Ajouter une version en {language}",
+      "title": "Version en {language}",
+      "description": "Description traduite",
+      "remove": "Retirer"
+    },
+    "cover": {
+      "add": "Ajouter une image de couverture",
+      "help": "Les photos au format paysage rendent le mieux. Nous la redimensionnons pour vous.",
+      "replace": "Remplacer",
+      "remove": "Retirer l'image",
+      "uploading": "Envoi…",
+      "notImage": "Veuillez choisir un fichier image.",
+      "tooBig": "Cette image est trop volumineuse (15 Mo maximum).",
+      "failed": "L'image n'a pas pu être envoyée. Veuillez réessayer."
+    },
+    "questions": {
+      "legend": "Question {n}",
+      "label": "Question",
+      "labelPlaceholder": "ex. Restrictions alimentaires ?",
+      "type": "Type de réponse",
+      "required": "Obligatoire",
+      "options": "Choix",
+      "optionsHelp": "Un par ligne.",
+      "help": "Texte d'aide (facultatif)",
+      "add": "Ajouter une question",
+      "up": "Monter",
+      "down": "Descendre",
+      "delete": "Supprimer la question",
+      "types": {
+        "short_text": "Texte court",
+        "long_text": "Texte long",
+        "single_choice": "Choix unique",
+        "multiple_choice": "Choix multiples",
+        "checkbox": "Case à cocher (oui/non)",
+        "number": "Nombre"
+      }
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "invalid": "Veuillez vérifier ce champ.",
+      "endBeforeStart": "La fin doit être postérieure au début.",
+      "deadlineAfterEnd": "La date limite doit précéder la fin de l'événement.",
+      "opensAfterDeadline": "Les inscriptions doivent ouvrir avant la date limite.",
+      "minOptions": "Ajoutez au moins deux choix."
+    },
+    "removeTag": "Retirer le mot-clé {tag}",
+    "tagsPlaceholder": "ex. robotique, débutant",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saveDraft": "Enregistrer le brouillon",
+    "publish": "Publier",
+    "submitForApproval": "Soumettre pour validation",
+    "saved": "Modifications enregistrées",
+    "draftSaved": "Brouillon enregistré",
+    "published": "Événement publié !",
+    "submittedForApproval": "Soumis. Un administrateur va l'examiner.",
+    "fixErrors": "Certains champs nécessitent votre attention."
+  },
+  "eventPage": {
+    "edit": "Modifier",
+    "viewPublic": "Page publique",
+    "moreActions": "Plus d'actions",
+    "publish": "Publier",
+    "approve": "Valider et publier",
+    "submitForApproval": "Soumettre pour validation",
+    "publishedToast": "Événement publié !",
+    "approved": "Validé et publié",
+    "submitted": "Soumis pour validation",
+    "duplicate": "Dupliquer",
+    "duplicated": "Copie créée en brouillon. Vérifiez les dates.",
+    "unpublish": "Repasser en brouillon",
+    "unpublished": "Repassé en brouillon",
+    "cancelEvent": "Annuler l'événement",
+    "cancelTitle": "Annuler cet événement ?",
+    "cancelBody": "La page de l'événement l'indiquera comme annulé. Cette action est irréversible.",
+    "cancelBodyNotify": "Toutes les personnes inscrites seront prévenues par e-mail. La page de l'événement l'indiquera comme annulé. Cette action est irréversible.",
+    "cancelReason": "Message aux participants (facultatif)",
+    "cancelConfirm": "Annuler l'événement",
+    "cancelledToast": "Événement annulé",
+    "keep": "Conserver",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer cet événement ?",
+    "deleteBody": "Il sera supprimé définitivement.",
+    "deleted": "Événement supprimé",
+    "pendingAdmin": "Cet événement attend votre validation. Vérifiez-le et validez-le pour le publier.",
+    "pendingModerator": "Soumis. Un administrateur doit valider cet événement avant sa publication.",
+    "cancelledBanner": "Cet événement a été annulé.",
+    "createdBy": "Créé par {name} le {when}",
+    "editedBy": "dernière modification par {name} {when}",
+    "ownedBy": "responsable : {name}",
+    "someone": "quelqu'un",
+    "statsLabel": "Chiffres des inscriptions",
+    "stats": {
+      "registered": "Inscrits",
+      "waitlist": "Liste d'attente",
+      "checkedIn": "Présents"
+    },
+    "details": "Détails",
+    "deadline": "clôture {when}",
+    "questionCount": "{count, plural, =0 {Aucune question supplémentaire} one {# question} other {# questions}}",
+    "qr": {
+      "title": "QR code d'inscription",
+      "description": "Imprimez-le ou partagez-le : il ouvre la page de l'événement pour s'inscrire.",
+      "notPublic": "Fonctionne une fois l'événement publié.",
+      "alt": "QR code menant à {url}"
+    },
+    "comods": {
+      "title": "Co-modérateurs",
+      "description": "Donnez à un membre de l'équipe l'accès à cet événement uniquement (par ex. pour aider à l'accueil).",
+      "choose": "Choisir un membre de l'équipe",
+      "add": "Ajouter",
+      "added": "Co-modérateur ajouté",
+      "removed": "Co-modérateur retiré",
+      "remove": "Retirer {name}"
+    },
+    "recent": {
+      "title": "Dernières inscriptions",
+      "total": "{count} au total",
+      "empty": "Aucune inscription pour l'instant."
     }
   }
 }

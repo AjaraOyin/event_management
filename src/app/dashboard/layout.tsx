@@ -63,6 +63,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const isAdmin = ctx.role === "admin";
   const items: NavItem[] = [
     { href: "/dashboard", label: nav("overview"), icon: "overview", exact: true },
+    { href: "/dashboard/events", label: nav("events"), icon: "events" },
     ...(isAdmin
       ? ([
           { href: "/dashboard/groups", label: groupLabel(ctx.org, locale), icon: "groups" },

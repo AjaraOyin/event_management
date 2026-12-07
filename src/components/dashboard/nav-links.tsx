@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, LayoutDashboard, Settings, Shapes, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import { Building2, CalendarDays, LayoutDashboard, Settings, Shapes, ShieldCheck, Users, type LucideIcon } from "lucide-react";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
 
-const icons = { overview: LayoutDashboard, groups: Shapes, team: Users, settings: Settings, platform: ShieldCheck, org: Building2 } satisfies Record<string, LucideIcon>;
+const icons = { overview: LayoutDashboard, events: CalendarDays, groups: Shapes, team: Users, settings: Settings, platform: ShieldCheck, org: Building2 } satisfies Record<string, LucideIcon>;
 
 export type NavItem = { href: string; label: string; icon: keyof typeof icons; exact?: boolean };
 
