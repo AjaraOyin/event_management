@@ -2,6 +2,7 @@
 # Dev helper: signs a seeded user in via magic link (Mailpit) and writes a cookie jar.
 #   scripts/dev-login.sh admin@demo.example.test /path/to/cookies.txt
 set -euo pipefail
+export MSYS_NO_PATHCONV=1  # Git Bash: stop rewriting "/dashboard" into a Windows path
 EMAIL="$1"; JAR="$2"; NEXT="${3:-/dashboard}"
 KEY=$(grep '^NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=' .env.local | cut -d= -f2 | tr -d '"')
 M=http://127.0.0.1:54324

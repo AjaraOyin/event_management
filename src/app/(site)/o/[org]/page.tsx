@@ -1,93 +1,93 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, MapPin, Video } from "lucide-react";
+import { ArrowRight, CalendarSearch } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/empty-state";
+import { EventCard } from "@/components/events/event-card";
 import { OrgAvatar } from "@/components/org-avatar";
-import { Badge } from "@/components/ui/badge";
-import { createClient } from "@/lib/supabase/server";
-import { dateBadge, formatEventStart, timeZoneLabel } from "@/lib/dates";
+import { Button } from "@/components/ui/button";
+import { filtersToQuery, hasActiveFilters, parseFilters } from "@/features/public/filters";
+import { filterOptions, getPublicOrg, listUpcoming, PAGE_SIZE } from "@/features/public/queries";
 import { brandStyle } from "@/lib/brand";
+import { groupLabel } from "@/lib/org/context";
+import { FilterBar } from "./filter-bar";
 
-// Phase 1: simple list so seeded data is visible. Phase 4 replaces this with
-// the full landing page (cards, cover images, filters, search).
-export default async function OrgPage({ params }: PageProps<"/o/[org]">) {
+export async function generateMetadata({ params }: PageProps<"/o/[org]">): Promise<Metadata> {
   const { org: slug } = await params;
-  const supabase = await createClient();
-  const t = await getTranslations();
-  const locale = await getLocale();
+  const org = await getPublicOrg(slug);
+  const t = await getTranslations("public.org");
+  if (!org) return { title: t("notFound") };
+  return {
+    title: t("metaTitle", { org: org.name }),
+    description: t("metaDescription", { org: org.name }),
+    openGraph: org.logo_url ? { images: [org.logo_url] } : undefined,
+  };
+}
 
-  const { data: org } = await supabase
-    .from("organizations")
-    .select("id, name, slug, logo_url, primary_color, timezone")
-    .eq("slug", slug)
-    .maybeSingle();
+export default async function OrgLandingPage({ params, searchParams }: PageProps<"/o/[org]">) {
+  const { org: slug } = await params;
+  const org = await getPublicOrg(slug);
   if (!org) notFound();
 
-  const [{ data: groups }, { data: events }] = await Promise.all([
-    supabase.from("groups").select("id, name").eq("org_id", org.id).is("archived_at", null).order("name"),
-    supabase
-      .from("events")
-      .select("id, title, slug, starts_at, timezone, location_type, venue, capacity, confirmed_count, group:groups(name)")
-      .eq("org_id", org.id)
-      .eq("status", "published")
-      .gte("ends_at", new Date().toISOString())
-      .order("starts_at")
-      .limit(24),
-  ]);
+  const filters = parseFilters(await searchParams);
+  const t = await getTranslations("public.org");
+  const locale = await getLocale();
+  const [{ events, total }, options] = await Promise.all([listUpcoming(org, filters), filterOptions(org.id)]);
+  const label = groupLabel(org, locale);
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6" style={brandStyle(org.primary_color)}>
-      <section className="flex items-center gap-4 py-10">
-        <OrgAvatar name={org.name} logoUrl={org.logo_url} color={org.primary_color} className="size-14" />
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">{org.name}</h1>
-          {groups && groups.length > 0 ? (
-            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("org.groups")}>
-              {groups.map((g) => (
-                <li key={g.id}><Badge variant="secondary">{g.name}</Badge></li>
-              ))}
-            </ul>
-          ) : null}
+    <div style={brandStyle(org.primary_color)}>
+      <section className="relative overflow-hidden border-b bg-primary/5">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-primary/20 blur-3xl" />
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 sm:py-14">
+          <OrgAvatar name={org.name} logoUrl={org.logo_url} color={org.primary_color} className="size-16 rounded-2xl text-lg shadow-sm" />
+          <div className="flex-1">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{org.name}</h1>
+            <p className="mt-2 text-muted-foreground">{t("tagline")}</p>
+          </div>
+          <Button asChild variant="outline" className="w-fit">
+            <Link href={`/o/${org.slug}/past`}>{t("pastEvents")} <ArrowRight className="size-4" /></Link>
+          </Button>
         </div>
       </section>
 
-      <h2 className="mb-4 text-xl font-semibold">{t("org.upcoming")}</h2>
-      {events && events.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((e) => {
-            const badge = dateBadge(e.starts_at, e.timezone, locale);
-            const spots = e.capacity ? Math.max(e.capacity - e.confirmed_count, 0) : null;
-            return (
-              <li key={e.id} className="flex gap-4 rounded-2xl border bg-card p-4 shadow-xs">
-                <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-primary/10 py-2 text-primary">
-                  <span className="text-2xl leading-none font-bold">{badge.day}</span>
-                  <span className="text-[11px] font-semibold tracking-wide">{badge.month}</span>
-                </div>
-                <div className="min-w-0 flex-1">
-                  {e.group ? <p className="text-xs font-medium text-muted-foreground">{e.group.name}</p> : null}
-                  <h3 className="truncate font-semibold">{e.title}</h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <CalendarDays className="size-3.5" aria-hidden="true" />
-                    {formatEventStart(e.starts_at, e.timezone, locale)} {timeZoneLabel(e.timezone)}
-                  </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                    {e.location_type === "online" ? (
-                      <><Video className="size-3.5" aria-hidden="true" /> {t("event.online")}</>
-                    ) : (
-                      <><MapPin className="size-3.5" aria-hidden="true" /> {e.venue ?? t("event.inPerson")}</>
-                    )}
-                  </p>
-                  {spots !== null ? (
-                    <p className="mt-2 text-xs font-semibold text-primary">{t("event.spotsLeft", { count: spots })}</p>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <EmptyState icon={CalendarDays} title={t("org.noEventsTitle")} body={t("org.noEventsBody")} />
-      )}
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-20 sm:px-6">
+        <FilterBar filters={filters} groups={options.groups} categories={options.categories} groupsLabel={label} />
+
+        <div className="mt-6 mb-4 flex items-baseline justify-between">
+          <h2 className="text-xl font-semibold">{hasActiveFilters(filters) ? t("results") : t("upcoming")}</h2>
+          <p className="text-sm text-muted-foreground" aria-live="polite">{t("count", { count: total })}</p>
+        </div>
+
+        {events.length ? (
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map((e, i) => (
+              <li key={e.id}><EventCard event={e} priority={i < 3} /></li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            icon={CalendarSearch}
+            title={hasActiveFilters(filters) ? t("noResultsTitle") : t("noEventsTitle")}
+            body={hasActiveFilters(filters) ? t("noResultsBody") : t("noEventsBody")}
+            action={hasActiveFilters(filters) ? <Button asChild variant="outline"><Link href={`/o/${org.slug}`}>{t("clearFilters")}</Link></Button> : undefined}
+          />
+        )}
+
+        {pages > 1 ? (
+          <nav className="mt-10 flex items-center justify-center gap-2" aria-label={t("pagination")}>
+            {filters.page > 1 ? (
+              <Button asChild variant="outline"><Link href={`/o/${org.slug}${filtersToQuery({ ...filters, page: filters.page - 1 })}`}>{t("previous")}</Link></Button>
+            ) : null}
+            <span className="px-3 text-sm text-muted-foreground">{t("pageOf", { page: filters.page, pages })}</span>
+            {filters.page < pages ? (
+              <Button asChild variant="outline"><Link href={`/o/${org.slug}${filtersToQuery({ ...filters, page: filters.page + 1 })}`}>{t("next")}</Link></Button>
+            ) : null}
+          </nav>
+        ) : null}
+      </div>
     </div>
   );
 }

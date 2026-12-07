@@ -693,5 +693,103 @@
       "total": "{count} total",
       "empty": "No registrations yet."
     }
+  },
+  "public": {
+    "card": {
+      "live": "Live now",
+      "online": "Online",
+      "inPerson": "In person",
+      "spotsLeft": "{count, plural, =0 {Full} one {# spot left} other {# spots left}}",
+      "full": "Full",
+      "waitlist": "Full · waitlist open",
+      "open": "Open registration"
+    },
+    "filters": {
+      "label": "Find events",
+      "search": "Search events",
+      "allGroups": "All {label}",
+      "when": "Date",
+      "anyTime": "Any date",
+      "today": "Today",
+      "week": "This week",
+      "month": "This month",
+      "custom": "Pick dates",
+      "from": "From",
+      "to": "To",
+      "format": "Format",
+      "anyFormat": "In person & online",
+      "inPerson": "In person",
+      "online": "Online",
+      "category": "Category",
+      "allCategories": "All categories",
+      "available": "Spots available",
+      "removeTag": "Remove tag filter",
+      "clear": "Clear filters"
+    },
+    "org": {
+      "metaTitle": "Events at {org}",
+      "metaDescription": "Upcoming events at {org}: browse, register and get your ticket.",
+      "notFound": "Organization not found",
+      "tagline": "Upcoming events. Register in seconds and get your ticket by email.",
+      "pastEvents": "Past events",
+      "upcoming": "Upcoming events",
+      "results": "Results",
+      "count": "{count, plural, =0 {No events} one {# event} other {# events}}",
+      "noEventsTitle": "Nothing planned just yet",
+      "noEventsBody": "New events will show up here as soon as they're published. Check back soon!",
+      "noResultsTitle": "No events match",
+      "noResultsBody": "Try another date, remove a filter or search for something else.",
+      "clearFilters": "Clear filters",
+      "pagination": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "past": {
+      "metaTitle": "Past events at {org}",
+      "title": "Past events",
+      "subtitle": "{count, plural, =0 {No past events yet} one {# event} other {# events}} so far.",
+      "emptyTitle": "No past events yet",
+      "emptyBody": "Finished events will be archived here.",
+      "pagination": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "event": {
+      "preview": "Preview: this event isn't public yet. Only organizers can see this page.",
+      "cancelled": "This event has been cancelled.",
+      "translated": "Translated by the organizers.",
+      "keyInfo": "When and where",
+      "timezone": "Times shown in {tz}",
+      "ics": "Add to calendar",
+      "map": "Open in Maps",
+      "onlineLinkAfter": "The link is sent to registered participants.",
+      "about": "About this event",
+      "tags": "Tags",
+      "contact": "Questions? Contact the organizer",
+      "capacity": "{registered} of {capacity} spots taken",
+      "share": {
+        "title": "Share this event",
+        "share": "Share",
+        "email": "Email",
+        "copyLink": "Copy link"
+      }
+    },
+    "register": {
+      "title": "Register",
+      "joinWaitlist": "Join the waitlist",
+      "spotsLeft": "{count, plural, one {Only # spot left} other {# spots left}}",
+      "openToAll": "Free registration.",
+      "fullWaitlist": "This event is full. Join the waitlist and we'll email you if a spot opens up.",
+      "deadline": "Registration closes {when}",
+      "cancelled": "This event was cancelled.",
+      "ended": "This event has ended.",
+      "notPublished": "Registration opens once the event is published.",
+      "notYetOpen": "Registration isn't open yet",
+      "opensAt": "Opens {when}",
+      "closed": "Registration is closed.",
+      "full": "This event is full."
+    }
   }
 }

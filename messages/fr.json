@@ -693,5 +693,103 @@
       "total": "{count} au total",
       "empty": "Aucune inscription pour l'instant."
     }
+  },
+  "public": {
+    "card": {
+      "live": "En direct",
+      "online": "En ligne",
+      "inPerson": "En présentiel",
+      "spotsLeft": "{count, plural, =0 {Complet} one {# place restante} other {# places restantes}}",
+      "full": "Complet",
+      "waitlist": "Complet · liste d'attente ouverte",
+      "open": "Inscriptions ouvertes"
+    },
+    "filters": {
+      "label": "Trouver un événement",
+      "search": "Rechercher un événement",
+      "allGroups": "Tous les {label}",
+      "when": "Date",
+      "anyTime": "Toutes les dates",
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "month": "Ce mois-ci",
+      "custom": "Choisir les dates",
+      "from": "Du",
+      "to": "Au",
+      "format": "Format",
+      "anyFormat": "Présentiel et en ligne",
+      "inPerson": "En présentiel",
+      "online": "En ligne",
+      "category": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "available": "Places disponibles",
+      "removeTag": "Retirer le filtre de mot-clé",
+      "clear": "Effacer les filtres"
+    },
+    "org": {
+      "metaTitle": "Événements de {org}",
+      "metaDescription": "Événements à venir de {org} : parcourez, inscrivez-vous et recevez votre billet.",
+      "notFound": "Organisation introuvable",
+      "tagline": "Événements à venir. Inscrivez-vous en quelques secondes et recevez votre billet par e-mail.",
+      "pastEvents": "Événements passés",
+      "upcoming": "Événements à venir",
+      "results": "Résultats",
+      "count": "{count, plural, =0 {Aucun événement} one {# événement} other {# événements}}",
+      "noEventsTitle": "Rien de prévu pour le moment",
+      "noEventsBody": "Les nouveaux événements apparaîtront ici dès leur publication. Revenez bientôt !",
+      "noResultsTitle": "Aucun événement ne correspond",
+      "noResultsBody": "Essayez une autre date, retirez un filtre ou cherchez autre chose.",
+      "clearFilters": "Effacer les filtres",
+      "pagination": "Pages",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {page} sur {pages}"
+    },
+    "past": {
+      "metaTitle": "Événements passés de {org}",
+      "title": "Événements passés",
+      "subtitle": "{count, plural, =0 {Aucun événement passé} one {# événement} other {# événements}} jusqu'à présent.",
+      "emptyTitle": "Aucun événement passé",
+      "emptyBody": "Les événements terminés seront archivés ici.",
+      "pagination": "Pages",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {page} sur {pages}"
+    },
+    "event": {
+      "preview": "Aperçu : cet événement n'est pas encore public. Seuls les organisateurs voient cette page.",
+      "cancelled": "Cet événement a été annulé.",
+      "translated": "Traduit par les organisateurs.",
+      "keyInfo": "Quand et où",
+      "timezone": "Horaires affichés en {tz}",
+      "ics": "Ajouter au calendrier",
+      "map": "Ouvrir dans Maps",
+      "onlineLinkAfter": "Le lien est envoyé aux participants inscrits.",
+      "about": "À propos de cet événement",
+      "tags": "Mots-clés",
+      "contact": "Une question ? Contactez l'organisateur",
+      "capacity": "{registered} places prises sur {capacity}",
+      "share": {
+        "title": "Partager cet événement",
+        "share": "Partager",
+        "email": "E-mail",
+        "copyLink": "Copier le lien"
+      }
+    },
+    "register": {
+      "title": "S'inscrire",
+      "joinWaitlist": "Rejoindre la liste d'attente",
+      "spotsLeft": "{count, plural, one {Plus que # place} other {# places restantes}}",
+      "openToAll": "Inscription gratuite.",
+      "fullWaitlist": "Cet événement est complet. Rejoignez la liste d'attente : nous vous écrirons si une place se libère.",
+      "deadline": "Inscriptions jusqu'au {when}",
+      "cancelled": "Cet événement a été annulé.",
+      "ended": "Cet événement est terminé.",
+      "notPublished": "Les inscriptions ouvriront une fois l'événement publié.",
+      "notYetOpen": "Les inscriptions ne sont pas encore ouvertes",
+      "opensAt": "Ouverture le {when}",
+      "closed": "Les inscriptions sont closes.",
+      "full": "Cet événement est complet."
+    }
   }
 }

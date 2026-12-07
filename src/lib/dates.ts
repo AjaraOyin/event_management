@@ -38,3 +38,13 @@ export function eventPhase(startsAt: string, endsAt: string, now: Date = new Dat
   if (now <= new Date(endsAt)) return "ongoing";
   return "past";
 }
+
+/** "18:00" in the event timezone */
+export function formatTime(iso: string, timeZone: string) {
+  return format(toZoned(iso, timeZone), "HH:mm");
+}
+
+/** Do two instants fall on the same calendar day in this timezone? */
+export function isSameLocalDay(a: string, b: string, timeZone: string) {
+  return format(toZoned(a, timeZone), "yyyy-MM-dd") === format(toZoned(b, timeZone), "yyyy-MM-dd");
+}
