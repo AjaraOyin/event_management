@@ -6,6 +6,7 @@ export type OutgoingEmail = {
   html: string;
   text: string;
   replyTo?: string | null;
+  attachments?: { filename: string; content: string /* base64 */; contentType: string }[];
 };
 
 export type ProviderResult = { ok: true; providerId: string } | { ok: false; error: string; retryable: boolean };
@@ -49,6 +50,7 @@ export function mailpitProvider(baseUrl = "http://127.0.0.1:54324"): EmailProvid
             Subject: msg.subject,
             HTML: msg.html,
             Text: msg.text,
+            Attachments: msg.attachments?.map((a) => ({ Filename: a.filename, Content: a.content, ContentType: a.contentType })),
           }),
         });
         if (!res.ok) return { ok: false, error: `mailpit ${res.status}`, retryable: true };
@@ -78,6 +80,7 @@ export function brevoProvider(apiKey: string): EmailProvider {
             subject: msg.subject,
             htmlContent: msg.html,
             textContent: msg.text,
+            ...(msg.attachments?.length ? { attachment: msg.attachments.map((a) => ({ name: a.filename, content: a.content })) } : {}),
           }),
         });
         if (res.ok) {

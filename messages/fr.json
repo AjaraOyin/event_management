@@ -115,12 +115,26 @@
       "title": "Réservé aux administrateurs",
       "body": "Cette page est réservée aux administrateurs de votre organisation.",
       "back": "Retour à la vue d'ensemble"
+    },
+    "quotaBanner": {
+      "low": "Quota d'e-mails bientôt atteint : {remaining} e-mails restants sur {limit} aujourd'hui. Les suivants attendront demain.",
+      "reached": "La limite quotidienne d'e-mails ({limit}) est atteinte. Les nouveaux e-mails sont mis en file d'attente et partiront demain.",
+      "details": "Détails"
     }
   },
   "me": {
     "title": "Mes événements",
     "emptyTitle": "Aucun billet pour l'instant",
-    "emptyBody": "Lorsque vous vous inscrivez à un événement, votre billet et son code QR apparaissent ici."
+    "emptyBody": "Lorsque vous vous inscrivez à un événement, votre billet et son code QR apparaissent ici.",
+    "upcoming": "À venir",
+    "past": "Événements passés",
+    "ticket": "Billet",
+    "confirmed": "Confirmée",
+    "waitlisted": "Liste d'attente",
+    "pending": "Non confirmée",
+    "attended": "Présent",
+    "missed": "Absent",
+    "certificatesSoon": "Les attestations de présence arrivent bientôt."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -407,7 +421,9 @@
       "greetingName": "Bonjour {name},",
       "when": "Quand :",
       "where": "Où :",
-      "footer": "Vous recevez cet e-mail car vous vous êtes inscrit à un événement de {org} sur Gather."
+      "footer": "Vous recevez cet e-mail car vous vous êtes inscrit à un événement de {org} sur Gather.",
+      "online": "En ligne",
+      "joinOnline": "Rejoindre en ligne :"
     },
     "notice": {
       "cancelled": {
@@ -421,6 +437,33 @@
         "body": "La date, l'heure ou le lieu de {event} a changé. Voici les nouvelles informations.",
         "cta": "Voir votre billet"
       }
+    },
+    "ticket": {
+      "confirmed": {
+        "subject": "Votre billet : {event}",
+        "body": "Vous êtes inscrit à {event}. Voici votre billet."
+      },
+      "waitlisted": {
+        "subject": "Liste d'attente : {event}",
+        "body": "{event} est complet : vous êtes sur la liste d'attente. Si une place se libère, elle vous sera attribuée automatiquement et nous vous enverrons votre billet."
+      },
+      "promoted": {
+        "subject": "Une place s'est libérée : {event}",
+        "body": "Bonne nouvelle ! Une place s'est libérée pour {event} et elle est pour vous. Voici votre billet."
+      },
+      "qrAlt": "Code QR du billet",
+      "showQr": "Présentez ce code QR à l'entrée.",
+      "viewTicket": "Voir mon billet",
+      "viewStatus": "Voir mon inscription",
+      "cantMakeIt": "Vous ne pouvez plus venir ?",
+      "cancelLink": "Annuler votre inscription"
+    },
+    "verify": {
+      "subject": "{code} est votre code de confirmation pour {event}",
+      "body": "Utilisez ce code pour confirmer votre inscription à {event} :",
+      "expires": "Le code expire dans {minutes} minutes.",
+      "cta": "Ou confirmez en un clic",
+      "footer": "Si vous n'avez pas tenté de vous inscrire, ignorez cet e-mail."
     }
   },
   "common": {
@@ -789,7 +832,88 @@
       "notYetOpen": "Les inscriptions ne sont pas encore ouvertes",
       "opensAt": "Ouverture le {when}",
       "closed": "Les inscriptions sont closes.",
-      "full": "Cet événement est complet."
+      "full": "Cet événement est complet.",
+      "youAreIn": "Vous êtes inscrit !",
+      "youAreWaitlisted": "Vous êtes sur la liste d'attente",
+      "youArePending": "Confirmez votre e-mail pour finaliser l'inscription",
+      "viewTicket": "Voir mon billet"
+    },
+    "registerForm": {
+      "name": "Nom complet",
+      "email": "E-mail",
+      "optional": "facultatif",
+      "submit": "S'inscrire",
+      "joinWaitlist": "Rejoindre la liste d'attente",
+      "privacy": "Votre nom et votre e-mail ne sont partagés qu'avec les organisateurs.",
+      "membersOnly": "Cet événement est réservé aux membres. Connectez-vous avec le compte de votre organisation pour vous inscrire.",
+      "membersOnlyDomains": "Cet événement est réservé aux membres ({domains}). Connectez-vous avec cette adresse pour vous inscrire.",
+      "signInToRegister": "Se connecter pour s'inscrire",
+      "codeHint": "Nous vous enverrons un code à 6 chiffres pour confirmer qu'il s'agit bien de vous.",
+      "checkEmail": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le ci-dessous ou cliquez sur le lien de l'e-mail.",
+      "code": "Code de confirmation",
+      "confirm": "Confirmer l'inscription",
+      "resendCode": "Recevoir un nouveau code",
+      "codeResent": "Nouveau code envoyé",
+      "already": "Vous êtes déjà inscrit avec {email}. Nous vous avons renvoyé votre billet par e-mail.",
+      "confirmed": "C'est confirmé ! Voici votre billet.",
+      "waitlisted": "Vous êtes sur la liste d'attente. Nous vous écrirons si une place se libère.",
+      "errors": {
+        "required": "Obligatoire",
+        "email": "Saisissez une adresse e-mail valide.",
+        "invalid": "Veuillez vérifier cette réponse.",
+        "fix": "Veuillez remplir les champs obligatoires.",
+        "captcha": "Attendez la fin de la vérification de sécurité, puis réessayez.",
+        "rateLimited": "Trop de tentatives. Patientez quelques minutes.",
+        "signInRequired": "Veuillez vous connecter pour vous inscrire à cet événement.",
+        "domainNotAllowed": "L'inscription est réservée aux adresses e-mail de votre organisation.",
+        "closed": "Les inscriptions sont closes.",
+        "full": "Désolé, l'événement est complet.",
+        "notOpenYet": "Les inscriptions ne sont pas encore ouvertes.",
+        "generic": "Une erreur s'est produite. Veuillez réessayer."
+      },
+      "codeErrors": {
+        "wrong": "Ce code est incorrect. Vérifiez l'e-mail et réessayez.",
+        "expired": "Ce code a expiré. Demandez-en un nouveau.",
+        "tooMany": "Trop de codes erronés. Demandez-en un nouveau.",
+        "rateLimited": "Trop de tentatives. Patientez quelques minutes.",
+        "invalid": "Saisissez le code à 6 chiffres."
+      }
     }
+  },
+  "ticket": {
+    "metaTitle": "Votre billet",
+    "holder": "Titulaire du billet",
+    "qrAlt": "Code QR de votre billet",
+    "showAtEntrance": "Présentez ce code QR à l'entrée. Une capture d'écran fonctionne aussi.",
+    "ended": "Cet événement est terminé. Merci d'être venu !",
+    "joinOnline": "Rejoindre en ligne",
+    "downloadQr": "Enregistrer le QR",
+    "addToCalendar": "Calendrier",
+    "eventPage": "Page de l'événement",
+    "cancel": "Empêché ? Annuler mon inscription",
+    "keepPrivate": "Ce lien est votre billet : ne le partagez pas.",
+    "status": {
+      "eventCancelled": "Cet événement a été annulé.",
+      "waitlisted": "Vous êtes sur la liste d'attente. Nous vous écrirons si une place se libère.",
+      "pending": "Confirmez votre e-mail pour recevoir votre billet : consultez votre boîte de réception.",
+      "cancelled": "Cette inscription a été annulée."
+    }
+  },
+  "confirmRegistration": {
+    "title": "Confirmez votre inscription",
+    "body": "Confirmez que l'adresse {email} est bien la vôtre pour finaliser votre inscription à {event}.",
+    "button": "Confirmer mon inscription",
+    "back": "Retour à l'événement"
+  },
+  "cancelRegistration": {
+    "title": "Annuler votre inscription ?",
+    "body": "{name}, vous êtes sur le point d'annuler votre inscription à {event} le {when}.",
+    "seatReleased": "Votre place ira à la prochaine personne de la liste d'attente.",
+    "button": "Oui, annuler mon inscription",
+    "keep": "Non, garder ma place",
+    "done": "Votre inscription est annulée.",
+    "back": "Retour à l'événement",
+    "doneOrInvalidTitle": "Rien à annuler",
+    "doneOrInvalidBody": "Cette inscription est déjà annulée, ou le lien n'est plus valide."
   }
 }

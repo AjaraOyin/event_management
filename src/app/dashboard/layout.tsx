@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
 import { NavLinks, type NavItem } from "@/components/dashboard/nav-links";
 import { OrgSwitcher } from "@/components/dashboard/org-switcher";
+import { QuotaBanner } from "@/components/dashboard/quota-banner";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -127,6 +128,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
             <UserMenu name={displayName(user)} email={user.email} avatarUrl={user.avatarUrl} isStaff />
           </div>
         </header>
+        {isAdmin ? <QuotaBanner /> : null}
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
           {children}
         </main>

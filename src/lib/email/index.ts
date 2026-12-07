@@ -78,7 +78,13 @@ export async function sendEmail(input: {
       locale: input.locale,
       priority: input.priority ?? 1,
       status: "sending",
-      payload: { subject: input.message.subject, html: input.message.html, text: input.message.text, to_name: input.message.to.name ?? null },
+      payload: {
+        subject: input.message.subject,
+        html: input.message.html,
+        text: input.message.text,
+        to_name: input.message.to.name ?? null,
+        attachments: input.message.attachments ?? [],
+      },
     })
     .select("id")
     .single();

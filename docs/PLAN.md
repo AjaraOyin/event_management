@@ -36,6 +36,10 @@ Status: **approved 2026-11-21, Phase 1 starting.** Schema: [schema-draft.sql](sc
 | D20 | **Public pages in a `(site)` route group**; the dashboard has its own sidebar layout | The URLs don't change. Each area gets the right chrome without conditionals in the root layout. |
 | D21 | **Dashboard "active org" cookie** + org switcher | A person can be staff in several orgs, and the platform owner sees all of them. Switching validates membership on the server. |
 | D22 | **Invites are accepted by an explicit click**, inside one DB function (`accept_invite`) | Email link scanners pre-open links, so a GET must never accept. The function locks the invite, checks the email against the one Supabase Auth verified, creates the membership and group links, and audits, all atomically. |
+| D23 | **Signed-in people skip the CAPTCHA and the code in every mode**, and always register with their account email | Their email is already verified by Supabase Auth. Using it (and ignoring any typed address) also links the registration to "My events" automatically. |
+| D24 | **"My events" claims earlier email-only registrations** on visit | Someone who registered without an account and signs in later with the same (verified) email sees those tickets too. |
+| D25 | **Registration emails carry a hosted QR image + an `.ics` attachment** | Gmail blocks inline `data:` images, so the QR is served from the ticket link (`/ticket/[token]/qr.png`, signed, 404 once cancelled). |
+| D26 | **Every token link needs an explicit click** (confirm, cancel, accept invite) | Corporate email scanners pre-open links; a GET must never change anything. |
 | D15 | **Email outbox table** = queue + log + quota counter | Transactional mail (codes, tickets) is sent immediately if quota allows. Bulk mail (reminders, feedback requests, announcements) is queued and drained by the daily cron. Over quota → stays queued for tomorrow and the Admin sees a banner. **The quota is platform-wide**, since it's one provider account shared by all orgs. |
 
 ## 2. Questions & contradictions I found

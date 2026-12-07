@@ -115,12 +115,26 @@
       "title": "Admins only",
       "body": "This page is only available to your organization's admins.",
       "back": "Back to overview"
+    },
+    "quotaBanner": {
+      "low": "Email quota is running low: {remaining} of {limit} emails left today. Extra emails will wait until tomorrow.",
+      "reached": "Today's email limit ({limit}) is reached. New emails are queued and will be sent tomorrow.",
+      "details": "Details"
     }
   },
   "me": {
     "title": "My events",
     "emptyTitle": "No tickets yet",
-    "emptyBody": "When you register for an event, your ticket and QR code will appear here."
+    "emptyBody": "When you register for an event, your ticket and QR code will appear here.",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "ticket": "Ticket",
+    "confirmed": "Confirmed",
+    "waitlisted": "Waitlist",
+    "pending": "Unconfirmed",
+    "attended": "Attended",
+    "missed": "Not checked in",
+    "certificatesSoon": "Certificates of attendance are coming soon."
   },
   "notFound": {
     "title": "Page not found",
@@ -407,7 +421,9 @@
       "greetingName": "Hello {name},",
       "when": "When:",
       "where": "Where:",
-      "footer": "You're receiving this because you registered for an event by {org} on Gather."
+      "footer": "You're receiving this because you registered for an event by {org} on Gather.",
+      "online": "Online",
+      "joinOnline": "Join online:"
     },
     "notice": {
       "cancelled": {
@@ -421,6 +437,33 @@
         "body": "The date, time or place of {event} has changed. Here are the new details.",
         "cta": "View your ticket"
       }
+    },
+    "ticket": {
+      "confirmed": {
+        "subject": "Your ticket: {event}",
+        "body": "You're registered for {event}. Here's your ticket."
+      },
+      "waitlisted": {
+        "subject": "Waitlist: {event}",
+        "body": "{event} is full, so you're on the waitlist. If a spot opens up, you'll automatically get it and we'll email you your ticket."
+      },
+      "promoted": {
+        "subject": "A spot opened up: {event}",
+        "body": "Good news! A spot opened up for {event} and it's yours. Here's your ticket."
+      },
+      "qrAlt": "Ticket QR code",
+      "showQr": "Show this QR code at the entrance.",
+      "viewTicket": "View my ticket",
+      "viewStatus": "View my registration",
+      "cantMakeIt": "Can't make it anymore?",
+      "cancelLink": "Cancel your registration"
+    },
+    "verify": {
+      "subject": "{code} is your confirmation code for {event}",
+      "body": "Use this code to confirm your registration for {event}:",
+      "expires": "The code expires in {minutes} minutes.",
+      "cta": "Or confirm with one click",
+      "footer": "If you didn't try to register, you can ignore this email."
     }
   },
   "common": {
@@ -789,7 +832,88 @@
       "notYetOpen": "Registration isn't open yet",
       "opensAt": "Opens {when}",
       "closed": "Registration is closed.",
-      "full": "This event is full."
+      "full": "This event is full.",
+      "youAreIn": "You're registered!",
+      "youAreWaitlisted": "You're on the waitlist",
+      "youArePending": "Confirm your email to finish registering",
+      "viewTicket": "View my ticket"
+    },
+    "registerForm": {
+      "name": "Full name",
+      "email": "Email",
+      "optional": "optional",
+      "submit": "Register",
+      "joinWaitlist": "Join the waitlist",
+      "privacy": "Your name and email are only shared with the organizers.",
+      "membersOnly": "This event is for members. Sign in with your organization account to register.",
+      "membersOnlyDomains": "This event is for members ({domains}). Sign in with that email to register.",
+      "signInToRegister": "Sign in to register",
+      "codeHint": "We'll email you a 6-digit code to confirm it's you.",
+      "checkEmail": "We sent a 6-digit code to {email}. Enter it below, or click the link in the email.",
+      "code": "Confirmation code",
+      "confirm": "Confirm registration",
+      "resendCode": "Send a new code",
+      "codeResent": "New code sent",
+      "already": "You're already registered with {email}. We've emailed your ticket again.",
+      "confirmed": "You're in! Here's your ticket.",
+      "waitlisted": "You're on the waitlist. We'll email you if a spot opens.",
+      "errors": {
+        "required": "Required",
+        "email": "Enter a valid email address.",
+        "invalid": "Please check this answer.",
+        "fix": "Please fill in the required fields.",
+        "captcha": "Please wait for the security check to finish, then try again.",
+        "rateLimited": "Too many attempts. Please wait a few minutes.",
+        "signInRequired": "Please sign in to register for this event.",
+        "domainNotAllowed": "Registration is limited to your organization's email addresses.",
+        "closed": "Registration is closed.",
+        "full": "Sorry, the event is full.",
+        "notOpenYet": "Registration isn't open yet.",
+        "generic": "Something went wrong. Please try again."
+      },
+      "codeErrors": {
+        "wrong": "That code isn't right. Check the email and try again.",
+        "expired": "This code has expired. Send a new one.",
+        "tooMany": "Too many wrong codes. Send a new one.",
+        "rateLimited": "Too many attempts. Please wait a few minutes.",
+        "invalid": "Enter the 6-digit code."
+      }
     }
+  },
+  "ticket": {
+    "metaTitle": "Your ticket",
+    "holder": "Ticket holder",
+    "qrAlt": "Your ticket QR code",
+    "showAtEntrance": "Show this QR code at the entrance. Screenshots work too.",
+    "ended": "This event has ended. Thanks for coming!",
+    "joinOnline": "Join online",
+    "downloadQr": "Save QR",
+    "addToCalendar": "Calendar",
+    "eventPage": "Event page",
+    "cancel": "Can't make it? Cancel my registration",
+    "keepPrivate": "This link is your ticket: don't share it.",
+    "status": {
+      "eventCancelled": "This event was cancelled.",
+      "waitlisted": "You're on the waitlist. We'll email you if a spot opens.",
+      "pending": "Confirm your email to get your ticket: check your inbox.",
+      "cancelled": "This registration was cancelled."
+    }
+  },
+  "confirmRegistration": {
+    "title": "Confirm your registration",
+    "body": "Confirm that {email} is yours to complete your registration for {event}.",
+    "button": "Confirm my registration",
+    "back": "Back to the event"
+  },
+  "cancelRegistration": {
+    "title": "Cancel your registration?",
+    "body": "{name}, you're about to cancel your registration for {event} on {when}.",
+    "seatReleased": "Your seat will go to the next person on the waitlist.",
+    "button": "Yes, cancel my registration",
+    "keep": "No, keep my spot",
+    "done": "Your registration is cancelled.",
+    "back": "Back to the event",
+    "doneOrInvalidTitle": "Nothing to cancel",
+    "doneOrInvalidBody": "This registration is already cancelled, or the link is no longer valid."
   }
 }
