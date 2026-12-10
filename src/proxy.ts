@@ -1,25 +1,34 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase/proxy";
 
 /**
  * Runs before every page request: refreshes the session and does an
  * *optimistic* redirect for protected areas. Real authorization happens in
  * the pages/actions themselves and in Postgres RLS.
+ *
+ * Fails open: if refreshing the session breaks (network, config), the request
+ * continues and the page's own auth checks still apply, instead of the whole
+ * site answering 500. The session module is loaded inside the try so even an
+ * error while loading it is caught and logged.
  */
 export async function proxy(request: NextRequest) {
-  const { response, userId } = await updateSession(request);
-
   const { pathname, search } = request.nextUrl;
   const needsAuth = pathname.startsWith("/dashboard") || pathname === "/me" || pathname.startsWith("/me/");
 
-  if (needsAuth && !userId) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = `?next=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(url);
-  }
+  try {
+    const { updateSession } = await import("@/lib/supabase/proxy");
+    const { response, userId } = await updateSession(request);
 
-  return response;
+    if (needsAuth && !userId) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = `?next=${encodeURIComponent(pathname + search)}`;
+      return NextResponse.redirect(url);
+    }
+    return response;
+  } catch (error) {
+    console.error("[proxy] session refresh failed, continuing without it:", error);
+    return NextResponse.next({ request });
+  }
 }
 
 export const config = {
