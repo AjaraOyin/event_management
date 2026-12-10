@@ -15,7 +15,12 @@ const schema = z.object({
   EMAIL_DAILY_LIMIT: z.coerce.number().int().positive().default(250),
   TURNSTILE_SECRET_KEY: z.string().min(1),
   GEMINI_API_KEY: optional,
-  GEMINI_MODEL: z.string().default("gemini-flash-latest"),
+  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
+  /** Tried in turn when the main model is overloaded (comma-separated). */
+  GEMINI_FALLBACK_MODELS: z
+    .string()
+    .default("gemini-3.1-flash-lite")
+    .transform((v) => v.split(",").map((m) => m.trim()).filter(Boolean)),
   UNSPLASH_ACCESS_KEY: optional,
 });
 

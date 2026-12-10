@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serverEnv } from "@/lib/env.server";
 import Link from "next/link";
 import { Shapes } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -40,6 +41,7 @@ export default async function NewEventPage({ searchParams }: PageProps<"/dashboa
     <>
       <PageHeader title={t("newTitle")} description={t("newDescription")} />
       <EventForm
+        aiEnabled={Boolean(serverEnv().GEMINI_API_KEY)}
         mode="create"
         orgId={ctx.org.id}
         groups={groups}

@@ -157,7 +157,10 @@
     "invalidEmail": "Please enter a valid email address.",
     "hasRegistrations": "People have already registered. Cancel the event instead, so they're notified.",
     "rateLimited": "Too many attempts. Please wait a minute and try again.",
-    "captcha": "Please complete the security check and try again."
+    "captcha": "Please complete the security check and try again.",
+    "aiUnavailable": "AI features aren't set up on this server yet.",
+    "aiBusy": "The AI service is busy right now. Please try again in a minute.",
+    "aiFailed": "The AI couldn't produce a usable answer. Please try again."
   },
   "groups": {
     "title": "Groups",
@@ -673,7 +676,18 @@
     "draftSaved": "Draft saved",
     "published": "Event published!",
     "submittedForApproval": "Submitted. An admin will review it.",
-    "fixErrors": "Some fields need your attention."
+    "fixErrors": "Some fields need your attention.",
+    "ai": {
+      "improve": "Improve with AI",
+      "improved": "Description rewritten. Review it before saving.",
+      "undo": "Undo",
+      "suggestTags": "Suggest tags",
+      "addTag": "Add tag {tag}",
+      "noNewTags": "No new tags to suggest.",
+      "translate": "Translate to {language} with AI",
+      "retranslate": "Translate again",
+      "translated": "Translation added. Check it before saving."
+    }
   },
   "eventPage": {
     "edit": "Edit",
@@ -1038,7 +1052,8 @@
     "label": "Event sections",
     "overview": "Overview",
     "registrations": "Registrations",
-    "attendance": "Attendance"
+    "attendance": "Attendance",
+    "flyer": "Flyer"
   },
   "tables": {
     "search": "Search name, email, answers…",
@@ -1148,5 +1163,84 @@
     },
     "csvNote": "CSV is always one combined table.",
     "download": "Download"
+  },
+  "flyer": {
+    "notPublic": "This event isn't published yet, so the QR code on the flyer leads to a page people can't see. Publish the event before sharing the flyer.",
+    "ai": {
+      "title": "AI copy",
+      "description": "Gemini writes the headline, highlights and call to action, and suggests colours, fonts and a template. You can edit everything.",
+      "disabled": "AI isn't set up on this server (no Gemini key), but you can design the flyer by hand.",
+      "generate": "Generate",
+      "regenerate": "Try another",
+      "privacy": "Only the event's title, description and details are sent to Google Gemini, never registrant data."
+    },
+    "generated": "New copy ready.",
+    "language": "Flyer language",
+    "design": "Design",
+    "template": "Template",
+    "templates": {
+      "bold": "Bold poster",
+      "minimal": "Minimal",
+      "gradient": "Gradient",
+      "photo": "Photo",
+      "formal": "Formal",
+      "playful": "Playful"
+    },
+    "format": "Size",
+    "formats": {
+      "square": "Square",
+      "story": "Story",
+      "a4": "A4 print"
+    },
+    "fonts": "Fonts",
+    "palette": {
+      "title": "Colours",
+      "primary": "Main",
+      "secondary": "Second",
+      "accent": "Accent",
+      "background": "Paper",
+      "text": "Text"
+    },
+    "background": {
+      "title": "Background image",
+      "none": "None",
+      "cover": "Cover photo",
+      "art": "AI art",
+      "artHelp": "Abstract art from Pollinations.ai, based on the mood and colours.",
+      "artLoading": "Painting your background… this can take 10–30 seconds.",
+      "newArt": "New art",
+      "noCover": "Add a cover photo to the event to use it here."
+    },
+    "artFailed": "The background art service didn't answer. Try again later, or pick another background.",
+    "showQr": "Show registration QR code",
+    "showLogo": "Show logo and organiser",
+    "text": "Text",
+    "fields": {
+      "headline": "Headline",
+      "subheadline": "Subheadline",
+      "highlights": "Highlights",
+      "highlight": "Highlight {n}",
+      "cta": "Call to action"
+    },
+    "scan": "Scan to register",
+    "save": "Save",
+    "update": "Save changes",
+    "saved": "Flyer saved.",
+    "savedNoImage": "Design saved, but the image couldn't be uploaded. Use the PNG button to download it.",
+    "exportFailed": "The export failed. Try again, or try another browser.",
+    "previewLabel": "Flyer preview",
+    "previewHelp": "The download is full size, sharper than this preview.",
+    "working": "Working…",
+    "savedTitle": "Saved flyers",
+    "savedEmpty": "No saved flyers yet. Saved flyers can be downloaded again any time.",
+    "new": "New flyer",
+    "noImage": "No image saved",
+    "edit": "Edit",
+    "downloadPng": "Download PNG",
+    "delete": "Delete",
+    "deleteTitle": "Delete this flyer?",
+    "deleteBody": "The saved design and its image will be removed. Copies you've already downloaded or shared aren't affected.",
+    "deleted": "Flyer deleted.",
+    "cancel": "Cancel"
   }
 }

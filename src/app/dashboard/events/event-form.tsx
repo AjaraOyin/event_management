@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { ArrowDown, ArrowUp, Globe, Languages, Loader2, MapPin, MonitorSmartphone, Plus, Send, Trash2, Video } from "lucide-react";
+import { ArrowDown, ArrowUp, Globe, Languages, Loader2, MapPin, MonitorSmartphone, Plus, Send, Sparkles, Trash2, Video } from "lucide-react";
 import { toast } from "sonner";
 import { CoverUpload } from "@/components/events/cover-upload";
 import { RichTextEditor } from "@/components/events/rich-text-editor";
@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { createEvent, updateEvent } from "@/features/events/actions";
+import { improveDescription, suggestTags, translateContent } from "@/features/events/ai-actions";
 import { eventFormSchema, MAX_QUESTIONS, QUESTION_TYPES, type EventFormParsed, type EventFormValues } from "@/features/events/schema";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,8 @@ type Props = {
   /** registrants exist: warn that time/place changes notify them */
   hasRegistrants?: boolean;
   requiresApproval: boolean;
+  /** Gemini key configured: show the ✨ helpers */
+  aiEnabled?: boolean;
 };
 
 function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: React.ReactNode }) {
@@ -54,7 +57,7 @@ function Field({ label, htmlFor, error, help, children, className }: { label: st
   );
 }
 
-export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, hasRegistrants, requiresApproval }: Props) {
+export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, hasRegistrants, requiresApproval, aiEnabled }: Props) {
   const t = useTranslations("eventForm");
   const te = useTranslations("errors");
   const router = useRouter();
@@ -69,6 +72,61 @@ export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, h
     name: ["location_type", "content_locale", "capacity", "registration_mode", "questions"],
   });
   const otherLocale = contentLocale === "en" ? "fr" : "en";
+
+  // ---- ✨ AI helpers (only event text is sent to Gemini) ----
+  const [aiBusy, setAiBusy] = useState<null | "improve" | "tags" | "translate">(null);
+  const [suggested, setSuggested] = useState<string[]>([]);
+  // the rich-text editors read `value` once, so remount them after AI writes into them
+  const [descKey, setDescKey] = useState(0);
+  const draft = () => {
+    const v = form.getValues();
+    return { title: v.title ?? "", descriptionHtml: v.description_html ?? "", category: v.category || null, tags: v.tags ?? [], locale: v.content_locale };
+  };
+  async function runAi<T>(kind: "improve" | "tags" | "translate", call: () => Promise<{ ok: true; data: T } | { ok: false; error: string }>, done: (data: T) => void) {
+    setAiBusy(kind);
+    try {
+      const res = await call();
+      if (!res.ok) toast.error(te(res.error as "generic"));
+      else done(res.data);
+    } finally {
+      setAiBusy(null);
+    }
+  }
+  const onImprove = () =>
+    runAi("improve", () => improveDescription(draft()), ({ html }) => {
+      const previous = form.getValues("description_html") ?? "";
+      form.setValue("description_html", html, { shouldDirty: true });
+      setDescKey((k) => k + 1);
+      toast.success(t("ai.improved"), {
+        action: { label: t("ai.undo"), onClick: () => { form.setValue("description_html", previous, { shouldDirty: true }); setDescKey((k) => k + 1); } },
+      });
+    });
+  const onSuggestTags = () =>
+    runAi("tags", () => suggestTags(draft()), ({ tags }) => {
+      setSuggested(tags);
+      if (!tags.length) toast.info(t("ai.noNewTags"));
+    });
+  const addTag = (tag: string) => {
+    const tags = form.getValues("tags") ?? [];
+    if (tags.length >= 10 || tags.includes(tag)) return;
+    form.setValue("tags", [...tags, tag], { shouldDirty: true });
+    setSuggested((s) => s.filter((x) => x !== tag));
+  };
+  const onTranslate = () =>
+    runAi(
+      "translate",
+      () => {
+        const v = form.getValues();
+        return translateContent({ title: v.title ?? "", descriptionHtml: v.description_html ?? "", from: v.content_locale, to: otherLocale });
+      },
+      ({ title, html }) => {
+        form.setValue("translation_title", title, { shouldDirty: true });
+        form.setValue("translation_description_html", html, { shouldDirty: true });
+        setShowTranslation(true);
+        setDescKey((k) => k + 1);
+        toast.success(t("ai.translated"));
+      },
+    );
 
   const err = (msg?: string) => {
     if (!msg) return undefined;
@@ -135,6 +193,18 @@ export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, h
         <Field label={t("fields.tags")} htmlFor="f-tags" help={t("help.tags")}>
           <Controller control={control} name="tags" render={({ field }) => <TagsInput id="f-tags" value={field.value ?? []} onChange={field.onChange} />} />
         </Field>
+        {aiEnabled ? (
+          <div className="-mt-2 flex flex-wrap items-center gap-2">
+            <Button type="button" variant="ghost" size="sm" onClick={onSuggestTags} disabled={aiBusy !== null}>
+              {aiBusy === "tags" ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} {t("ai.suggestTags")}
+            </Button>
+            {suggested.map((tag) => (
+              <button key={tag} type="button" onClick={() => addTag(tag)} className="rounded-full border border-dashed px-2.5 py-0.5 text-xs hover:border-primary hover:text-primary" aria-label={t("ai.addTag", { tag })}>
+                + {tag}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <div className="space-y-1.5">
           <span className="text-sm font-medium">{t("fields.cover")}</span>
           <Controller control={control} name="cover_path" render={({ field }) => <CoverUpload orgId={orgId} value={field.value ?? null} onChange={field.onChange} />} />
@@ -157,21 +227,33 @@ export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, h
               </div>
             )}
           />
+          {aiEnabled ? (
+            <Button type="button" variant="outline" size="sm" onClick={onImprove} disabled={aiBusy !== null}>
+              {aiBusy === "improve" ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} {t("ai.improve")}
+            </Button>
+          ) : null}
         </div>
         <Controller
           control={control}
           name="description_html"
           render={({ field }) => (
-            <RichTextEditor id="f-description_html" ariaLabel={t("fields.description")} value={field.value ?? ""} onChange={field.onChange} placeholder={t("placeholders.description")} />
+            <RichTextEditor key={`d-${descKey}`} id="f-description_html" ariaLabel={t("fields.description")} value={field.value ?? ""} onChange={field.onChange} placeholder={t("placeholders.description")} />
           )}
         />
         {showTranslation ? (
           <div className="space-y-4 rounded-xl border border-dashed p-4">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium">{t("translation.title", { language: otherLocale === "fr" ? "Français" : "English" })}</span>
-              <Button type="button" variant="ghost" size="sm" onClick={() => { form.setValue("translation_title", ""); form.setValue("translation_description_html", ""); setShowTranslation(false); }}>
-                {t("translation.remove")}
-              </Button>
+              <div className="flex gap-1">
+                {aiEnabled ? (
+                  <Button type="button" variant="ghost" size="sm" onClick={onTranslate} disabled={aiBusy !== null}>
+                    {aiBusy === "translate" ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} {t("ai.retranslate")}
+                  </Button>
+                ) : null}
+                <Button type="button" variant="ghost" size="sm" onClick={() => { form.setValue("translation_title", ""); form.setValue("translation_description_html", ""); setShowTranslation(false); }}>
+                  {t("translation.remove")}
+                </Button>
+              </div>
             </div>
             <Field label={t("fields.title")} htmlFor="f-translation_title">
               <Input id="f-translation_title" {...register("translation_title")} lang={otherLocale} />
@@ -180,14 +262,21 @@ export function EventForm({ mode, eventId, orgId, groups, timeZones, defaults, h
               control={control}
               name="translation_description_html"
               render={({ field }) => (
-                <RichTextEditor ariaLabel={t("translation.description")} value={field.value ?? ""} onChange={field.onChange} />
+                <RichTextEditor key={`t-${descKey}`} ariaLabel={t("translation.description")} value={field.value ?? ""} onChange={field.onChange} />
               )}
             />
           </div>
         ) : (
-          <Button type="button" variant="outline" size="sm" onClick={() => setShowTranslation(true)}>
-            <Globe className="size-4" /> {t("translation.add", { language: otherLocale === "fr" ? "Français" : "English" })}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => setShowTranslation(true)}>
+              <Globe className="size-4" /> {t("translation.add", { language: otherLocale === "fr" ? "Français" : "English" })}
+            </Button>
+            {aiEnabled ? (
+              <Button type="button" variant="outline" size="sm" onClick={onTranslate} disabled={aiBusy !== null}>
+                {aiBusy === "translate" ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} {t("ai.translate", { language: otherLocale === "fr" ? "Français" : "English" })}
+              </Button>
+            ) : null}
+          </div>
         )}
       </Section>
 

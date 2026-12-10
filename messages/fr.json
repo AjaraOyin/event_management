@@ -157,7 +157,10 @@
     "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
     "hasRegistrations": "Des personnes sont déjà inscrites. Annulez plutôt l'événement pour qu'elles soient prévenues.",
     "rateLimited": "Trop de tentatives. Patientez une minute puis réessayez.",
-    "captcha": "Veuillez compléter la vérification de sécurité et réessayer."
+    "captcha": "Veuillez compléter la vérification de sécurité et réessayer.",
+    "aiUnavailable": "Les fonctions d'IA ne sont pas encore configurées sur ce serveur.",
+    "aiBusy": "Le service d'IA est saturé pour le moment. Réessaie dans une minute.",
+    "aiFailed": "L'IA n'a pas donné de réponse exploitable. Réessaie."
   },
   "groups": {
     "title": "Groupes",
@@ -673,7 +676,18 @@
     "draftSaved": "Brouillon enregistré",
     "published": "Événement publié !",
     "submittedForApproval": "Soumis. Un administrateur va l'examiner.",
-    "fixErrors": "Certains champs nécessitent votre attention."
+    "fixErrors": "Certains champs nécessitent votre attention.",
+    "ai": {
+      "improve": "Améliorer avec l'IA",
+      "improved": "Description réécrite. Relis-la avant d'enregistrer.",
+      "undo": "Annuler",
+      "suggestTags": "Suggérer des tags",
+      "addTag": "Ajouter le tag {tag}",
+      "noNewTags": "Aucun nouveau tag à suggérer.",
+      "translate": "Traduire en {language} avec l'IA",
+      "retranslate": "Retraduire",
+      "translated": "Traduction ajoutée. Vérifie-la avant d'enregistrer."
+    }
   },
   "eventPage": {
     "edit": "Modifier",
@@ -1038,7 +1052,8 @@
     "label": "Sections de l'événement",
     "overview": "Vue d'ensemble",
     "registrations": "Inscriptions",
-    "attendance": "Présences"
+    "attendance": "Présences",
+    "flyer": "Affiche"
   },
   "tables": {
     "search": "Rechercher un nom, un e-mail, une réponse…",
@@ -1148,5 +1163,84 @@
     },
     "csvNote": "Le CSV est toujours un seul tableau combiné.",
     "download": "Télécharger"
+  },
+  "flyer": {
+    "notPublic": "Cet événement n'est pas encore publié : le QR code de l'affiche mène à une page que le public ne peut pas voir. Publie l'événement avant de partager l'affiche.",
+    "ai": {
+      "title": "Texte par IA",
+      "description": "Gemini rédige le titre, les points forts et l'appel à l'action, et propose couleurs, polices et modèle. Tout reste modifiable.",
+      "disabled": "L'IA n'est pas configurée sur ce serveur (pas de clé Gemini), mais tu peux créer l'affiche à la main.",
+      "generate": "Générer",
+      "regenerate": "Autre proposition",
+      "privacy": "Seuls le titre, la description et les informations de l'événement sont envoyés à Google Gemini, jamais les données des inscrits."
+    },
+    "generated": "Nouveau texte prêt.",
+    "language": "Langue de l'affiche",
+    "design": "Mise en page",
+    "template": "Modèle",
+    "templates": {
+      "bold": "Affiche choc",
+      "minimal": "Minimal",
+      "gradient": "Dégradé",
+      "photo": "Photo",
+      "formal": "Formel",
+      "playful": "Ludique"
+    },
+    "format": "Format",
+    "formats": {
+      "square": "Carré",
+      "story": "Story",
+      "a4": "A4 imprimé"
+    },
+    "fonts": "Polices",
+    "palette": {
+      "title": "Couleurs",
+      "primary": "Principale",
+      "secondary": "Seconde",
+      "accent": "Accent",
+      "background": "Fond",
+      "text": "Texte"
+    },
+    "background": {
+      "title": "Image de fond",
+      "none": "Aucune",
+      "cover": "Photo de couverture",
+      "art": "Art IA",
+      "artHelp": "Image abstraite de Pollinations.ai, d'après l'ambiance et les couleurs.",
+      "artLoading": "Création du fond… cela peut prendre 10 à 30 secondes.",
+      "newArt": "Nouvelle image",
+      "noCover": "Ajoute une photo de couverture à l'événement pour l'utiliser ici."
+    },
+    "artFailed": "Le service d'images n'a pas répondu. Réessaie plus tard ou choisis un autre fond.",
+    "showQr": "Afficher le QR code d'inscription",
+    "showLogo": "Afficher le logo et l'organisateur",
+    "text": "Texte",
+    "fields": {
+      "headline": "Titre",
+      "subheadline": "Sous-titre",
+      "highlights": "Points forts",
+      "highlight": "Point fort {n}",
+      "cta": "Appel à l'action"
+    },
+    "scan": "Scanne pour t'inscrire",
+    "save": "Enregistrer",
+    "update": "Enregistrer les modifications",
+    "saved": "Affiche enregistrée.",
+    "savedNoImage": "Mise en page enregistrée, mais l'image n'a pas pu être envoyée. Utilise le bouton PNG pour la télécharger.",
+    "exportFailed": "L'export a échoué. Réessaie, ou essaie un autre navigateur.",
+    "previewLabel": "Aperçu de l'affiche",
+    "previewHelp": "Le téléchargement est en taille réelle, plus net que cet aperçu.",
+    "working": "En cours…",
+    "savedTitle": "Affiches enregistrées",
+    "savedEmpty": "Aucune affiche enregistrée. Les affiches enregistrées peuvent être retéléchargées à tout moment.",
+    "new": "Nouvelle affiche",
+    "noImage": "Aucune image enregistrée",
+    "edit": "Modifier",
+    "downloadPng": "Télécharger le PNG",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer cette affiche ?",
+    "deleteBody": "La mise en page enregistrée et son image seront supprimées. Les copies déjà téléchargées ou partagées ne sont pas concernées.",
+    "deleted": "Affiche supprimée.",
+    "cancel": "Annuler"
   }
 }

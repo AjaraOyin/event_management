@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serverEnv } from "@/lib/env.server";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -33,6 +34,7 @@ export default async function EditEventPage({ params }: PageProps<"/dashboard/ev
     <>
       <PageHeader title={t("editTitle")} description={event.title} />
       <EventForm
+        aiEnabled={Boolean(serverEnv().GEMINI_API_KEY)}
         mode="edit"
         eventId={id}
         orgId={ctx.org.id}
