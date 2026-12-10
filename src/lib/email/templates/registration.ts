@@ -17,7 +17,7 @@ export type TicketEmailEvent = {
   online_url: string | null;
 };
 
-function whenWhere(t: ReturnType<typeof emailTranslator>, e: TicketEmailEvent, locale: "en" | "fr", includeLink: boolean) {
+export function whenWhere(t: ReturnType<typeof emailTranslator>, e: TicketEmailEvent, locale: "en" | "fr", includeLink: boolean) {
   const when = `${formatEventStart(e.starts_at, e.timezone, locale)} (${timeZoneLabel(e.timezone, new Date(e.starts_at), locale)})`;
   const place = e.location_type === "online" ? t("common.online") : [e.venue, e.address].filter(Boolean).join(", ");
   const link = includeLink && e.location_type !== "in_person" && e.online_url ? e.online_url : null;

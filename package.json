@@ -46,6 +46,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-hook-form": "^7.92.0",
+    "recharts": "^3.11.3",
     "sanitize-html": "^2.18.2",
     "server-only": "^0.0.1",
     "sonner": "^2.0.8",

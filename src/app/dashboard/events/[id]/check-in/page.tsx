@@ -24,7 +24,9 @@ export default async function CheckInPage({ params }: PageProps<"/dashboard/even
   const opens = new Date(new Date(event.starts_at).getTime() - event.checkin_opens_minutes * 60_000);
   const now = new Date();
   const windowNote =
-    event.status !== "published"
+    event.status === "completed"
+      ? t("ended")
+      : event.status !== "published"
       ? t("notPublished")
       : now < opens
         ? t("opensAt", { when: formatEventStart(opens.toISOString(), event.timezone, locale) })

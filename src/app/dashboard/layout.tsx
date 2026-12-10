@@ -78,8 +78,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
     { href: "/dashboard/events", label: nav("events"), icon: "events" },
     ...(isAdmin
       ? ([
+          { href: "/dashboard/analytics", label: nav("analytics"), icon: "analytics" },
           { href: "/dashboard/groups", label: groupLabel(ctx.org, locale), icon: "groups" },
           { href: "/dashboard/moderators", label: nav("team"), icon: "team" },
+          { href: "/dashboard/audit", label: nav("audit"), icon: "audit" },
           { href: "/dashboard/settings", label: nav("settings"), icon: "settings" },
         ] satisfies NavItem[])
       : []),

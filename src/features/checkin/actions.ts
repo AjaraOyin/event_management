@@ -140,6 +140,7 @@ async function venueSecret(eventId: string) {
 
 function checkinWindowState(e: { starts_at: string; ends_at: string; checkin_opens_minutes: number; status: string }, now = Date.now()) {
   const opens = new Date(e.starts_at).getTime() - e.checkin_opens_minutes * 60_000;
+  if (e.status === "completed") return { state: "ended" as const, opensAt: new Date(opens).toISOString() };
   if (e.status !== "published") return { state: "inactive" as const, opensAt: new Date(opens).toISOString() };
   if (now < opens) return { state: "notYet" as const, opensAt: new Date(opens).toISOString() };
   if (now > new Date(e.ends_at).getTime()) return { state: "ended" as const, opensAt: new Date(opens).toISOString() };

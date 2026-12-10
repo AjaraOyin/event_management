@@ -463,14 +463,14 @@ isOneToOne: true
                   ]
                 },"registrations": {
                   Row: {
-                    "answers": NonNullable<Json>,"cancelled_at": string | null,"created_at": string,"email": string,"event_id": string,"id": string,"is_walk_in": boolean,"locale": Database["public"]['Enums']["app_locale"],"name": string,"status": Database["public"]['Enums']["registration_status"],"token_version": number,"user_id": string | null,"verified_at": string | null,"waitlisted_at": string | null
+                    "answers": NonNullable<Json>,"cancelled_at": string | null,"created_at": string,"email": string,"event_id": string,"feedback_requested_at": string | null,"id": string,"is_walk_in": boolean,"locale": Database["public"]['Enums']["app_locale"],"name": string,"reminder_sent_at": string | null,"status": Database["public"]['Enums']["registration_status"],"token_version": number,"user_id": string | null,"verified_at": string | null,"waitlisted_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "answers"?: NonNullable<Json>,"cancelled_at"?: string | null,"created_at"?: string,"email": string,"event_id": string,"id"?: string,"is_walk_in"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name": string,"status": Database["public"]['Enums']["registration_status"],"token_version"?: number,"user_id"?: string | null,"verified_at"?: string | null,"waitlisted_at"?: string | null
+                    "answers"?: NonNullable<Json>,"cancelled_at"?: string | null,"created_at"?: string,"email": string,"event_id": string,"feedback_requested_at"?: string | null,"id"?: string,"is_walk_in"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name": string,"reminder_sent_at"?: string | null,"status": Database["public"]['Enums']["registration_status"],"token_version"?: number,"user_id"?: string | null,"verified_at"?: string | null,"waitlisted_at"?: string | null
                   }
                   Update: {
-                    "answers"?: NonNullable<Json>,"cancelled_at"?: string | null,"created_at"?: string,"email"?: string,"event_id"?: string,"id"?: string,"is_walk_in"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name"?: string,"status"?: Database["public"]['Enums']["registration_status"],"token_version"?: number,"user_id"?: string | null,"verified_at"?: string | null,"waitlisted_at"?: string | null
+                    "answers"?: NonNullable<Json>,"cancelled_at"?: string | null,"created_at"?: string,"email"?: string,"event_id"?: string,"feedback_requested_at"?: string | null,"id"?: string,"is_walk_in"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name"?: string,"reminder_sent_at"?: string | null,"status"?: Database["public"]['Enums']["registration_status"],"token_version"?: number,"user_id"?: string | null,"verified_at"?: string | null,"waitlisted_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -529,10 +529,12 @@ isOneToOne: true
 "created_at": string,
 "email": string,
 "event_id": string,
+"feedback_requested_at": string | null,
 "id": string,
 "is_walk_in": boolean,
 "locale": Database["public"]['Enums']["app_locale"],
 "name": string,
+"reminder_sent_at": string | null,
 "status": Database["public"]['Enums']["registration_status"],
 "token_version": number,
 "user_id": string | null,
@@ -552,10 +554,12 @@ isOneToOne: true
 "created_at": string,
 "email": string,
 "event_id": string,
+"feedback_requested_at": string | null,
 "id": string,
 "is_walk_in": boolean,
 "locale": Database["public"]['Enums']["app_locale"],
 "name": string,
+"reminder_sent_at": string | null,
 "status": Database["public"]['Enums']["registration_status"],
 "token_version": number,
 "user_id": string | null,
@@ -568,6 +572,9 @@ isOneToOne: true
         isOneToOne: true
         isSetofReturn: false
       } },
+"event_analytics":
+{ Args: { "p_event": string }; Returns: Json
+                           },
 "event_meaningful_change":
 { Args: { "n": Omit<Database["public"]['Tables']["events"]['Row'], Database["public"]['Tables']["events"]['ComputedFields']>,"o": Omit<Database["public"]['Tables']["events"]['Row'], Database["public"]['Tables']["events"]['ComputedFields']> }; Returns: boolean
                            },
@@ -594,6 +601,9 @@ isOneToOne: true
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"org_analytics":
+{ Args: { "p_from": string,"p_org": string }; Returns: Json
                            },
 "perform_check_in":
 { Args: { "p_by": string,"p_event_id": string,"p_method": Database["public"]['Enums']["checkin_source"],"p_registration_id": string }; Returns: string
