@@ -1,0 +1,35 @@
+# Production auth settings for the hosted Supabase project.
+# Only what's declared here is pushed (everything else is left untouched):
+#   bash scripts/push-production-auth.sh   (copies the email templates in, then pushes)
+# Secrets are read from environment variables via env(), never written here.
+project_id = "gather-production"
+
+[auth]
+site_url = "https://gather-events.vercel.app"
+additional_redirect_urls = ["https://gather-events.vercel.app/**"]
+
+[auth.rate_limit]
+# Emails per hour through our SMTP (Brevo allows 300/day; the app caps its own sends at 250/day)
+email_sent = 60
+
+[auth.email]
+# Same magic link / 6-digit code flow as local
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.smtp]
+enabled = true
+host = "smtp-relay.brevo.com"
+port = 587
+user = "c48655001@smtp-brevo.com"
+pass = "env(SUPABASE_AUTH_SMTP_PASS)"
+admin_email = "oyinhajj1@gmail.com"
+sender_name = "Gather"
+
+[auth.email.template.magic_link]
+subject = "Your Gather sign-in link / Votre lien de connexion Gather"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.confirmation]
+subject = "Confirm your email / Confirmez votre adresse e-mail"
+content_path = "./supabase/templates/confirmation.html"
