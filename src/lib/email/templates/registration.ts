@@ -36,6 +36,8 @@ export function ticketEmail(input: {
   brand: EmailBrand;
   event: TicketEmailEvent;
   links: { ticket: string; cancel: string; qrImage: string; eventPage: string };
+  /** short code for self check-in without the QR */
+  code?: string;
 }): OutgoingEmail {
   const t = emailTranslator(input.locale);
   const hasSeat = input.kind !== "waitlisted";
@@ -45,7 +47,8 @@ export function ticketEmail(input: {
 
   const qr = hasSeat
     ? `<p style="margin:20px 0 4px;text-align:center"><img src="${esc(input.links.qrImage)}" alt="${esc(t("ticket.qrAlt"))}" width="200" height="200" style="width:200px;height:200px;border:1px solid #e4e4e7;border-radius:12px;padding:8px"></p>
-       <p style="margin:0 0 8px;text-align:center;font-size:13px;color:#52525b">${esc(t("ticket.showQr"))}</p>`
+       <p style="margin:0 0 8px;text-align:center;font-size:13px;color:#52525b">${esc(t("ticket.showQr"))}</p>
+       ${input.code ? `<p style="margin:0 0 8px;text-align:center;font-size:13px;color:#52525b">${esc(t("ticket.code"))} <strong style="font-family:ui-monospace,Menlo,monospace;font-size:16px;letter-spacing:3px;color:#18181b">${esc(input.code)}</strong></p>` : ""}`
     : "";
   const online = link ? `<br><strong>${esc(t("common.joinOnline"))}</strong> <a href="${esc(link)}">${esc(link)}</a>` : "";
 
@@ -87,6 +90,7 @@ ${qr}
     text: [
       greeting, "", lead, "", input.event.title, `${t("common.when")} ${when}`, `${t("common.where")} ${place}`,
       ...(link ? [`${t("common.joinOnline")} ${link}`] : []),
+      ...(hasSeat && input.code ? ["", `${t("ticket.code")} ${input.code}`] : []),
       "", `${hasSeat ? t("ticket.viewTicket") : t("ticket.viewStatus")}: ${input.links.ticket}`,
       "", `${t("ticket.cantMakeIt")} ${input.links.cancel}`,
     ].join("\n"),

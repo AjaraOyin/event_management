@@ -2,7 +2,7 @@ import "server-only";
 import { publicEnv } from "@/lib/env.public";
 import { serverEnv } from "@/lib/env.server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { parseToken, signToken, verifyToken, type TokenPurpose } from "./tickets";
+import { parseToken, signToken, ticketCode, verifyToken, type TokenPurpose } from "./tickets";
 
 type RegRef = { id: string; token_version: number };
 
@@ -35,3 +35,5 @@ export async function registrationFromToken(purpose: TokenPurpose, token: string
   if (!reg || !verifyToken(serverEnv().TOKEN_SECRET, purpose, parsed.signature, reg)) return null;
   return reg;
 }
+
+export const ticketCodeFor = (reg: RegRef) => ticketCode(serverEnv().TOKEN_SECRET, reg);

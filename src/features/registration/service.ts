@@ -4,7 +4,7 @@ import { sendEmail } from "@/lib/email";
 import { ticketEmail, verificationEmail, type TicketEmailEvent } from "@/lib/email/templates/registration";
 import { publicEnv } from "@/lib/env.public";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { registrationLinks, tokenFor } from "@/lib/tickets.server";
+import { registrationLinks, ticketCodeFor, tokenFor } from "@/lib/tickets.server";
 import { sha256, safeEqual } from "@/lib/tokens";
 
 export const CODE_TTL_MINUTES = 15;
@@ -37,6 +37,7 @@ export async function sendTicketEmail(kind: "confirmed" | "waitlisted" | "promot
           qrImage: `${links.ticket}/qr.png`,
           eventPage: `${publicEnv.NEXT_PUBLIC_SITE_URL}/e/${event.slug}`,
         },
+        code: ticketCodeFor(reg),
       }),
     });
   } catch (e) {

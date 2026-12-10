@@ -54,3 +54,22 @@ export function extractTicketToken(scanned: string): string | null {
   const m = /([A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{22})\s*$/.exec(scanned.trim());
   return m ? m[1] : null;
 }
+
+/** No 0/O, 1/I/L: readable when typed from a phone screen or a printout. */
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+/**
+ * Short code shown on the ticket ("K7Q2MX"), used for venue self check-in when
+ * someone has no account: email + code. Derived like the links (HMAC), so it
+ * isn't stored and changes when the registration is revoked.
+ */
+export function ticketCode(secret: string, reg: { id: string; token_version: number }) {
+  const digest = createHmac("sha256", secret).update(`code|${reg.id}|${reg.token_version}`).digest();
+  let code = "";
+  for (let i = 0; i < 6; i++) code += CODE_ALPHABET[digest[i] % CODE_ALPHABET.length];
+  return code;
+}
+
+export function normalizeTicketCode(input: string) {
+  return input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+}

@@ -9,7 +9,8 @@ import { brandStyle } from "@/lib/brand";
 import { formatEventStart, formatTime, isSameLocalDay, timeZoneLabel } from "@/lib/dates";
 import { googleCalendarUrl, mapsUrl } from "@/lib/ics";
 import { qrSvg } from "@/lib/qr";
-import { registrationFromToken, registrationLinks } from "@/lib/tickets.server";
+import { registrationFromToken, registrationLinks, ticketCodeFor } from "@/lib/tickets.server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ticket");
@@ -33,6 +34,8 @@ export default async function TicketPage({ params }: PageProps<"/e/[slug]/ticket
   const confirmed = reg.status === "confirmed" && e.status !== "cancelled";
   const ended = new Date(e.ends_at) < new Date();
   const svg = confirmed ? await qrSvg(links.ticket) : null;
+  const code = confirmed ? ticketCodeFor(reg) : null;
+  const { data: checkIn } = await createAdminClient().from("check_ins").select("checked_in_at").eq("registration_id", reg.id).maybeSingle();
   const place = [e.venue, e.address].filter(Boolean).join(", ");
   const end = isSameLocalDay(e.starts_at, e.ends_at, e.timezone) ? formatTime(e.ends_at, e.timezone) : formatEventStart(e.ends_at, e.timezone, locale);
 
@@ -67,12 +70,22 @@ export default async function TicketPage({ params }: PageProps<"/e/[slug]/ticket
           <p className="text-xs tracking-wide text-muted-foreground uppercase">{t("holder")}</p>
           <p className="text-xl font-bold">{reg.name}</p>
           <p className="text-sm text-muted-foreground">{reg.email}</p>
+          {checkIn ? (
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+              ✓ {t("checkedInAt", { time: formatTime(checkIn.checked_in_at, e.timezone) })}
+            </p>
+          ) : null}
         </div>
 
         {svg ? (
           <div className="px-5 pt-5">
             <div className="mx-auto w-full max-w-64 rounded-2xl border bg-white p-3 [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={t("qrAlt")} dangerouslySetInnerHTML={{ __html: svg }} />
             <p className="mt-3 text-center text-sm text-muted-foreground">{ended ? t("ended") : t("showAtEntrance")}</p>
+            {code ? (
+              <p className="mt-2 text-center text-sm text-muted-foreground">
+                {t("code")} <span className="font-mono text-base font-bold tracking-[0.2em] text-foreground">{code}</span>
+              </p>
+            ) : null}
           </div>
         ) : null}
 

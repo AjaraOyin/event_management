@@ -456,7 +456,8 @@
       "viewTicket": "View my ticket",
       "viewStatus": "View my registration",
       "cantMakeIt": "Can't make it anymore?",
-      "cancelLink": "Cancel your registration"
+      "cancelLink": "Cancel your registration",
+      "code": "Ticket code (for self check-in):"
     },
     "verify": {
       "subject": "{code} is your confirmation code for {event}",
@@ -735,7 +736,9 @@
       "title": "Latest registrations",
       "total": "{count} total",
       "empty": "No registrations yet."
-    }
+    },
+    "checkIn": "Check-in",
+    "projector": "Projector QR"
   },
   "public": {
     "card": {
@@ -897,7 +900,9 @@
       "waitlisted": "You're on the waitlist. We'll email you if a spot opens.",
       "pending": "Confirm your email to get your ticket: check your inbox.",
       "cancelled": "This registration was cancelled."
-    }
+    },
+    "code": "Ticket code:",
+    "checkedInAt": "Checked in at {time}"
   },
   "confirmRegistration": {
     "title": "Confirm your registration",
@@ -915,5 +920,118 @@
     "back": "Back to the event",
     "doneOrInvalidTitle": "Nothing to cancel",
     "doneOrInvalidBody": "This registration is already cancelled, or the link is no longer valid."
+  },
+  "checkin": {
+    "title": "Check-in",
+    "back": "Back to event",
+    "countsLabel": "Attendance",
+    "checkedIn": "Checked in",
+    "waitlist": "{count} on waitlist",
+    "recent": "Latest check-ins",
+    "tabs": {
+      "scan": "Scan tickets",
+      "search": "Search"
+    },
+    "methods": {
+      "ticket": "QR",
+      "venue": "Self",
+      "manual": "Manual"
+    },
+    "notPublished": "This event isn't published, so check-in won't work.",
+    "opensAt": "Check-in opens {when}. Scans before then will be refused.",
+    "ended": "This event has ended. Check-in is closed.",
+    "cameraHint": "Point the camera at a ticket QR code. Works one-handed: hold the phone like you're taking a photo.",
+    "startCamera": "Start scanning",
+    "stopCamera": "Pause camera",
+    "switchCamera": "Switch camera",
+    "noCamera": "No camera found on this device. Use Search instead.",
+    "cameraBlocked": "Camera access was blocked. Allow it in your browser settings, or use Search.",
+    "networkError": "Connection problem. Try again.",
+    "tapToContinue": "Tap anywhere to continue",
+    "searchPlaceholder": "Name or email",
+    "checkInButton": "Check in",
+    "noMatches": "No one found.",
+    "undo": "Undo check-in for {name}",
+    "undone": "Check-in undone for {name}",
+    "results": {
+      "ok": {
+        "title": "Welcome!",
+        "body": "Checked in at {time}"
+      },
+      "already_checked_in": {
+        "title": "Already checked in",
+        "body": "This ticket was used at {time}."
+      },
+      "wrong_event": {
+        "title": "Wrong event",
+        "body": "This ticket is for: {event}"
+      },
+      "not_confirmed": {
+        "title": "Not valid",
+        "body": "This registration is on the waitlist, unconfirmed or cancelled."
+      },
+      "not_active": {
+        "title": "Check-in closed",
+        "body": "Check-in isn't open for this event right now."
+      },
+      "invalid": {
+        "title": "Not a ticket",
+        "body": "This QR code isn't a valid ticket for this event."
+      }
+    }
+  },
+  "projector": {
+    "title": "Check-in QR",
+    "scanToCheckIn": "Scan to check in",
+    "instructions": "Open your phone camera and point it at the code.",
+    "count": "{checkedIn} / {confirmed} checked in",
+    "refreshes": "New code in {seconds}s",
+    "qrAlt": "Check-in QR code",
+    "loading": "Loading…",
+    "notYet": "Check-in opens at {time}",
+    "ended": "Check-in is closed",
+    "disabled": "Self check-in is turned off for this event (ticket scanning only).",
+    "inactive": "This event isn't published.",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "close": "Close"
+  },
+  "venueCheckin": {
+    "title": "Check in",
+    "subtitle": "Confirm it's you to check in.",
+    "expiredTitle": "This code has expired",
+    "expiredBody": "Scan the QR code on the screen again; it refreshes every 30 seconds.",
+    "invalidTitle": "Invalid check-in code",
+    "invalidBody": "Scan the QR code shown at the venue.",
+    "signedInAs": "Signed in as {name}",
+    "checkMeIn": "Check me in",
+    "email": "Email you registered with",
+    "code": "Ticket code",
+    "codeHelp": "The 6-character code on your ticket and in your confirmation email.",
+    "orSignIn": "Or sign in to check in with your account",
+    "notRegistered": "Not registered? Register and check in",
+    "walkInIntro": "Register now and you're checked in straight away.",
+    "walkInSignIn": "This event is for members: sign in first.",
+    "signIn": "Sign in",
+    "name": "Full name",
+    "walkInButton": "Register & check in",
+    "haveTicket": "I already have a ticket",
+    "doneTitle": "You're checked in!",
+    "alreadyTitle": "You're already checked in",
+    "enjoy": "Enjoy {event}!",
+    "errors": {
+      "expired": "The code expired. Scan the screen again.",
+      "invalid": "Invalid check-in code. Scan the screen again.",
+      "notFound": "We couldn't find a registration with that email.",
+      "wrongCode": "That ticket code doesn't match.",
+      "not_confirmed": "Your registration isn't confirmed (waitlist or unverified).",
+      "not_active": "Check-in isn't open right now.",
+      "rateLimited": "Too many attempts. Please wait a few minutes.",
+      "walkInsClosed": "Walk-ins aren't allowed for this event.",
+      "full": "Sorry, the event is full.",
+      "captcha": "Please wait for the security check, then try again.",
+      "signInRequired": "Please sign in first.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

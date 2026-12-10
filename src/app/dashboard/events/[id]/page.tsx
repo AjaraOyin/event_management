@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CalendarClock, ClipboardList, ExternalLink, Globe2, Hourglass, MapPin, Pencil, ScanLine, Ticket, Users } from "lucide-react";
+import { CalendarClock, ClipboardList, ExternalLink, Globe2, Hourglass, MapPin, MonitorPlay, Pencil, ScanLine, Ticket, Users } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { StatusBadge } from "@/components/events/status-badge";
 import { Button } from "@/components/ui/button";
@@ -86,6 +86,14 @@ export default async function EventOverviewPage({ params }: PageProps<"/dashboar
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {event.status === "published" && !isPast ? (
+            <>
+              <Button asChild><Link href={`/dashboard/events/${id}/check-in`}><ScanLine className="size-4" /> {t("checkIn")}</Link></Button>
+              {event.checkin_method !== "ticket" ? (
+                <Button asChild variant="outline"><Link href={`/dashboard/events/${id}/projector`}><MonitorPlay className="size-4" /> {t("projector")}</Link></Button>
+              ) : null}
+            </>
+          ) : null}
           {event.status !== "cancelled" ? (
             <Button asChild variant="outline"><Link href={`/dashboard/events/${id}/edit`}><Pencil className="size-4" /> {t("edit")}</Link></Button>
           ) : null}

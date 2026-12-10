@@ -456,7 +456,8 @@
       "viewTicket": "Voir mon billet",
       "viewStatus": "Voir mon inscription",
       "cantMakeIt": "Vous ne pouvez plus venir ?",
-      "cancelLink": "Annuler votre inscription"
+      "cancelLink": "Annuler votre inscription",
+      "code": "Code du billet (pour l'enregistrement autonome) :"
     },
     "verify": {
       "subject": "{code} est votre code de confirmation pour {event}",
@@ -735,7 +736,9 @@
       "title": "Dernières inscriptions",
       "total": "{count} au total",
       "empty": "Aucune inscription pour l'instant."
-    }
+    },
+    "checkIn": "Accueil",
+    "projector": "QR à projeter"
   },
   "public": {
     "card": {
@@ -897,7 +900,9 @@
       "waitlisted": "Vous êtes sur la liste d'attente. Nous vous écrirons si une place se libère.",
       "pending": "Confirmez votre e-mail pour recevoir votre billet : consultez votre boîte de réception.",
       "cancelled": "Cette inscription a été annulée."
-    }
+    },
+    "code": "Code du billet :",
+    "checkedInAt": "Présence enregistrée à {time}"
   },
   "confirmRegistration": {
     "title": "Confirmez votre inscription",
@@ -915,5 +920,118 @@
     "back": "Retour à l'événement",
     "doneOrInvalidTitle": "Rien à annuler",
     "doneOrInvalidBody": "Cette inscription est déjà annulée, ou le lien n'est plus valide."
+  },
+  "checkin": {
+    "title": "Accueil des participants",
+    "back": "Retour à l'événement",
+    "countsLabel": "Présences",
+    "checkedIn": "Présents",
+    "waitlist": "{count} en liste d'attente",
+    "recent": "Derniers enregistrements",
+    "tabs": {
+      "scan": "Scanner les billets",
+      "search": "Rechercher"
+    },
+    "methods": {
+      "ticket": "QR",
+      "venue": "Autonome",
+      "manual": "Manuel"
+    },
+    "notPublished": "Cet événement n'est pas publié : l'enregistrement ne fonctionnera pas.",
+    "opensAt": "L'enregistrement ouvre le {when}. Les scans avant cette heure seront refusés.",
+    "ended": "Cet événement est terminé. L'enregistrement est fermé.",
+    "cameraHint": "Pointez la caméra vers le code QR d'un billet. Utilisable d'une main : tenez le téléphone comme pour prendre une photo.",
+    "startCamera": "Commencer à scanner",
+    "stopCamera": "Mettre la caméra en pause",
+    "switchCamera": "Changer de caméra",
+    "noCamera": "Aucune caméra trouvée sur cet appareil. Utilisez la recherche.",
+    "cameraBlocked": "L'accès à la caméra a été bloqué. Autorisez-le dans les réglages du navigateur, ou utilisez la recherche.",
+    "networkError": "Problème de connexion. Réessayez.",
+    "tapToContinue": "Touchez l'écran pour continuer",
+    "searchPlaceholder": "Nom ou e-mail",
+    "checkInButton": "Enregistrer",
+    "noMatches": "Personne trouvée.",
+    "undo": "Annuler l'enregistrement de {name}",
+    "undone": "Enregistrement annulé pour {name}",
+    "results": {
+      "ok": {
+        "title": "Bienvenue !",
+        "body": "Présence enregistrée à {time}"
+      },
+      "already_checked_in": {
+        "title": "Déjà enregistré",
+        "body": "Ce billet a été utilisé à {time}."
+      },
+      "wrong_event": {
+        "title": "Mauvais événement",
+        "body": "Ce billet est pour : {event}"
+      },
+      "not_confirmed": {
+        "title": "Non valide",
+        "body": "Cette inscription est en liste d'attente, non confirmée ou annulée."
+      },
+      "not_active": {
+        "title": "Enregistrement fermé",
+        "body": "L'enregistrement n'est pas ouvert pour cet événement en ce moment."
+      },
+      "invalid": {
+        "title": "Pas un billet",
+        "body": "Ce code QR n'est pas un billet valide pour cet événement."
+      }
+    }
+  },
+  "projector": {
+    "title": "QR d'enregistrement",
+    "scanToCheckIn": "Scannez pour enregistrer votre présence",
+    "instructions": "Ouvrez l'appareil photo de votre téléphone et pointez-le vers le code.",
+    "count": "{checkedIn} / {confirmed} présents",
+    "refreshes": "Nouveau code dans {seconds} s",
+    "qrAlt": "Code QR d'enregistrement",
+    "loading": "Chargement…",
+    "notYet": "L'enregistrement ouvre à {time}",
+    "ended": "L'enregistrement est fermé",
+    "disabled": "L'enregistrement autonome est désactivé pour cet événement (scan des billets uniquement).",
+    "inactive": "Cet événement n'est pas publié.",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "close": "Fermer"
+  },
+  "venueCheckin": {
+    "title": "Enregistrer ma présence",
+    "subtitle": "Confirmez votre identité pour enregistrer votre présence.",
+    "expiredTitle": "Ce code a expiré",
+    "expiredBody": "Scannez à nouveau le code QR affiché à l'écran ; il change toutes les 30 secondes.",
+    "invalidTitle": "Code d'enregistrement invalide",
+    "invalidBody": "Scannez le code QR affiché sur place.",
+    "signedInAs": "Connecté en tant que {name}",
+    "checkMeIn": "Enregistrer ma présence",
+    "email": "E-mail utilisé pour l'inscription",
+    "code": "Code du billet",
+    "codeHelp": "Le code de 6 caractères figurant sur votre billet et dans votre e-mail de confirmation.",
+    "orSignIn": "Ou connectez-vous pour utiliser votre compte",
+    "notRegistered": "Pas inscrit ? Inscrivez-vous et entrez",
+    "walkInIntro": "Inscrivez-vous maintenant : votre présence est enregistrée immédiatement.",
+    "walkInSignIn": "Cet événement est réservé aux membres : connectez-vous d'abord.",
+    "signIn": "Se connecter",
+    "name": "Nom complet",
+    "walkInButton": "M'inscrire et entrer",
+    "haveTicket": "J'ai déjà un billet",
+    "doneTitle": "Présence enregistrée !",
+    "alreadyTitle": "Votre présence est déjà enregistrée",
+    "enjoy": "Profitez bien de {event} !",
+    "errors": {
+      "expired": "Le code a expiré. Scannez à nouveau l'écran.",
+      "invalid": "Code d'enregistrement invalide. Scannez à nouveau l'écran.",
+      "notFound": "Aucune inscription trouvée avec cet e-mail.",
+      "wrongCode": "Ce code de billet ne correspond pas.",
+      "not_confirmed": "Votre inscription n'est pas confirmée (liste d'attente ou non vérifiée).",
+      "not_active": "L'enregistrement n'est pas ouvert en ce moment.",
+      "rateLimited": "Trop de tentatives. Patientez quelques minutes.",
+      "walkInsClosed": "Les participants non inscrits ne sont pas acceptés pour cet événement.",
+      "full": "Désolé, l'événement est complet.",
+      "captcha": "Attendez la fin de la vérification de sécurité, puis réessayez.",
+      "signInRequired": "Veuillez d'abord vous connecter.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    }
   }
 }
