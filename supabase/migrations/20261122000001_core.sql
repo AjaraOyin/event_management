@@ -1,6 +1,7 @@
 -- Gather 0001: extensions, enums, tables. See docs/PLAN.md for design notes.
 create extension if not exists citext;
-create extension if not exists pgcrypto;
+-- On Supabase, pgcrypto lives in the "extensions" schema; call its functions schema-qualified.
+create extension if not exists pgcrypto with schema extensions;
 
 -- ---------------------------------------------------------------------------
 -- Enums
@@ -227,7 +228,7 @@ create index on check_ins (event_id, checked_in_at);
 -- Rotating venue QR: token = HMAC(secret, event_id || floor(epoch/30)). Service-role only.
 create table venue_qr_secrets (
   event_id uuid primary key references events(id) on delete cascade,
-  secret   bytea not null default gen_random_bytes(32)
+  secret   bytea not null default extensions.gen_random_bytes(32)
 );
 
 -- ---------------------------------------------------------------------------
