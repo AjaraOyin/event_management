@@ -37,24 +37,35 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
 
   // Signed in but not staff anywhere: friendly page, no sidebar
   if (!ctx) {
+    // No organization yet. Platform owners still need the dashboard, to create
+    // the first one; everyone else gets a friendly "not staff" page.
     return (
       <div className="flex min-h-svh flex-col">
         <header className="flex h-16 items-center gap-2 border-b px-4 sm:px-6">
           <Link href="/"><Logo /></Link>
+          {user.isPlatformAdmin ? (
+            <Button asChild variant="ghost" size="sm" className="ml-4">
+              <Link href="/dashboard/platform">{(await getTranslations("dashboard.nav"))("platform")}</Link>
+            </Button>
+          ) : null}
           <div className="ml-auto flex items-center gap-1">
             <LocaleSwitcher />
             <ThemeToggle />
-            <UserMenu name={displayName(user)} email={user.email} avatarUrl={user.avatarUrl} isStaff={false} />
+            <UserMenu name={displayName(user)} email={user.email} avatarUrl={user.avatarUrl} isStaff={user.isPlatformAdmin} />
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-          <EmptyState
-            icon={Sparkles}
-            title={t("notStaffTitle")}
-            body={t("notStaffBody")}
-            action={<Button asChild><Link href="/">{t("browseEvents")}</Link></Button>}
-          />
-        </main>
+        {user.isPlatformAdmin ? (
+          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+        ) : (
+          <main id="main" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+            <EmptyState
+              icon={Sparkles}
+              title={t("notStaffTitle")}
+              body={t("notStaffBody")}
+              action={<Button asChild><Link href="/">{t("browseEvents")}</Link></Button>}
+            />
+          </main>
+        )}
       </div>
     );
   }

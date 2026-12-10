@@ -58,7 +58,8 @@ export async function requireStaff(nextPath: string): Promise<OrgContext> {
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=${encodeURIComponent(nextPath)}`);
   const ctx = await getOrgContext();
-  if (!ctx) redirect("/dashboard");
+  // A platform owner with no organization yet goes to the page that creates one
+  if (!ctx) redirect(user.isPlatformAdmin ? "/dashboard/platform" : "/dashboard");
   return ctx;
 }
 
