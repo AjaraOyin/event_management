@@ -1033,5 +1033,120 @@
       "signInRequired": "Veuillez d'abord vous connecter.",
       "generic": "Une erreur s'est produite. Veuillez réessayer."
     }
+  },
+  "eventTabs": {
+    "label": "Sections de l'événement",
+    "overview": "Vue d'ensemble",
+    "registrations": "Inscriptions",
+    "attendance": "Présences"
+  },
+  "tables": {
+    "search": "Rechercher un nom, un e-mail, une réponse…",
+    "status": "Statut",
+    "allStatuses": "Tous les statuts",
+    "columns": "Colonnes",
+    "showColumns": "Afficher les colonnes",
+    "showing": "{from}–{to} sur {total}",
+    "noResults": "Aucun résultat",
+    "perPage": "Lignes par page",
+    "rows": "{n} lignes",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "download": "Télécharger",
+    "excel": "Excel (.xlsx)",
+    "csv": "CSV",
+    "yes": "Oui",
+    "no": "Non",
+    "self": "Enregistrement autonome",
+    "cols": {
+      "name": "Nom",
+      "email": "E-mail",
+      "status": "Statut",
+      "registeredAt": "Inscription",
+      "checkedIn": "Présence",
+      "checkedInAt": "Heure d'arrivée",
+      "method": "Méthode",
+      "checkedInBy": "Enregistré par",
+      "walkIn": "Sur place"
+    },
+    "emptyRegistrations": "Aucune inscription pour l'instant.",
+    "emptyAttendance": "Personne n'est encore enregistré.",
+    "actionsFor": "Actions pour {name}",
+    "resendTicket": "Renvoyer le billet",
+    "resent": "Billet renvoyé à {email}",
+    "cancelRegistration": "Annuler l'inscription",
+    "confirmCancel": "Annuler l'inscription de {name} ? Sa place ira à la personne suivante sur la liste d'attente.",
+    "cancelled": "Inscription annulée",
+    "cancelledPromoted": "Inscription annulée. La personne suivante sur la liste d'attente a obtenu la place et a été prévenue par e-mail.",
+    "attendanceSummary": "{checkedIn} présents sur {confirmed} inscrits confirmés",
+    "rate": "{rate} % de présence"
+  },
+  "exports": {
+    "yes": "Oui",
+    "no": "Non",
+    "self": "Enregistrement autonome",
+    "online": "En ligne",
+    "sheets": {
+      "registrations": "Inscriptions",
+      "attendance": "Présences",
+      "summary": "Résumé",
+      "overview": "Vue d'ensemble",
+      "allRegistrations": "Toutes les inscriptions"
+    },
+    "cols": {
+      "event": "Événement",
+      "name": "Nom",
+      "email": "E-mail",
+      "status": "Statut",
+      "registeredAt": "Inscription ({tz})",
+      "checkedInAt": "Arrivée ({tz})",
+      "walkIn": "Sur place",
+      "language": "Langue",
+      "method": "Méthode",
+      "checkedInBy": "Enregistré par"
+    },
+    "summary": {
+      "event": "Événement",
+      "group": "Groupe",
+      "date": "Date",
+      "place": "Lieu",
+      "capacity": "Capacité",
+      "unlimited": "Illimitée",
+      "confirmed": "Confirmés",
+      "waitlisted": "Liste d'attente",
+      "pending": "Non vérifiés",
+      "cancelled": "Annulés",
+      "checkedIn": "Présents",
+      "walkIns": "Sur place",
+      "noShows": "Absents",
+      "attendanceRate": "Taux de présence",
+      "exportedAt": "Exporté le",
+      "exportedBy": "Exporté par"
+    }
+  },
+  "orgExport": {
+    "button": "Tout exporter",
+    "title": "Exporter les événements",
+    "description": "Les inscriptions de tous les événements commençant dans cette période (brouillons exclus).",
+    "from": "Du",
+    "to": "Au",
+    "format": "Format",
+    "formats": {
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV"
+    },
+    "layout": "Présentation",
+    "modes": {
+      "sheets": {
+        "title": "Une feuille par événement",
+        "body": "Avec les réponses aux questions de chaque événement, plus une feuille de synthèse."
+      },
+      "combined": {
+        "title": "Une seule feuille",
+        "body": "Toutes les inscriptions dans un seul tableau avec une colonne Événement (sans les réponses aux questions)."
+      }
+    },
+    "csvNote": "Le CSV est toujours un seul tableau combiné.",
+    "download": "Télécharger"
   }
 }

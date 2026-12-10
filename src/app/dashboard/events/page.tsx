@@ -11,6 +11,8 @@ import { managedEventsFilter, resolveManagedScope } from "@/lib/events/managed";
 import { requireStaff } from "@/lib/org/context";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { utcToWallTime } from "@/lib/datetime";
+import { OrgExportDialog } from "./org-export-dialog";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("events");
@@ -19,6 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const TABS = ["upcoming", "ongoing", "past"] as const;
 type Tab = (typeof TABS)[number];
+
+/** Calendar date (YYYY-MM-DD) in `tz`, `offsetDays` away from the instant `iso`. */
+function wallDate(iso: string, tz: string, offsetDays = 0) {
+  const at = new Date(new Date(iso).getTime() + offsetDays * 86_400_000).toISOString();
+  return utcToWallTime(at, tz).slice(0, 10);
+}
 
 export default async function EventsPage({ searchParams }: PageProps<"/dashboard/events">) {
   const ctx = await requireStaff("/dashboard/events");
@@ -52,7 +60,14 @@ export default async function EventsPage({ searchParams }: PageProps<"/dashboard
       <PageHeader
         title={t("title")}
         description={ctx.role === "admin" ? t("descriptionAdmin") : t("descriptionModerator")}
-        actions={<Button asChild><Link href="/dashboard/events/new"><CalendarPlus className="size-4" /> {t("new")}</Link></Button>}
+        actions={
+          <>
+            {ctx.role === "admin" ? (
+              <OrgExportDialog defaultFrom={wallDate(now, ctx.org.timezone, -30)} defaultTo={wallDate(now, ctx.org.timezone)} />
+            ) : null}
+            <Button asChild><Link href="/dashboard/events/new"><CalendarPlus className="size-4" /> {t("new")}</Link></Button>
+          </>
+        }
       />
 
       <nav className="mb-6 inline-flex rounded-xl bg-muted p-1" aria-label={t("tabsLabel")}>

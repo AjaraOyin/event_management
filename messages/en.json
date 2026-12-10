@@ -1033,5 +1033,120 @@
       "signInRequired": "Please sign in first.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "eventTabs": {
+    "label": "Event sections",
+    "overview": "Overview",
+    "registrations": "Registrations",
+    "attendance": "Attendance"
+  },
+  "tables": {
+    "search": "Search name, email, answers…",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "columns": "Columns",
+    "showColumns": "Show columns",
+    "showing": "{from}–{to} of {total}",
+    "noResults": "No results",
+    "perPage": "Rows per page",
+    "rows": "{n} rows",
+    "previous": "Previous page",
+    "next": "Next page",
+    "download": "Download",
+    "excel": "Excel (.xlsx)",
+    "csv": "CSV",
+    "yes": "Yes",
+    "no": "No",
+    "self": "Self check-in",
+    "cols": {
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "registeredAt": "Registered",
+      "checkedIn": "Checked in",
+      "checkedInAt": "Check-in time",
+      "method": "Method",
+      "checkedInBy": "Checked in by",
+      "walkIn": "Walk-in"
+    },
+    "emptyRegistrations": "No registrations yet.",
+    "emptyAttendance": "No one has checked in yet.",
+    "actionsFor": "Actions for {name}",
+    "resendTicket": "Resend ticket",
+    "resent": "Ticket sent again to {email}",
+    "cancelRegistration": "Cancel registration",
+    "confirmCancel": "Cancel {name}'s registration? Their seat goes to the next person on the waitlist.",
+    "cancelled": "Registration cancelled",
+    "cancelledPromoted": "Registration cancelled. The next person on the waitlist got the seat and was emailed.",
+    "attendanceSummary": "{checkedIn} checked in out of {confirmed} confirmed",
+    "rate": "{rate}% attendance"
+  },
+  "exports": {
+    "yes": "Yes",
+    "no": "No",
+    "self": "Self check-in",
+    "online": "Online",
+    "sheets": {
+      "registrations": "Registrations",
+      "attendance": "Attendance",
+      "summary": "Summary",
+      "overview": "Overview",
+      "allRegistrations": "All registrations"
+    },
+    "cols": {
+      "event": "Event",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "registeredAt": "Registered ({tz})",
+      "checkedInAt": "Checked in ({tz})",
+      "walkIn": "Walk-in",
+      "language": "Language",
+      "method": "Method",
+      "checkedInBy": "Checked in by"
+    },
+    "summary": {
+      "event": "Event",
+      "group": "Group",
+      "date": "Date",
+      "place": "Place",
+      "capacity": "Capacity",
+      "unlimited": "Unlimited",
+      "confirmed": "Confirmed",
+      "waitlisted": "Waitlisted",
+      "pending": "Unverified",
+      "cancelled": "Cancelled",
+      "checkedIn": "Checked in",
+      "walkIns": "Walk-ins",
+      "noShows": "No-shows",
+      "attendanceRate": "Attendance rate",
+      "exportedAt": "Exported at",
+      "exportedBy": "Exported by"
+    }
+  },
+  "orgExport": {
+    "button": "Export all",
+    "title": "Export events",
+    "description": "Registrations of every event starting in this date range (drafts excluded).",
+    "from": "From",
+    "to": "To",
+    "format": "Format",
+    "formats": {
+      "xlsx": "Excel (.xlsx)",
+      "csv": "CSV"
+    },
+    "layout": "Layout",
+    "modes": {
+      "sheets": {
+        "title": "One sheet per event",
+        "body": "Includes each event's custom answers, plus an overview sheet."
+      },
+      "combined": {
+        "title": "One combined sheet",
+        "body": "All registrations in one table with an Event column (custom answers left out)."
+      }
+    },
+    "csvNote": "CSV is always one combined table.",
+    "download": "Download"
   }
 }

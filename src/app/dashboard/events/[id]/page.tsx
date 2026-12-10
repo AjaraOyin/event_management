@@ -16,6 +16,7 @@ import { Comoderators } from "./comoderators";
 import { EventActions } from "./event-actions";
 import { RegistrationQr } from "./registration-qr";
 import { RecentRegistrations } from "./recent-registrations";
+import { EventTabs } from "./event-tabs";
 
 export async function generateMetadata({ params }: PageProps<"/dashboard/events/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -111,6 +112,8 @@ export default async function EventOverviewPage({ params }: PageProps<"/dashboar
           />
         </div>
       </header>
+
+      <EventTabs eventId={id} active="overview" counts={{ registrations: event.confirmed_count + event.waitlist_count, attendance: event.checked_in_count }} />
 
       <section className="grid gap-4 sm:grid-cols-3" aria-label={t("statsLabel")}>
         {stats.map(({ label, value, icon: Icon }) => (
