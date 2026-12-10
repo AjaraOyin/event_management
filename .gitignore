@@ -35,3 +35,6 @@ Thumbs.db
 # copied in by scripts/push-production-auth.sh
 deploy/production/supabase/templates/
 deploy/production/supabase/.temp/
+
+.vercel
+.env*

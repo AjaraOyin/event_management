@@ -5,8 +5,8 @@
 project_id = "gather-production"
 
 [auth]
-site_url = "https://gather-events.vercel.app"
-additional_redirect_urls = ["https://gather-events.vercel.app/**"]
+site_url = "https://gather-events-app.vercel.app"
+additional_redirect_urls = ["https://gather-events-app.vercel.app/**"]
 
 [auth.rate_limit]
 # Emails per hour through our SMTP (Brevo allows 300/day; the app caps its own sends at 250/day)
