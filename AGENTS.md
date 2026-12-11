@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project handoff
+
+Before doing anything in this repo, read `docs/HANDOFF.md` (current status, rules, next steps), then `docs/PLAN.md` (decision log) and `docs/SYSTEM_GUIDE.md` (how the system works, file map).
