@@ -96,7 +96,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/dashboard/
       </form>
 
       {entries.length ? (
-        <div className="overflow-x-auto rounded-xl border bg-card">
+        <div className="overflow-x-auto rounded-xl border bg-card" tabIndex={0} role="region" aria-label={t("title")}>
           <table className="w-full text-sm">
             <thead className="text-left text-muted-foreground">
               <tr className="border-b">

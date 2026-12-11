@@ -98,7 +98,7 @@ All the decisions, with their reasons, are recorded as D1–D38 in [PLAN.md](PLA
 2. **Admin / service-role client** (`src/lib/supabase/admin.ts`): bypasses RLS. It is used only on the server, after the code has checked permissions itself, or for flows with no signed-in user (open registration, emailed links, the cron). The file imports `server-only`, so the build fails if browser code ever imports it.
 
 **Where the rules live (defence in depth):**
-1. `src/proxy.ts` gives a fast redirect to /login for `/dashboard` and `/me`. This is for convenience, not security.
+1. `src/proxy.ts` gives a fast redirect to /login for `/dashboard` and `/me`. This is for convenience, not security. It also attaches the Content Security Policy to every page (6.13).
 2. Pages and actions check permissions again: `requireStaff`, `getAdminContext`, `getManagedEvent`.
 3. Postgres RLS is the real wall. Even if the app code had a bug, the database refuses rows the user may not see.
 
@@ -317,6 +317,24 @@ Undo is possible and is audited. **Live counters** use Supabase Realtime: the da
 - No GET request changes data (protects against link scanners)
 - Seed data uses `@demo.example.test`, which real email providers refuse, so testing can't burn the quota
 - An audit log for staff actions and exports
+- A Content Security Policy with a per-request nonce, plus HSTS, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy, and a permissions policy that allows only the camera (6.13)
+
+### 6.13 Polish: accessibility, mobile, loading, errors, headers (Phase 10)
+- **How it was checked:** a script opened every page as each role (anonymous, participant, moderator, admin), in English and French, in light and dark themes, at 375 px and 1280 px. It ran **axe-core** (an automated accessibility checker) on each page and measured horizontal overflow. The first run flagged about 400 rule violations (counted per page variant, mostly a few shared components repeated everywhere); the final run found none. Keyboard order was checked by tabbing through each page.
+- **Brand colours** (`src/lib/brand.ts`): organizations pick any colour, which may be unreadable. `accessibleOn()` mixes the colour toward black or white in 5% steps until it reaches 4.5:1 contrast. `brandAttrs()` produces one shade for light mode and one for dark mode as CSS variables, and `globals.css` picks the right one with `[data-brand]` / `.dark [data-brand]`.
+- **Landmarks and headings:** each page has exactly one `<main>` (the shadcn sidebar's own `<main>` became a `div`), a skip link, and headings in order (`EmptyState` and `EventCard` take a `heading` level).
+- **Accessible names:** an icon button's name must contain its visible text, so the language and account buttons use hidden prefixes ("Language: EN") instead of `aria-label` overrides.
+- **Forms:** help and error text are linked with `aria-describedby`; after a failed submit, focus moves to the first invalid field.
+- **Tables and charts** that scroll sideways are focusable regions with a label, so keyboard users can scroll them.
+- **Motion:** `prefers-reduced-motion` turns off animations (spinners stay).
+- **Loading:** `loading.tsx` files show skeletons (`src/components/skeletons.tsx`) on the slow pages. A screen reader hears "Loading…" once.
+- **Errors:** `error.tsx` in the public area and the dashboard renders `ErrorState` (`src/components/error-state.tsx`), which shows a translated message, a retry button and a reference code (the error *digest*, which matches the server log). `global-error.tsx` covers crashes in the root layout itself.
+- **Content Security Policy** (`src/lib/security/csp.ts`, applied in `src/proxy.ts`):
+  - every request gets a random **nonce**; only scripts carrying it may run (`'strict-dynamic'` lets those scripts load others, such as Turnstile);
+  - Next.js stamps the nonce on its own scripts, and the root layout passes it to the theme script;
+  - Supabase (including its realtime WebSocket) and Cloudflare are the only outside origins the browser may talk to;
+  - `frame-ancestors 'none'` stops other sites from framing the app (clickjacking).
+  - Two libraries had to adapt: Zod 4 probes `new Function` (now `jitless`), and the image compressor tried to load a worker from a CDN (now runs on the main thread).
 
 ---
 
@@ -338,14 +356,15 @@ The project followed the brief in `event-management-system-prompt.md`:
 | 7 Tables and exports | `ac0b32f` | 2026-12-10 |
 | 8 AI flyers | `8a52864` | 2026-12-10 |
 | 9 Analytics, feedback, reminders, audit log, cron | `c452ecd` | 2026-12-10 |
-| 10 Polish (accessibility, mobile, README) | not yet | |
+| 10 Polish (accessibility, mobile, skeletons, error pages, CSP, README) | "Phase 10" commit | 2026-12-11 |
 | 11 Stretch goals | not yet | |
 
 3. **Testing at three levels:**
    - **Unit tests** (`tests/unit`): tokens, dates, CSV parsing, exports, AI schemas, cron windows, i18n key parity…
    - **RLS tests** (`tests/rls`): they create real users (admin, moderators, participants from **two orgs**), sign in as each, and prove that every one of them can't read or write what they shouldn't. They also test capacity, waitlist and check-in against the real database functions.
    - **Browser tests:** each phase was driven in headless Chrome (puppeteer) as each role, including French, mobile widths and email rendering in Mailpit.
-   - In total there are about 167 tests in 15 files, run with `npm test`.
+   - **Accessibility audit** (Phase 10): axe-core on every page and role, both languages, both themes, phone and desktop widths.
+   - In total there are 181 tests in 16 files, run with `npm test`.
 4. **Local development:** Supabase runs in Docker (`npm run db:start`). All emails are caught by **Mailpit** (http://127.0.0.1:54324), so nothing reaches a real inbox. `npm run seed` creates "Demo University" with 4 clubs, 15 events and about 200 registrations.
 
 ---
@@ -366,13 +385,13 @@ The project followed the brief in `event-management-system-prompt.md`:
 | File | Purpose |
 |---|---|
 | `event-management-system-prompt.md` | The original brief (requirements) |
-| `docs/PLAN.md` | Architecture plan and decision log (D1–D38) |
+| `docs/PLAN.md` | Architecture plan and decision log (D1–D44) |
 | `docs/schema-draft.sql` | The first schema draft (historical) |
 | `docs/HANDOFF.md` | Notes for whoever (or whichever AI agent) continues the work |
-| `README.md` | Setup instructions |
+| `README.md` | Setup and deployment guide, environment variables, free-tier limits |
 | `AGENTS.md` | Instructions for AI coding agents (Next 16 warning, pointer to the handoff) |
 | `.env.example` | Every environment variable, with empty values and explanations (committed). Real values go in `.env.local` (git-ignored) |
-| `next.config.ts` | Next config: Cache Components off (D16), image hosts, next-intl plugin |
+| `next.config.ts` | Next config: Cache Components off (D16), image hosts, next-intl plugin, security headers |
 | `vercel.json` | Region and daily cron |
 | `vitest.config.mts`, `eslint.config.mjs`, `tsconfig.json`, `components.json` | Tool configs (`components.json` is for shadcn) |
 
@@ -397,7 +416,9 @@ The project followed the brief in `event-management-system-prompt.md`:
 ### `src/app/` (routes)
 | Path | Page or endpoint |
 |---|---|
-| `layout.tsx`, `globals.css`, `not-found.tsx` | Root HTML, theme and fonts, 404 |
+| `layout.tsx`, `globals.css`, `not-found.tsx` | Root HTML, theme and fonts (passes the CSP nonce to the theme script), 404 |
+| `global-error.tsx`, `(site)/error.tsx`, `dashboard/error.tsx` | Error screens: retry button and reference code |
+| `**/loading.tsx` | Skeletons while a page loads (dashboard, event overview, org page, event page, My events) |
 | `(site)/layout.tsx` | Public header and footer |
 | `(site)/page.tsx` | `/`: list of orgs, or redirect to the single org |
 | `(site)/o/[org]/page.tsx`, `filter-bar.tsx`, `past/page.tsx` | Org landing with filters; past events archive |
@@ -465,7 +486,9 @@ The project followed the brief in `event-management-system-prompt.md`:
 | `rate-limit.ts`, `turnstile.ts` | Rate limiting via the DB function; CAPTCHA check |
 | `sanitize.ts` | HTML allowlist |
 | `dates.ts`, `datetime.ts` | Formatting in a timezone; wall-clock ↔ UTC |
-| `ics.ts`, `qr.ts`, `storage.ts`, `brand.ts`, `slug.ts` | Calendar files, QR images, storage URLs, colour contrast, slugs |
+| `ics.ts`, `qr.ts`, `storage.ts`, `slug.ts` | Calendar files, QR images, storage URLs, slugs |
+| `brand.ts` | Colour contrast; `brandAttrs` gives an org colour a readable shade for each theme |
+| `security/csp.ts` | Builds the Content Security Policy and the per-request nonce |
 | `audit.ts` | `logAudit()` for app-level events (exports, undo) |
 | `env.server.ts`, `env.public.ts` | Zod-validated environment variables |
 | `action-result.ts` | Shared `{ ok, error }` result type for Server Actions |
@@ -479,7 +502,8 @@ The project followed the brief in `event-management-system-prompt.md`:
 | `src/components/events/` | Event card, cover upload (compressed in the browser), rich text editor, tags input |
 | `src/components/checkin/` | Sound and vibration feedback, live counts hook |
 | `src/components/charts/` | Recharts wrappers and chart cards with a "Show data" table |
-| `src/components/tables/data-table.tsx` | Generic TanStack table |
+| `src/components/tables/data-table.tsx` | Generic TanStack table (labelled, keyboard-scrollable) |
+| `src/components/empty-state.tsx`, `error-state.tsx`, `skeletons.tsx` | Empty lists, error screens, loading skeletons |
 | `src/i18n/` | Locale config and resolution |
 | `src/types/database.ts` | Generated DB types (don't edit by hand) |
 | `messages/en.json`, `fr.json` | All UI strings |
@@ -505,6 +529,9 @@ These make good interview stories (situation → problem → fix):
     - The `gather-events.vercel.app` name belonged to someone else, which cost an hour of debugging a stranger's 500 errors.
     - On Supabase cloud, `pgcrypto` lives in the `extensions` schema, so calls must be schema-qualified.
     - The proxy now fails open, so a session-refresh error can't take down the whole site.
+12. **Org colours made text unreadable.** A club could pick yellow, and white text on it failed contrast; dark mode made it worse. **Fix:** compute a contrast-safe shade per theme at render time (`brandAttrs`) and select it in CSS, so the theme toggle still works without JavaScript.
+13. **The CSP broke forms silently.** After adding the policy, every page with a form logged "blocked eval". Zod 4 tests whether `new Function` works to speed up validation. **Fix:** `z.config({ jitless: true })`. The same audit caught the image compressor loading code from a CDN.
+14. **An invisible caption made the page scroll sideways on phones.** A screen-reader-only table caption is `position: absolute`. With no positioned parent it escaped the table's scroll box and widened the page to 748 px. **Fix:** `relative` on the scroll wrapper. Found by measuring overflow at 375 px on every page, not by eye.
 
 ---
 
@@ -539,6 +566,12 @@ next-intl with two message files and a test that keeps their keys identical. The
 
 **Q: How did you test it?**
 Unit tests for pure logic; RLS tests against a real local Postgres with real users from two orgs; and end-to-end runs in headless Chrome for every role, in both languages and at mobile width. Each phase ended with lint, type-check, tests and build.
+
+**Q: How did you make it accessible?**
+I ran axe-core on every page as every role, in both languages and both themes, at phone and desktop width, and fixed everything until it reported zero. The main fixes: brand colours are adjusted automatically to keep 4.5:1 contrast; there's one `main` landmark per page and headings are in order; buttons' accessible names contain their visible text; form errors are linked to their fields and focus moves to the first error; scrollable tables are keyboard-reachable; reduced motion is respected. Automated tools catch only part of the problems, so I also tabbed through every page.
+
+**Q: What security headers does it send, and why a nonce?**
+A Content Security Policy with a fresh random nonce per request: only scripts carrying that nonce run, so an injected `<script>` is inert even if sanitizing ever failed. `'strict-dynamic'` lets trusted scripts load what they need, such as Turnstile. Also HSTS, `X-Frame-Options: DENY` plus `frame-ancestors 'none'` against clickjacking, `nosniff`, a strict referrer policy, and a permissions policy that only allows the camera for the scanner. The cost is that every page is rendered per request, which this app already did.
 
 **Q: What would you do with more time or money?**
 - A custom email domain (better deliverability; Resend becomes possible).

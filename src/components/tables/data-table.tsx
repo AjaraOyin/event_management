@@ -40,6 +40,7 @@ export function DataTable<T>({
   initialHidden = {},
   toolbar,
   emptyMessage,
+  label,
 }: {
   columns: ColumnDef<T, unknown>[];
   data: T[];
@@ -47,6 +48,8 @@ export function DataTable<T>({
   initialHidden?: VisibilityState;
   toolbar?: React.ReactNode;
   emptyMessage: string;
+  /** Names the table for screen readers (caption + scroll region). */
+  label: string;
 }) {
   const t = useTranslations("tables");
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -108,8 +111,9 @@ export function DataTable<T>({
         {toolbar}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="relative overflow-x-auto rounded-xl border bg-card" tabIndex={0} role="region" aria-label={label}>
         <table className="w-full text-sm">
+          <caption className="sr-only">{label}</caption>
           <thead className="bg-muted/50 text-left">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>

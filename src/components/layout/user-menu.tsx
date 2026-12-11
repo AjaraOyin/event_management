@@ -33,7 +33,8 @@ export function UserMenu({ name, email, avatarUrl, isStaff }: Props) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("account")}>
+        <Button variant="ghost" size="icon" className="rounded-full">
+          <span className="sr-only">{t("account")}: </span>
           <Avatar className="size-8">
             {avatarUrl ? <AvatarImage src={avatarUrl} alt="" /> : null}
             <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">{initials}</AvatarFallback>

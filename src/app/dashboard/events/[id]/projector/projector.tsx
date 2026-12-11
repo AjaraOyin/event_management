@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Maximize, Minimize, X } from "lucide-react";
 import { useLiveCounts, type Counts } from "@/components/checkin/use-live-counts";
 import { getVenueQr } from "@/features/checkin/actions";
+import { accessibleOn } from "@/lib/brand";
 
 type Qr = Awaited<ReturnType<typeof getVenueQr>>;
 
@@ -71,7 +72,7 @@ export function Projector({ eventId, title, orgName, color, initialCounts }: { e
         <div className="max-w-xl lg:text-left">
           <p className="text-xl font-medium text-neutral-500">{orgName}</p>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">{title}</h1>
-          <p className="mt-6 text-2xl font-semibold" style={{ color }}>{t("scanToCheckIn")}</p>
+          <p className="mt-6 text-2xl font-semibold" style={{ color: accessibleOn(color, "#ffffff") }}>{t("scanToCheckIn")}</p>
           <p className="mt-2 text-lg text-neutral-500">{t("instructions")}</p>
           <p className="mt-8 text-3xl font-bold tabular-nums">{t("count", { checkedIn: counts.checkedIn, confirmed: counts.confirmed })}</p>
         </div>

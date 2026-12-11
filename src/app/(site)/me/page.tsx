@@ -45,7 +45,7 @@ export default async function MyEventsPage() {
   const statusBadge = (r: (typeof all)[number]) =>
     r.status === "waitlisted" ? <Badge variant="outline" className="gap-1"><Hourglass className="size-3" /> {t("waitlisted")}</Badge>
       : r.status === "pending_verification" ? <Badge variant="outline" className="gap-1"><MailCheck className="size-3" /> {t("pending")}</Badge>
-        : <Badge className="gap-1 bg-emerald-600 text-white"><Ticket className="size-3" /> {t("confirmed")}</Badge>;
+        : <Badge className="gap-1 bg-emerald-700 text-white"><Ticket className="size-3" /> {t("confirmed")}</Badge>;
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">

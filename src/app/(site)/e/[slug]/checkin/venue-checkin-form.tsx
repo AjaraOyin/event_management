@@ -46,7 +46,7 @@ export function VenueCheckinForm({ slug, venueToken, eventTitle, orgName, user, 
 
   if (done) {
     return (
-      <div className="rounded-3xl bg-emerald-600 p-8 text-center text-white shadow-lg animate-in fade-in zoom-in-95">
+      <div className="rounded-3xl bg-emerald-700 p-8 text-center text-white shadow-lg animate-in fade-in zoom-in-95">
         <CheckCircle2 className="mx-auto size-24" strokeWidth={2.5} />
         <p className="mt-4 text-3xl font-extrabold">{done.already ? t("alreadyTitle") : t("doneTitle")}</p>
         <p className="mt-2 text-xl font-semibold">{done.name}</p>

@@ -47,6 +47,7 @@ export function AttendanceTable({ eventId, timezone, rows }: { eventId: string; 
       columns={columns}
       data={rows}
       emptyMessage={t("emptyAttendance")}
+      label={t("attendanceLabel")}
       statusFilter={{ column: "method", options: (["ticket", "venue", "manual"] as const).map((m) => ({ value: m, label: tm(m) })) }}
       toolbar={<ExportMenu eventId={eventId} type="attendance" />}
     />

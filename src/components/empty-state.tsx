@@ -8,12 +8,15 @@ export function EmptyState({
   body,
   action,
   className,
+  heading: Heading = "h2",
 }: {
   icon: LucideIcon;
   title: string;
   body: string;
   action?: React.ReactNode;
   className?: string;
+  /** "h1" when the empty state is the whole page (error pages, access denied). */
+  heading?: "h1" | "h2";
 }) {
   return (
     <div className={cn("flex flex-col items-center rounded-2xl border border-dashed px-6 py-14 text-center", className)}>
@@ -23,7 +26,7 @@ export function EmptyState({
           <Icon className="size-7" aria-hidden="true" />
         </div>
       </div>
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <Heading className="text-lg font-semibold">{title}</Heading>
       <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">{body}</p>
       {action ? <div className="mt-6">{action}</div> : null}
     </div>

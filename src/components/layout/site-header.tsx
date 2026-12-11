@@ -16,11 +16,12 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link href="/" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4" aria-label={t("home")}>
+        <Link href="/" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4">
           <Logo />
+          <span className="sr-only"> ({t("home")})</span>
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-1 text-sm sm:flex" aria-label="Main">
+        <nav className="ml-4 hidden items-center gap-1 text-sm sm:flex" aria-label={t("mainNav")}>
           {isStaff ? (
             <Button asChild variant="ghost" size="sm">
               <Link href="/dashboard">{t("dashboard")}</Link>

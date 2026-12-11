@@ -28,6 +28,13 @@ type Props = {
   turnstileSiteKey: string;
 };
 
+/** DOM id of a field from its error key ("name", "email", "answers.<question id>"). */
+function fieldId(key: string) {
+  if (key === "name") return "reg-name";
+  if (key === "email") return "reg-email";
+  return `q-${key.replace(/^answers\./, "")}`;
+}
+
 export function RegisterForm({ eventId, slug, mode, isFull, questions, user, allowedDomains, turnstileSiteKey }: Props) {
   const t = useTranslations("public.registerForm");
   const locale = useLocale();
@@ -69,7 +76,16 @@ export function RegisterForm({ eventId, slug, mode, isFull, questions, user, all
       if (q.required && empty) local[`answers.${q.id}`] = t("errors.required");
     }
     setErrors(local);
-    if (Object.keys(local).length) return void toast.error(t("errors.fix"));
+    const firstInvalid = Object.keys(local)[0];
+    if (firstInvalid) {
+      // Move keyboard and screen-reader users straight to the first problem
+      requestAnimationFrame(() => {
+        const el = document.getElementById(fieldId(firstInvalid));
+        // groups (choices) aren't focusable themselves: focus their first option
+        (el?.querySelector<HTMLElement>("button, input, textarea") ?? el)?.focus();
+      });
+      return void toast.error(t("errors.fix"));
+    }
     if (needsCaptcha && !captcha) return void toast.error(t("errors.captcha"));
 
     startTransition(async () => {
@@ -150,57 +166,73 @@ export function RegisterForm({ eventId, slug, mode, isFull, questions, user, all
     );
   }
 
-  const err = (k: string) => (errors[k] ? <p className="text-sm text-destructive" role="alert">{errors[k]}</p> : null);
+  /** Error and help texts are linked to their field (aria-describedby) so they're read when the field gets focus. */
+  const err = (k: string) => (errors[k] ? <p id={`${fieldId(k)}-error`} className="text-sm text-destructive" role="alert">{errors[k]}</p> : null);
+  const describedBy = (k: string, hasHelp = false) =>
+    [hasHelp ? `${fieldId(k)}-help` : null, errors[k] ? `${fieldId(k)}-error` : null].filter(Boolean).join(" ") || undefined;
+  const required = <span className="text-destructive" aria-hidden="true"> *</span>;
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
       <div className="space-y-1.5">
         <Label htmlFor="reg-name">{t("name")}</Label>
-        <Input id="reg-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={Boolean(errors.name)} />
+        <Input id="reg-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={describedBy("name")} />
         {err("name")}
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="reg-email">{t("email")}</Label>
         {user ? (
-          <p id="reg-email" className="rounded-md bg-muted px-3 py-2 text-sm">{user.email}</p>
+          <Input id="reg-email" type="email" value={user.email} readOnly className="bg-muted" />
         ) : (
-          <Input id="reg-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(errors.email)} />
+          <Input id="reg-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-required="true" aria-invalid={Boolean(errors.email)} aria-describedby={describedBy("email", mode === "email_verified")} />
         )}
-        {mode === "email_verified" && !user ? <p className="text-xs text-muted-foreground">{t("codeHint")}</p> : null}
+        {mode === "email_verified" && !user ? <p id="reg-email-help" className="text-xs text-muted-foreground">{t("codeHint")}</p> : null}
         {err("email")}
       </div>
 
       {questions.map((q) => {
-        const id = `q-${q.id}`;
+        const key = `answers.${q.id}`;
+        const id = fieldId(key);
         const value = answers[q.id];
-        const label = (
-          <Label htmlFor={id}>
-            {q.label} {q.required ? <span className="text-destructive" aria-hidden="true">*</span> : <span className="font-normal text-muted-foreground">({t("optional")})</span>}
-          </Label>
+        const isGroup = q.type === "single_choice" || q.type === "multiple_choice";
+        const labelText = (
+          <>
+            {q.label}
+            {q.required ? required : <span className="font-normal text-muted-foreground"> ({t("optional")})</span>}
+          </>
         );
+        // Choice questions are groups: the question text names the group (a <label for> can't point at a div)
+        const label = isGroup
+          ? <p id={`${id}-label`} className="text-sm leading-none font-medium">{labelText}</p>
+          : <Label htmlFor={id}>{labelText}</Label>;
+        const a11y = {
+          "aria-required": q.required ? ("true" as const) : undefined,
+          "aria-invalid": Boolean(errors[key]),
+          "aria-describedby": describedBy(key, Boolean(q.help_text)),
+        };
         return (
           <div key={q.id} className="space-y-1.5">
             {q.type === "checkbox" ? (
               <label htmlFor={id} className="flex items-start gap-2.5 text-sm">
-                <Checkbox id={id} checked={value === true} onCheckedChange={(c) => setAnswer(q.id, c === true)} className="mt-0.5" />
-                <span>{q.label}{q.required ? <span className="text-destructive"> *</span> : null}</span>
+                <Checkbox id={id} checked={value === true} onCheckedChange={(c) => setAnswer(q.id, c === true)} className="mt-0.5" {...a11y} />
+                <span>{q.label}{q.required ? required : null}</span>
               </label>
             ) : (
               label
             )}
-            {q.help_text ? <p className="text-xs text-muted-foreground">{q.help_text}</p> : null}
-            {q.type === "short_text" ? <Input id={id} value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} maxLength={500} /> : null}
-            {q.type === "long_text" ? <Textarea id={id} rows={3} value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} maxLength={3000} /> : null}
-            {q.type === "number" ? <Input id={id} type="number" inputMode="decimal" value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} /> : null}
+            {q.help_text ? <p id={`${id}-help`} className="text-xs text-muted-foreground">{q.help_text}</p> : null}
+            {q.type === "short_text" ? <Input id={id} value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} maxLength={500} {...a11y} /> : null}
+            {q.type === "long_text" ? <Textarea id={id} rows={3} value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} maxLength={3000} {...a11y} /> : null}
+            {q.type === "number" ? <Input id={id} type="number" inputMode="decimal" value={(value as string) ?? ""} onChange={(e) => setAnswer(q.id, e.target.value)} {...a11y} /> : null}
             {q.type === "single_choice" ? (
-              <RadioGroup id={id} value={(value as string) ?? ""} onValueChange={(v) => setAnswer(q.id, v)} className="gap-1.5">
+              <RadioGroup id={id} value={(value as string) ?? ""} onValueChange={(v) => setAnswer(q.id, v)} className="gap-1.5" aria-labelledby={`${id}-label`} {...a11y}>
                 {q.options.map((o) => (
                   <label key={o} className="flex items-center gap-2 text-sm"><RadioGroupItem value={o} /> {o}</label>
                 ))}
               </RadioGroup>
             ) : null}
             {q.type === "multiple_choice" ? (
-              <div id={id} className="space-y-1.5">
+              <div id={id} role="group" className="space-y-1.5" aria-labelledby={`${id}-label`} aria-describedby={a11y["aria-describedby"]}>
                 {q.options.map((o) => {
                   const list = (value as string[]) ?? [];
                   return (

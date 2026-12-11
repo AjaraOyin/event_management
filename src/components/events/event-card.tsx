@@ -9,7 +9,18 @@ import { coverUrl } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
 /** Public event card: big date badge, cover, group chip, title, spots left. */
-export function EventCard({ event, past = false, priority = false }: { event: CardEvent; past?: boolean; priority?: boolean }) {
+export function EventCard({
+  event,
+  past = false,
+  priority = false,
+  heading: Heading = "h3",
+}: {
+  event: CardEvent;
+  past?: boolean;
+  priority?: boolean;
+  /** Keep heading levels in order: "h2" when the list sits directly under the page's h1. */
+  heading?: "h2" | "h3";
+}) {
   const t = useTranslations("public.card");
   const locale = useLocale();
   const { title } = localized(event, locale);
@@ -53,11 +64,11 @@ export function EventCard({ event, past = false, priority = false }: { event: Ca
 
       <div className="flex flex-1 flex-col p-4">
         {event.group ? (
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ backgroundColor: `color-mix(in oklab, ${color} 14%, transparent)`, color: `color-mix(in oklab, ${color} 75%, var(--foreground))` }}>
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ backgroundColor: `color-mix(in oklab, ${color} 14%, transparent)`, color: `color-mix(in oklab, ${color} 55%, var(--foreground))` }}>
             {event.group.name}
           </span>
         ) : null}
-        <h3 className="mt-2 line-clamp-2 text-lg leading-snug font-semibold group-hover:underline">{title}</h3>
+        <Heading className="mt-2 line-clamp-2 text-lg leading-snug font-semibold group-hover:underline">{title}</Heading>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
           <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
           {formatEventStart(event.starts_at, event.timezone, locale)} · {timeZoneLabel(event.timezone, new Date(event.starts_at), locale)}

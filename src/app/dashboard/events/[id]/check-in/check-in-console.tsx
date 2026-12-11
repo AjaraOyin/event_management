@@ -145,16 +145,17 @@ function ResultOverlay({ overlay, onClose }: { overlay: NonNullable<Overlay>; on
       aria-live="assertive"
       className={cn(
         "fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 p-8 text-center text-white animate-in fade-in zoom-in-95 duration-150",
-        ok ? "bg-emerald-600" : warn ? "bg-amber-500" : "bg-red-600",
+        // 700 shades: white text stays above 4.5:1 even for the small lines
+        ok ? "bg-emerald-700" : warn ? "bg-amber-700" : "bg-red-700",
       )}
     >
       <Icon className="size-32 drop-shadow-lg" strokeWidth={2.5} />
       <p className="text-4xl font-extrabold tracking-tight">{t(`results.${overlay.result}.title`)}</p>
       {overlay.name ? <p className="text-2xl font-semibold">{overlay.name}</p> : null}
-      <p className="max-w-sm text-lg opacity-90">
+      <p className="max-w-sm text-lg">
         {t(`results.${overlay.result}.body`, { time: time(overlay.checkedInAt), event: overlay.otherEvent ?? "" })}
       </p>
-      <p className="mt-6 text-sm opacity-75">{t("tapToContinue")}</p>
+      <p className="mt-6 text-sm">{t("tapToContinue")}</p>
     </button>
   );
 }

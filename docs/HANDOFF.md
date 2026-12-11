@@ -1,7 +1,7 @@
 # Handoff note for the next coding agent
 
-**Read this first, then `docs/PLAN.md` (decisions D1–D38), then `docs/SYSTEM_GUIDE.md` (how everything works and a file map).**
-Last updated: 2026-12-11. Last commit: `c452ecd` (Phase 9), branch `main`, working tree clean apart from these docs.
+**Read this first, then `docs/PLAN.md` (decisions D1–D44), then `docs/SYSTEM_GUIDE.md` (how everything works and a file map).**
+Last updated: 2026-12-11. Last commit: the "Phase 10" commit on branch `main` (`git log -1` for the hash).
 
 ---
 
@@ -21,63 +21,30 @@ The owner is a Master's student in AI, comfortable with code. They want you to d
 |---|---|
 | 1 Foundation, 2 Admin & moderators, 3 Events, 4 Public side, 5 Registration | ✅ done |
 | Deploy (Vercel + Supabase cloud + Brevo) | ✅ done |
-| 6 Check-in, 7 Tables & exports, 8 AI flyers, 9 Analytics/feedback/reminders/audit/cron | ✅ done, pushed, deployed |
-| **10 Polish & deploy** | ⏭️ **next: start here** |
-| 11 Stretch goals | later |
+| 6 Check-in, 7 Tables & exports, 8 AI flyers, 9 Analytics/feedback/reminders/audit/cron | ✅ done, deployed. Production migrations applied (verified with `--dry-run`). |
+| 10 Polish & deploy (accessibility, mobile, skeletons, error pages, CSP, README) | ✅ done, pushed |
+| **11 Stretch goals** | ⏭️ **next: ask the owner which ones** |
 
-### Blocking item (the owner must do it, or explicitly approve you doing it)
-Two migrations are **not yet applied to the production database**:
-- `supabase/migrations/20261210000007_flyer_storage_read.sql`
-- `supabase/migrations/20261210000008_reminders_feedback_analytics.sql`
-
-Until they're applied in production:
-- saving flyers fails;
-- the Insights and Analytics pages error;
-- the cron's reminder and feedback steps fail.
-
-To apply them, the owner runs `npx supabase db push --remote` from the project folder, or pastes both files into the Supabase SQL editor (0007 first). An earlier attempt by an agent to run the push was blocked by the permission system, so **don't try to work around that; ask the owner.** To check the state: `npx supabase db push --remote --dry-run`.
-
-### Phase 9 manual checks (the owner may not have done these yet)
-1. As admin: Dashboard → Analytics (range links, charts, "Show data" tables), the event Insights tab and the Audit log (filters, paging).
-2. As a moderator: Analytics and Audit log are hidden and denied; Insights works only for their own events.
-3. Feedback link from an email: stars, comment, thank-you; reopening it shows "Update".
-4. The cron by hand: `curl -H "Authorization: Bearer $CRON_SECRET" <site>/api/cron/daily` returns a JSON report. A second run sends nothing new.
+### Still open from Phase 10 (owner actions)
+1. **Real Turnstile keys.** Production still uses Cloudflare's always-pass **test** keys, so open-registration events have no real bot protection. The owner creates a Turnstile widget for `gather-events-app.vercel.app` (README §2.4) and puts the keys in Vercel (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`), then redeploys. Keep the test keys in `.env.local`.
+2. **Live smoke test** after the Phase 10 deploy, in particular that the new Content Security Policy doesn't block anything in production: magic-link sign-in, registration with Turnstile, the ticket page, the camera scanner, realtime counters, flyer export, cover upload. Open the browser console and look for "Content-Security-Policy" errors.
+3. The Phase 9 manual checks, if not done yet: Analytics, Insights, Audit log as admin (moderators denied), the feedback link from an email, and the cron by hand (`curl -H "Authorization: Bearer $CRON_SECRET" <site>/api/cron/daily`; a second run sends nothing new).
 
 ---
 
-## 3. What to build next: Phase 10 (Polish & deploy)
+## 3. What Phase 10 changed (so you know what's there)
 
-1. **Accessibility pass**, in both languages:
-   - keyboard navigation and visible focus everywhere;
-   - labels and `aria-*` on icon buttons;
-   - colour contrast (org colours come from users, so see `src/lib/brand.ts` `readableTextOn`);
-   - headings order and `lang` attribute;
-   - the skip link (`src/components/layout/skip-link.tsx`) works;
-   - dialogs trap focus.
-2. **Mobile pass at 375px width:**
-   - every public page and the registration form;
-   - the ticket page, the check-in scanner and the projector;
-   - the dashboard tables (TanStack) and the charts.
-3. **Loading states:**
-   - `loading.tsx` skeletons for slow dashboard pages (`src/components/ui/skeleton.tsx` exists);
-   - empty states everywhere a list can be empty (`src/components/empty-state.tsx` exists).
-4. **README rewrite:** full from-scratch setup for:
-   - Supabase cloud (project, `db push`, auth URLs, `scripts/push-production-auth.sh`);
-   - Brevo (API key, verified sender, SMTP for auth);
-   - Gemini (AI Studio key);
-   - Google OAuth (consent screen, redirect URI for cloud: `https://<ref>.supabase.co/auth/v1/callback`);
-   - Turnstile;
-   - Vercel (env vars, cron, region);
-   - a free-tier limits table.
-5. **Real Turnstile keys.**
-   - Production still uses Cloudflare's always-pass **test** keys, so there is no real bot protection yet.
-   - The owner must create a Cloudflare account and a Turnstile widget for `gather-events-app.vercel.app`.
-   - The keys go into `.env.local` and Vercel (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`).
-6. **Production review:**
-   - all env vars are present in Vercel;
-   - security headers (consider adding a CSP, `X-Frame-Options`/`frame-ancestors`, `Referrer-Policy`, `Permissions-Policy` in `next.config.ts` → `headers()`; the camera must stay allowed for the scanner);
-   - a final smoke test of the live site as each role.
-7. Finish with lint + typecheck + tests + build, a manual test list for the owner, and a commit, "Phase 10: …".
+- **Accessibility** (checked with axe-core: 0 violations in en/fr, light/dark, all roles, 375 px and 1280 px):
+  - org colours get two contrast-safe shades (`brandAttrs` in `src/lib/brand.ts`, D39);
+  - one `<main>` per page (sidebar inset is a `div`, D42), ordered headings (`heading` props on `EmptyState` and `EventCard`);
+  - visible text is part of every accessible name (sr-only prefixes instead of `aria-label` on the language and account buttons);
+  - scrollable tables/charts are focusable regions with captions;
+  - form errors are linked with `aria-describedby` and the first invalid field gets focus;
+  - darker muted text and red, `prefers-reduced-motion` (D43).
+- **Mobile:** no horizontal overflow at 375 px on any page (grid `grid-cols-1` + `minmax(0,…)` fixes, `relative` on scroll wrappers so sr-only captions don't escape).
+- **Loading and errors:** `src/components/skeletons.tsx` + `loading.tsx` files, `src/components/error-state.tsx` + `error.tsx` in `(site)` and `dashboard`, and `src/app/global-error.tsx` (D44).
+- **Security headers:** CSP with a per-request nonce (`src/lib/security/csp.ts`, applied in `src/proxy.ts`, D40), plus HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` in `next.config.ts`.
+- **README** rewritten as a from-scratch setup and deploy guide with a free-tier limits table.
 
 ### Phase 11 (stretch, ask the owner which ones)
 Certificates (PDF; there's a private `certificates` storage bucket already) · announcements to registrants (email type `announcement` exists, priority 9, respects quota) · approval workflow UI (`pending_approval` status, `require_event_approval` setting and DB guards already exist) · PWA offline scanner · calendar view · embeddable widget · recurring events · photo gallery.
@@ -103,7 +70,7 @@ Certificates (PDF; there's a private `certificates` storage bucket already) · a
 - **Production sends real email** (Brevo, 300/day, app cap 250). Never trigger bulk sends in production for testing.
 - **Gemini gets event text only**, never registrant data.
 - **Ask before production database changes** (migrations, `supabase config push`).
-- Explain decisions briefly, and record new ones in `docs/PLAN.md` as D39, D40…
+- Explain decisions briefly, and record new ones in `docs/PLAN.md` as D45, D46…
 - Stop only processes you started.
 
 ---
@@ -214,6 +181,11 @@ Production auth config (site URL, redirects, SMTP, email templates) lives in `de
 - Gemini's free tier often returns 503. The retry and fallback logic is in `src/lib/ai/`. Model names come from env vars (`GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`).
 - `html-to-image` needs `includeQueryParams: true`, and images must come through the same-origin proxy (`flyer/asset/route.ts`).
 
+**Content Security Policy** (`src/lib/security/csp.ts`)
+- Any **new third-party origin** (a script, an API the browser calls, an iframe, a font) must be added to the right directive, or the browser silently blocks it. Test with the browser console open; violations are logged as errors.
+- Don't add inline `<script>` tags; Next's own scripts and next-themes get the nonce automatically. Libraries that use `eval`/`new Function` or load code from a CDN break under the CSP (Zod is set to `jitless` in `providers.tsx`; image compression runs without its CDN worker).
+- `error.tsx` receives `retry()` (not `reset()`) in this Next version. `global-error.tsx` must render its own `<html>`/`<body>` and gets no global CSS.
+
 ---
 
 ## 9. Testing approach used so far
@@ -221,13 +193,14 @@ Production auth config (site URL, redirects, SMTP, email templates) lives in `de
 - **Unit tests** (`tests/unit`) for pure logic.
 - **RLS tests** (`tests/rls`) against the local DB: they create users in two orgs and prove isolation. The local stack must be running.
 - **Browser checks:** each phase was driven in headless Chrome (puppeteer-core) as each role, in English and French and at mobile width, and emails were checked in Mailpit through its API (`http://127.0.0.1:54324/api/v1/messages`).
-- **Current state:** 15 test files, 167 tests, all passing at `c452ecd`.
+- **Current state:** 16 test files, 181 tests, all passing at the Phase 10 commit.
+- **Accessibility and CSP checks** were scripted in headless Chrome with axe-core (not committed). To repeat them, inject axe-core into each page and listen for `securitypolicyviolation` events.
 
 ---
 
 ## 10. Suggested first steps for you
 
-1. `git log --oneline -5` and `git status` to confirm you are at `c452ecd` plus the docs.
-2. Ask the owner whether the production migrations (section 2) have been applied. If they have, verify with the dry-run command.
+1. `git log --oneline -5` and `git status` to confirm you are at the Phase 10 commit with a clean tree.
+2. Ask the owner about the open items in section 2 (Turnstile keys, live smoke test).
 3. Start the local stack and run `npm test` to confirm a green baseline.
-4. Propose a Phase 10 plan (section 3) to the owner, then build it.
+4. Ask the owner which Phase 11 stretch goals they want, propose a plan, then build it.

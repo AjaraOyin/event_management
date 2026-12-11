@@ -32,15 +32,53 @@ export function readableTextOn(hex: string) {
   return contrastRatio(hex, "#ffffff") >= contrastRatio(hex, "#000000") ? "#ffffff" : "#0a0a0a";
 }
 
-/** Inline style that re-themes a subtree with the org's color. */
-export function brandStyle(hex: string | null | undefined): CSSProperties | undefined {
-  if (!hex || !hexToRgb(hex)) return undefined;
-  const fg = readableTextOn(hex);
+const toHex = (n: number) => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, "0");
+
+/** Mixes two colors in sRGB; t = 0 gives `a`, t = 1 gives `b`. */
+export function mixHex(a: string, b: string, t: number) {
+  const x = hexToRgb(a), y = hexToRgb(b);
+  if (!x || !y) return a;
+  return `#${toHex(x.r + (y.r - x.r) * t)}${toHex(x.g + (y.g - x.g) * t)}${toHex(x.b + (y.b - x.b) * t)}`;
+}
+
+/**
+ * The org's color, nudged toward black (light theme) or white (dark theme)
+ * just enough to reach the WCAG AA text contrast of 4.5:1 on `background`.
+ * Colors that already pass are returned unchanged.
+ */
+export function accessibleOn(hex: string, background: string, min = 4.5) {
+  const target = luminance(background) > 0.18 ? "#000000" : "#ffffff";
+  for (let step = 0; step <= 20; step++) {
+    const c = mixHex(hex, target, step / 20);
+    if (contrastRatio(c, background) >= min) return c;
+  }
+  return target;
+}
+
+/**
+ * Reference backgrounds the brand color must stay readable on: the lightest
+ * tinted surface of the light theme, and the lightest surface (cards,
+ * sidebar) of the dark theme.
+ */
+export const LIGHT_SURFACE = "#f5f5f5";
+export const DARK_SURFACE = "#262626";
+
+/**
+ * Attributes that re-theme a subtree with the org's color: spread them on the
+ * wrapper element ({...brandAttrs(org.primary_color)}). Two shades are
+ * computed, and globals.css picks one per theme from [data-brand].
+ */
+export function brandAttrs(hex: string | null | undefined): { style?: CSSProperties; "data-brand"?: "" } {
+  if (!hex || !hexToRgb(hex)) return {};
+  const light = accessibleOn(hex, LIGHT_SURFACE);
+  const dark = accessibleOn(hex, DARK_SURFACE);
   return {
-    "--primary": hex,
-    "--primary-foreground": fg,
-    "--ring": `${hex}99`,
-    "--sidebar-primary": hex,
-    "--sidebar-primary-foreground": fg,
-  } as CSSProperties;
+    "data-brand": "",
+    style: {
+      "--brand-light": light,
+      "--brand-light-fg": readableTextOn(light),
+      "--brand-dark": dark,
+      "--brand-dark-fg": readableTextOn(dark),
+    } as CSSProperties,
+  };
 }

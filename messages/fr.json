@@ -11,7 +11,8 @@
     "signOut": "Se déconnecter",
     "skipToContent": "Aller au contenu",
     "language": "Langue",
-    "account": "Compte"
+    "account": "Compte",
+    "mainNav": "Principal"
   },
   "theme": {
     "toggle": "Changer de thème",
@@ -111,7 +112,8 @@
       "publicPage": "Page publique",
       "events": "Événements",
       "analytics": "Statistiques",
-      "audit": "Journal d'audit"
+      "audit": "Journal d'audit",
+      "sidebar": "Navigation du tableau de bord"
     },
     "accessDenied": {
       "title": "Réservé aux administrateurs",
@@ -488,7 +490,9 @@
   },
   "common": {
     "copy": "Copier",
-    "copied": "Copié !"
+    "copied": "Copié !",
+    "close": "Fermer",
+    "loading": "Chargement…"
   },
   "editor": {
     "toolbar": "Mise en forme",
@@ -1111,7 +1115,10 @@
     "cancelled": "Inscription annulée",
     "cancelledPromoted": "Inscription annulée. La personne suivante sur la liste d'attente a obtenu la place et a été prévenue par e-mail.",
     "attendanceSummary": "{checkedIn} présents sur {confirmed} inscrits confirmés",
-    "rate": "{rate} % de présence"
+    "rate": "{rate} % de présence",
+    "actions": "Actions",
+    "registrationsLabel": "Inscriptions",
+    "attendanceLabel": "Présences"
   },
   "exports": {
     "yes": "Oui",
@@ -1426,5 +1433,13 @@
       "moderator_groups": "A modifié les groupes d'un modérateur",
       "organizations_update": "A modifié les paramètres de l'organisation"
     }
+  },
+  "errorPage": {
+    "title": "Une erreur s'est produite",
+    "body": "Cette page n'a pas pu se charger. C'est généralement temporaire : veuillez réessayer.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil",
+    "dashboard": "Retour au tableau de bord",
+    "reference": "Référence : {code}"
   }
 }

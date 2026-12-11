@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandStyle, contrastRatio, readableTextOn } from "@/lib/brand";
+import { accessibleOn, brandAttrs, contrastRatio, DARK_SURFACE, LIGHT_SURFACE, readableTextOn } from "@/lib/brand";
 import { isReservedEmail } from "@/lib/email/reserved";
 import { emailLayout, esc } from "@/lib/email/layout";
 import { inviteEmail } from "@/lib/email/templates/invite";
@@ -17,8 +17,25 @@ describe("brand colors", () => {
     expect(readableTextOn("#FDE047")).toBe("#0a0a0a"); // yellow -> black
   });
   it("ignores invalid colors", () => {
-    expect(brandStyle("red")).toBeUndefined();
-    expect(brandStyle(null)).toBeUndefined();
+    expect(brandAttrs("red")).toEqual({});
+    expect(brandAttrs(null)).toEqual({});
+  });
+  it.each(["#4F46E5", "#FACC15", "#0EA5E9", "#111111", "#FFFFFF", "#F97316"])(
+    "keeps %s readable as text in both themes (WCAG AA 4.5:1)",
+    (hex) => {
+      expect(contrastRatio(accessibleOn(hex, LIGHT_SURFACE), LIGHT_SURFACE)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accessibleOn(hex, DARK_SURFACE), DARK_SURFACE)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accessibleOn(hex, "#ffffff"), "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+  it("leaves a color alone when it already passes", () => {
+    expect(accessibleOn("#1d4ed8", LIGHT_SURFACE)).toBe("#1d4ed8");
+  });
+  it("gives the button text a readable color on each shade", () => {
+    const { style } = brandAttrs("#4F46E5") as { style: Record<string, string> };
+    for (const theme of ["light", "dark"]) {
+      expect(contrastRatio(style[`--brand-${theme}`], style[`--brand-${theme}-fg`])).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
 

@@ -19,7 +19,7 @@ export function ChartCard({ title, description, children, table, empty, emptyTex
       {table && !empty ? (
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer text-muted-foreground hover:text-foreground">{table.showLabel}</summary>
-          <div className="mt-2 max-h-72 overflow-auto rounded-lg border">
+          <div className="mt-2 max-h-72 overflow-auto rounded-lg border" tabIndex={0} role="region" aria-label={table.caption}>
             <table className="w-full text-left text-sm">
               <caption className="sr-only">{table.caption}</caption>
               <thead className="sticky top-0 bg-muted">

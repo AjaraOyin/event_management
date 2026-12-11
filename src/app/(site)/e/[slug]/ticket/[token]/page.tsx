@@ -5,7 +5,7 @@ import { CalendarDays, CalendarPlus, Clock, Download, ExternalLink, Hourglass, M
 import { getLocale, getTranslations } from "next-intl/server";
 import { OrgAvatar } from "@/components/org-avatar";
 import { Button } from "@/components/ui/button";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { formatEventStart, formatTime, isSameLocalDay, timeZoneLabel } from "@/lib/dates";
 import { googleCalendarUrl, mapsUrl } from "@/lib/ics";
 import { qrSvg } from "@/lib/qr";
@@ -50,7 +50,7 @@ export default async function TicketPage({ params }: PageProps<"/e/[slug]/ticket
           : { icon: XCircle, cls: "bg-muted text-foreground", text: t("status.cancelled") };
 
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-8 sm:py-12" style={brandStyle(e.org.primary_color)}>
+    <div className="mx-auto w-full max-w-md px-4 py-8 sm:py-12" {...brandAttrs(e.org.primary_color)}>
       <div className="overflow-hidden rounded-3xl border bg-card shadow-lg">
         <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
           <OrgAvatar name={e.org.name} logoUrl={e.org.logo_url} color={e.org.primary_color} className="size-9 rounded-lg text-xs ring-2 ring-white/40" />

@@ -9,6 +9,7 @@ export async function AccessDenied() {
   const t = await getTranslations("dashboard.accessDenied");
   return (
     <EmptyState
+ heading="h1"
       icon={ShieldAlert}
       title={t("title")}
       body={t("body")}

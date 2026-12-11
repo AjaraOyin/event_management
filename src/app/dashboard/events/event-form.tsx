@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { cloneElement, isValidElement, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -47,12 +47,17 @@ function Section({ id, title, description, children }: { id: string; title: stri
 }
 
 function Field({ label, htmlFor, error, help, children, className }: { label: string; htmlFor: string; error?: string; help?: string; children: React.ReactNode; className?: string }) {
+  // Link help/error text to the control so screen readers read it on focus
+  const describedBy = [help && !error ? `${htmlFor}-help` : null, error ? `${htmlFor}-error` : null].filter(Boolean).join(" ") || undefined;
+  const control = describedBy && isValidElement<{ "aria-describedby"?: string }>(children)
+    ? cloneElement(children, { "aria-describedby": describedBy })
+    : children;
   return (
     <div className={cn("space-y-1.5", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
-      {children}
-      {help && !error ? <p className="text-xs text-muted-foreground">{help}</p> : null}
-      {error ? <p className="text-sm text-destructive" role="alert">{error}</p> : null}
+      {control}
+      {help && !error ? <p id={`${htmlFor}-help`} className="text-xs text-muted-foreground">{help}</p> : null}
+      {error ? <p id={`${htmlFor}-error`} className="text-sm text-destructive" role="alert">{error}</p> : null}
     </div>
   );
 }

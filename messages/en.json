@@ -11,7 +11,8 @@
     "signOut": "Sign out",
     "skipToContent": "Skip to content",
     "language": "Language",
-    "account": "Account"
+    "account": "Account",
+    "mainNav": "Main"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -111,7 +112,8 @@
       "publicPage": "Public page",
       "events": "Events",
       "analytics": "Analytics",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "sidebar": "Dashboard navigation"
     },
     "accessDenied": {
       "title": "Admins only",
@@ -488,7 +490,9 @@
   },
   "common": {
     "copy": "Copy",
-    "copied": "Copied!"
+    "copied": "Copied!",
+    "close": "Close",
+    "loading": "Loading…"
   },
   "editor": {
     "toolbar": "Formatting",
@@ -1111,7 +1115,10 @@
     "cancelled": "Registration cancelled",
     "cancelledPromoted": "Registration cancelled. The next person on the waitlist got the seat and was emailed.",
     "attendanceSummary": "{checkedIn} checked in out of {confirmed} confirmed",
-    "rate": "{rate}% attendance"
+    "rate": "{rate}% attendance",
+    "actions": "Actions",
+    "registrationsLabel": "Registrations",
+    "attendanceLabel": "Attendance"
   },
   "exports": {
     "yes": "Yes",
@@ -1426,5 +1433,13 @@
       "moderator_groups": "Changed a moderator's groups",
       "organizations_update": "Changed organization settings"
     }
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "This page couldn't load. It's usually temporary: please try again.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "dashboard": "Back to dashboard",
+    "reference": "Reference: {code}"
   }
 }

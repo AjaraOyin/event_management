@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/empty-state";
 import { EventCard } from "@/components/events/event-card";
 import { Button } from "@/components/ui/button";
 import { getPublicOrg, listPast, PAGE_SIZE } from "@/features/public/queries";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 
 export async function generateMetadata({ params }: PageProps<"/o/[org]/past">): Promise<Metadata> {
   const { org: slug } = await params;
@@ -27,14 +27,14 @@ export default async function PastEventsPage({ params, searchParams }: PageProps
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-20 sm:px-6" style={brandStyle(org.primary_color)}>
+    <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-20 sm:px-6" {...brandAttrs(org.primary_color)}>
       <Button asChild variant="ghost" size="sm" className="-ml-2"><Link href={`/o/${org.slug}`}><ArrowLeft className="size-4" /> {org.name}</Link></Button>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">{t("title")}</h1>
       <p className="mt-1 mb-8 text-muted-foreground">{t("subtitle", { count: total })}</p>
 
       {events.length ? (
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((e) => <li key={e.id}><EventCard event={e} past /></li>)}
+          {events.map((e) => <li key={e.id}><EventCard event={e} past heading="h2" /></li>)}
         </ul>
       ) : (
         <EmptyState icon={History} title={t("emptyTitle")} body={t("emptyBody")} />

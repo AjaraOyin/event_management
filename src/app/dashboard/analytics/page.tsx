@@ -127,8 +127,8 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
       </div>
 
       <section className="mt-8 rounded-xl border bg-card">
-        <h2 className="border-b px-4 py-3 font-semibold sm:px-5">{t("groupsTitle", { groups: groupsWord })}</h2>
-        <div className="overflow-x-auto">
+        <h2 id="groups-table-title" className="border-b px-4 py-3 font-semibold sm:px-5">{t("groupsTitle", { groups: groupsWord })}</h2>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="groups-table-title">
           <table className="w-full text-sm">
             <thead className="text-left text-muted-foreground">
               <tr>

@@ -44,10 +44,10 @@ export function Comoderators({ eventId, ownerId, current, candidates }: { eventI
       {available.length ? (
         <div className="mt-4 flex gap-2">
           <Select value={pick} onValueChange={setPick}>
-            <SelectTrigger className="w-full" aria-label={t("choose")}><SelectValue placeholder={t("choose")} /></SelectTrigger>
+            <SelectTrigger className="w-full min-w-0 flex-1" aria-label={t("choose")}><SelectValue placeholder={t("choose")} /></SelectTrigger>
             <SelectContent>{available.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}</SelectContent>
           </Select>
-          <Button disabled={!pick || pending} onClick={() => run(() => addComoderator(eventId, pick), t("added"))}>
+          <Button className="shrink-0" disabled={!pick || pending} onClick={() => run(() => addComoderator(eventId, pick), t("added"))}>
             <UserPlus className="size-4" /> {t("add")}
           </Button>
         </div>

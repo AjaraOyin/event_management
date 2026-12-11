@@ -71,7 +71,7 @@ export function RegistrationsTable({ eventId, timezone, rows, questions }: { eve
       })),
       {
         id: "actions",
-        header: "",
+        header: () => <span className="sr-only">{t("actions")}</span>,
         enableHiding: false,
         enableSorting: false,
         cell: ({ row }) => {
@@ -123,6 +123,7 @@ export function RegistrationsTable({ eventId, timezone, rows, questions }: { eve
       columns={columns}
       data={rows}
       emptyMessage={t("emptyRegistrations")}
+      label={t("registrationsLabel")}
       statusFilter={{
         column: "status",
         options: (["confirmed", "waitlisted", "pending_verification", "cancelled"] as const).map((s) => ({ value: s, label: ts(s) })),

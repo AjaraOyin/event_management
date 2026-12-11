@@ -25,8 +25,9 @@ export function LocaleSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={t("language")} disabled={pending} className="gap-1.5 px-2.5">
-          <Languages className="size-4" />
+        <Button variant="ghost" size="sm" disabled={pending} className="gap-1.5 px-2.5">
+          <Languages className="size-4" aria-hidden="true" />
+          <span className="sr-only">{t("language")}: </span>
           <span className="text-xs font-semibold uppercase">{locale}</span>
         </Button>
       </DropdownMenuTrigger>

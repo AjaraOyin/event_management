@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/empty-state";
 import { getPublicEvent } from "@/features/public/event";
 import { displayName, getCurrentUser } from "@/lib/auth/session";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { publicEnv } from "@/lib/env.public";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyVenueToken } from "@/lib/venue-token";
@@ -32,10 +32,10 @@ export default async function VenueCheckinPage({ params, searchParams }: PagePro
       : verifyVenueToken(Buffer.from(String(secret).replace(/^\\x/, ""), "hex"), event.id, token);
 
   const wrap = (node: React.ReactNode) => (
-    <div className="mx-auto w-full max-w-md px-4 py-10" style={brandStyle(event.org.primary_color)}>{node}</div>
+    <div className="mx-auto w-full max-w-md px-4 py-10" {...brandAttrs(event.org.primary_color)}>{node}</div>
   );
-  if (state === "expired") return wrap(<EmptyState icon={Clock} title={t("expiredTitle")} body={t("expiredBody")} />);
-  if (state !== "ok") return wrap(<EmptyState icon={QrCode} title={t("invalidTitle")} body={t("invalidBody")} />);
+  if (state === "expired") return wrap(<EmptyState heading="h1" icon={Clock} title={t("expiredTitle")} body={t("expiredBody")} />);
+  if (state !== "ok") return wrap(<EmptyState heading="h1" icon={QrCode} title={t("invalidTitle")} body={t("invalidBody")} />);
 
   const user = await getCurrentUser();
   return wrap(

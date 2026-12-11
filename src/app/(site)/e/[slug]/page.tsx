@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getPublicEvent } from "@/features/public/event";
 import { localized } from "@/features/public/localize";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { formatEventStart, formatTime, isSameLocalDay, timeZoneLabel } from "@/lib/dates";
 import { publicEnv } from "@/lib/env.public";
 import { googleCalendarUrl, mapsUrl } from "@/lib/ics";
@@ -54,7 +54,7 @@ export default async function EventPage({ params }: PageProps<"/e/[slug]">) {
   const safeDescription = sanitizeDescription(description_html);
 
   return (
-    <article style={brandStyle(event.org.primary_color)} className="pb-20">
+    <article {...brandAttrs(event.org.primary_color)} className="pb-20">
       {preview ? (
         <div className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">
           <Eye className="mr-1 inline size-4" /> {t("preview")}

@@ -61,10 +61,11 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* a shade darker than shadcn's default (0.556) so secondary text passes 4.5:1 on muted/tinted surfaces */
+  --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.505 0.213 27.518); /* red-700: readable as text on its own 10% tint */
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.511 0.262 276.966 / 60%);
@@ -118,6 +119,26 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Org branding (src/lib/brand.ts → brandAttrs): the element carries two
+ * shades of the org's color, each already adjusted to 4.5:1 contrast for its
+ * theme. Here we pick the one that matches the current theme.
+ */
+[data-brand] {
+  --primary: var(--brand-light);
+  --primary-foreground: var(--brand-light-fg);
+  --ring: color-mix(in oklab, var(--brand-light) 60%, transparent);
+  --sidebar-primary: var(--brand-light);
+  --sidebar-primary-foreground: var(--brand-light-fg);
+}
+.dark [data-brand] {
+  --primary: var(--brand-dark);
+  --primary-foreground: var(--brand-dark-fg);
+  --ring: color-mix(in oklab, var(--brand-dark) 60%, transparent);
+  --sidebar-primary: var(--brand-dark);
+  --sidebar-primary-foreground: var(--brand-dark-fg);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -134,6 +155,19 @@
   }
   h1, h2, h3 {
     text-wrap: balance;
+  }
+}
+
+/* People who ask their OS for less motion get no zooms, slides or pulsing
+   skeletons. Spinners keep turning: a frozen one looks like a hang. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 /* Event descriptions: editor and public page share these styles */

@@ -9,7 +9,7 @@ import { OrgAvatar } from "@/components/org-avatar";
 import { Button } from "@/components/ui/button";
 import { filtersToQuery, hasActiveFilters, parseFilters } from "@/features/public/filters";
 import { filterOptions, getPublicOrg, listUpcoming, PAGE_SIZE } from "@/features/public/queries";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { groupLabel } from "@/lib/org/context";
 import { FilterBar } from "./filter-bar";
 
@@ -38,14 +38,14 @@ export default async function OrgLandingPage({ params, searchParams }: PageProps
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div style={brandStyle(org.primary_color)}>
+    <div {...brandAttrs(org.primary_color)}>
       <section className="relative overflow-hidden border-b bg-primary/5">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-primary/20 blur-3xl" />
         <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 sm:py-14">
           <OrgAvatar name={org.name} logoUrl={org.logo_url} color={org.primary_color} className="size-16 rounded-2xl text-lg shadow-sm" />
           <div className="flex-1">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{org.name}</h1>
-            <p className="mt-2 text-muted-foreground">{t("tagline")}</p>
+            <p className="mt-2 text-foreground/70">{t("tagline")}</p>
           </div>
           <Button asChild variant="outline" className="w-fit">
             <Link href={`/o/${org.slug}/past`}>{t("pastEvents")} <ArrowRight className="size-4" /></Link>

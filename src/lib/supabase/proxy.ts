@@ -5,10 +5,18 @@ import type { Database } from "@/types/database";
 
 /**
  * Refreshes the Supabase session cookie on every request and returns the
- * response plus the verified user id (or null).
+ * response plus the verified user id (or null). `forwardHeaders` (the CSP
+ * nonce) are added to the request the page sees, on top of any refreshed
+ * auth cookies.
  */
-export async function updateSession(request: NextRequest) {
-  let response = NextResponse.next({ request });
+export async function updateSession(request: NextRequest, forwardHeaders: Record<string, string> = {}) {
+  const next = () => {
+    // built from request.headers each time, so it includes cookies set below
+    const headers = new Headers(request.headers);
+    for (const [key, value] of Object.entries(forwardHeaders)) headers.set(key, value);
+    return NextResponse.next({ request: { headers } });
+  };
+  let response = next();
 
   const supabase = createServerClient<Database>(
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
@@ -20,7 +28,7 @@ export async function updateSession(request: NextRequest) {
         },
         setAll(cookiesToSet, headers) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = NextResponse.next({ request });
+          response = next();
           cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
           // Responses that set auth cookies must never be cached by a CDN
           Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value));

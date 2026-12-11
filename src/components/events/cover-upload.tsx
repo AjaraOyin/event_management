@@ -27,7 +27,9 @@ export function CoverUpload({ orgId, value, onChange }: { orgId: string; value: 
     if (file.size > 15 * 1024 * 1024) return void toast.error(t("tooBig"));
     setBusy(true);
     try {
-      const compressed = await imageCompression(file, { maxWidthOrHeight: 1600, maxSizeMB: 0.6, fileType: "image/webp", useWebWorker: true });
+      // No web worker: the library would load its worker code from a CDN, which
+      // our CSP blocks (and shouldn't allow). One image on the main thread is fine.
+      const compressed = await imageCompression(file, { maxWidthOrHeight: 1600, maxSizeMB: 0.6, fileType: "image/webp", useWebWorker: false });
       const path = `${orgId}/${crypto.randomUUID()}.webp`;
       const { error } = await createClient().storage.from("event-covers").upload(path, compressed, { contentType: "image/webp", cacheControl: "31536000" });
       if (error) throw error;

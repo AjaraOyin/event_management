@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { lookupInvite } from "@/features/team/lookup";
 import { getCurrentUser } from "@/lib/auth/session";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { AcceptInviteButton, SignOutAndSwitch } from "./accept-button";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,15 +25,16 @@ export default async function InvitePage({ params }: PageProps<"/invite/[token]"
   const wrap = (node: React.ReactNode) => <div className="mx-auto w-full max-w-lg px-4 py-12 sm:py-20">{node}</div>;
 
   if (result.state === "notFound") {
-    return wrap(<EmptyState icon={ShieldX} title={t("notFoundTitle")} body={t("notFoundBody")} />);
+    return wrap(<EmptyState heading="h1" icon={ShieldX} title={t("notFoundTitle")} body={t("notFoundBody")} />);
   }
   const { invite } = result;
-  if (result.state === "revoked") return wrap(<EmptyState icon={CalendarX} title={t("revokedTitle")} body={t("revokedBody", { org: invite.org.name })} />);
-  if (result.state === "expired") return wrap(<EmptyState icon={Clock} title={t("expiredTitle")} body={t("expiredBody", { org: invite.org.name })} />);
+  if (result.state === "revoked") return wrap(<EmptyState heading="h1" icon={CalendarX} title={t("revokedTitle")} body={t("revokedBody", { org: invite.org.name })} />);
+  if (result.state === "expired") return wrap(<EmptyState heading="h1" icon={Clock} title={t("expiredTitle")} body={t("expiredBody", { org: invite.org.name })} />);
   if (result.state === "accepted") {
     const mine = user && invite.acceptedBy === user.id;
     return wrap(
       <EmptyState
+        heading="h1"
         icon={PartyPopper}
         title={t("acceptedTitle")}
         body={mine ? t("acceptedMine", { org: invite.org.name }) : t("acceptedOther")}
@@ -47,7 +48,7 @@ export default async function InvitePage({ params }: PageProps<"/invite/[token]"
   const emailMatches = user && user.email.toLowerCase() === invite.email.toLowerCase();
 
   return wrap(
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm" style={brandStyle(invite.org.primary_color)}>
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm" {...brandAttrs(invite.org.primary_color)}>
       <div className="h-2 bg-primary" />
       <div className="p-6 sm:p-8">
         <OrgAvatar name={invite.org.name} logoUrl={invite.org.logo_url} color={invite.org.primary_color} className="size-14" />

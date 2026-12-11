@@ -27,7 +27,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { displayName, requireUser } from "@/lib/auth/session";
-import { brandStyle } from "@/lib/brand";
+import { brandAttrs } from "@/lib/brand";
 import { getOrgContext, groupLabel } from "@/lib/org/context";
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
@@ -59,6 +59,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
         ) : (
           <main id="main" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
             <EmptyState
+              heading="h1"
               icon={Sparkles}
               title={t("notStaffTitle")}
               body={t("notStaffBody")}
@@ -93,9 +94,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const sidebarOpen = (await cookies()).get("sidebar_state")?.value !== "false";
 
   return (
-    <SidebarProvider defaultOpen={sidebarOpen} style={brandStyle(ctx.org.primary_color)}>
+    <SidebarProvider defaultOpen={sidebarOpen} {...brandAttrs(ctx.org.primary_color)}>
       <SkipLink />
-      <Sidebar collapsible="icon">
+      <Sidebar collapsible="icon" label={nav("sidebar")}>
+        <nav aria-label={nav("sidebar")} className="flex size-full min-h-0 flex-col">
         <SidebarHeader>
           <OrgSwitcher
             orgs={ctx.orgs}
@@ -124,6 +126,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
             <Logo className="text-sm [&_svg]:size-5" />
           </Link>
         </SidebarFooter>
+        </nav>
         <SidebarRail />
       </Sidebar>
 
