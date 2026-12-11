@@ -4,7 +4,6 @@ A multi-organization event platform. Organizations publish events and take regis
 
 - How the system works, file by file: [docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md)
 - Design decisions and why: [docs/PLAN.md](docs/PLAN.md)
-- Current status and next steps: [docs/HANDOFF.md](docs/HANDOFF.md)
 
 ## Stack
 
@@ -72,8 +71,8 @@ The live setup is GitHub → Vercel (auto-deploys on every push to `main`), with
 3. From Project Settings → API Keys, copy the **project URL**, the **publishable key** and a **secret key** for Vercel.
 4. Configure auth for your domain. The settings live in `deploy/production/supabase/config.toml`: site URL, redirect URLs, Brevo SMTP and the bilingual email templates.
    - Edit the domain in that file.
-   - Put `SUPABASE_AUTH_SMTP_PASS` in `.env.local` (see 2.2).
-   - Run `scripts/push-production-auth.sh <your-ref>`.
+   - Put `SUPABASE_AUTH_SMTP_USER`, `SUPABASE_AUTH_SMTP_PASS` and `EMAIL_FROM_ADDRESS` in `.env.local` (see 2.2). The config reads them with `env()`, so they're never written into the file.
+   - Run `bash scripts/push-production-auth.sh <your-ref>`.
 
    > **Never run a plain `supabase config push`** from the repo root. It would push the *local* settings (localhost URLs, no SMTP) to production.
 
@@ -84,7 +83,7 @@ Brevo sends two kinds of mail. Both are needed.
 | Kind | What it sends | How | Where the key goes |
 |---|---|---|---|
 | API | Tickets, invites, reminders, waitlist and feedback emails | `BREVO_API_KEY` (`xkeysib-…`) | Vercel |
-| SMTP | Supabase's magic-link and confirmation emails | SMTP key (`xsmtpsib-…`) and login | `deploy/production/supabase/config.toml` plus `SUPABASE_AUTH_SMTP_PASS` in `.env.local` (pushed by the script) |
+| SMTP | Supabase's magic-link and confirmation emails | SMTP key (`xsmtpsib-…`) and login | `SUPABASE_AUTH_SMTP_USER` / `SUPABASE_AUTH_SMTP_PASS` in `.env.local`, pushed to Supabase by the script |
 
 1. Create a free account at [brevo.com](https://www.brevo.com).
 2. Go to **Senders, Domains & Dedicated IPs → Senders**, then add and verify the address you'll send from. That address becomes `EMAIL_FROM_ADDRESS`.

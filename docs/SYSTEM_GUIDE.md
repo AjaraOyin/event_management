@@ -1,6 +1,6 @@
 # Gather: how the system works and how it was built
 
-This guide explains Gather from top to bottom: what it does, how it is built, why each choice was made, and what each part of the code is for. Section 11 lists likely interview questions with short answers.
+This guide explains Gather from top to bottom: what it does, how it is built, why each choice was made, and what each part of the code is for.
 
 Read it in order the first time. After that, the file map in section 9 lets you jump to the code behind any feature.
 
@@ -38,7 +38,7 @@ The first real user is CMU Africa. A staff member is the **Admin**, club preside
 | **Moderator** | club president | Creates events for the groups they are assigned to. Sees and edits **only** events they own or co-moderate. Cannot invite people or change settings. |
 | **Participant** | student | Browses, registers, gets a ticket, checks in and gives feedback. **Participants need no account and no membership row.** |
 
-Two details are worth mentioning in an interview:
+Two details worth knowing:
 - **Co-moderators.** An Admin can add extra moderators to one event (for example a club's VP who helps at check-in). Moderators still can't add moderators.
 - **Ownership hand-off.** When an Admin removes a moderator, that person's events are not deleted. Ownership moves to someone the Admin picks. This is why events have both `owner_id` (who is responsible now) and `created_by` (who made it, which never changes).
 
@@ -340,8 +340,8 @@ Undo is possible and is audited. **Live counters** use Supabase Realtime: the da
 
 ## 7. How it was built (process)
 
-The project followed the brief in `event-management-system-prompt.md`:
-1. **Plan first.** `docs/PLAN.md` holds the decisions, questions, folder structure and phase plan, and `docs/schema-draft.sql` the draft schema. Both were approved before any code was written.
+The project followed a written requirements brief:
+1. **Plan first.** `docs/PLAN.md` holds the decisions, questions, folder structure and phase plan, along with a draft schema (later turned into the migrations). Both were approved before any code was written.
 2. **Eleven phases.** Each one ended with lint, type-check, tests and build, then a manual test list and a git commit:
 
 | Phase | Commit | Date |
@@ -373,7 +373,7 @@ The project followed the brief in `event-management-system-prompt.md`:
 
 - **Code:** GitHub (private repo). Pushing to `main` auto-deploys to Vercel.
 - **Vercel:** project `gather-events`, Hobby plan, region `fra1`, URL https://gather-events-app.vercel.app. Secrets are set as Vercel environment variables, never in the code.
-- **Supabase cloud:** a project in eu-central-1. Migrations are applied with `npx supabase db push --remote`. The production auth settings (site URL, redirect URLs, Brevo SMTP, bilingual email templates) live in `deploy/production/supabase/config.toml` and are applied with `scripts/push-production-auth.sh`.
+- **Supabase cloud:** a project in eu-central-1. Migrations are applied with `npx supabase db push --remote`. The production auth settings (site URL, redirect URLs, Brevo SMTP, bilingual email templates) live in `deploy/production/supabase/config.toml` and are applied with `scripts/push-production-auth.sh <project-ref>`. The SMTP login, password and sender address come from `.env.local` through `env()`, so the file holds no personal details.
 - **Email:** Brevo. App mail goes through the API (`BREVO_API_KEY`); login mail goes through SMTP, configured in Supabase.
 - **Cron:** `vercel.json` → daily at 05:00 UTC.
 
@@ -384,12 +384,8 @@ The project followed the brief in `event-management-system-prompt.md`:
 ### Root
 | File | Purpose |
 |---|---|
-| `event-management-system-prompt.md` | The original brief (requirements) |
 | `docs/PLAN.md` | Architecture plan and decision log (D1–D44) |
-| `docs/schema-draft.sql` | The first schema draft (historical) |
-| `docs/HANDOFF.md` | Notes for whoever (or whichever AI agent) continues the work |
 | `README.md` | Setup and deployment guide, environment variables, free-tier limits |
-| `AGENTS.md` | Instructions for AI coding agents (Next 16 warning, pointer to the handoff) |
 | `.env.example` | Every environment variable, with empty values and explanations (committed). Real values go in `.env.local` (git-ignored) |
 | `next.config.ts` | Next config: Cache Components off (D16), image hosts, next-intl plugin, security headers |
 | `vercel.json` | Region and daily cron |
@@ -513,7 +509,7 @@ The project followed the brief in `event-management-system-prompt.md`:
 
 ## 10. Problems hit and how they were solved
 
-These make good interview stories (situation → problem → fix):
+Each one is told as situation → problem → fix:
 
 1. **Dashboards showed other people's events.** Published events are publicly readable, and Postgres ORs RLS policies together. **Fix:** an explicit "events I manage" filter for dashboard lists, with RLS still protecting registrations. A test now covers it.
 2. **Race for the last seat.** Two requests could both read "1 seat left". **Fix:** a Postgres function with `SELECT … FOR UPDATE`, tested in the RLS suite.
@@ -532,60 +528,3 @@ These make good interview stories (situation → problem → fix):
 12. **Org colours made text unreadable.** A club could pick yellow, and white text on it failed contrast; dark mode made it worse. **Fix:** compute a contrast-safe shade per theme at render time (`brandAttrs`) and select it in CSS, so the theme toggle still works without JavaScript.
 13. **The CSP broke forms silently.** After adding the policy, every page with a form logged "blocked eval". Zod 4 tests whether `new Function` works to speed up validation. **Fix:** `z.config({ jitless: true })`. The same audit caught the image compressor loading code from a CDN.
 14. **An invisible caption made the page scroll sideways on phones.** A screen-reader-only table caption is `position: absolute`. With no positioned parent it escaped the table's scroll box and widened the page to 748 px. **Fix:** `relative` on the scroll wrapper. Found by measuring overflow at 375 px on every page, not by eye.
-
----
-
-## 11. Likely interview questions, with short answers
-
-**Q: Walk me through the architecture.**
-Next.js on Vercel handles pages and server logic; Supabase provides Postgres, Auth, Storage and Realtime. Reads go through a Supabase client that carries the user's JWT, so Postgres RLS decides what they see. Writes go through Server Actions that validate with Zod, check permissions, and for anything involving capacity call a locked Postgres function. External services sit behind small adapters: Brevo, Gemini, Turnstile.
-
-**Q: How do you enforce permissions?**
-In three layers: an optimistic redirect in the proxy, checks in every page and action (`requireStaff`, `getManagedEvent`), and RLS in Postgres as the real wall. Helper functions like `can_manage_event()` keep the policies readable. A test suite signs in as users from two orgs and proves isolation.
-
-**Q: Why not use an ORM?**
-Most ORMs connect as a privileged role and bypass RLS unless you set JWT claims on every transaction by hand. supabase-js sends the user's token, so RLS works automatically. Types are still generated from the schema.
-
-**Q: How do you stop overbooking?**
-`create_registration` locks the event row with `SELECT … FOR UPDATE`, so concurrent registrations queue up. Counters are kept by triggers. A partial unique index stops duplicate registrations.
-
-**Q: How do the ticket links work without storing tokens?**
-They're HMAC signatures of (purpose, registration id, token version) using a server secret. The server can always regenerate them, a ticket link can't be used as a cancel link, and bumping `token_version` revokes all old links.
-
-**Q: How does the rotating venue QR prevent cheating?**
-The token is an HMAC of the event id and the current 30-second window, signed with a per-event secret. It expires after 5 minutes, so a photo shared with someone at home soon stops working.
-
-**Q: How do you handle the email limits?**
-Every email goes through one function that logs it in `email_outbox` and checks a platform-wide daily cap. Over the cap, mail is queued, never dropped. The daily cron drains the queue by priority, claiming rows first so a crash can't double-send.
-
-**Q: How do you use AI responsibly here?**
-Only event text is sent, never personal data. The output is constrained to a JSON schema and validated. There are caps per user and per org. Results are cached, and failures degrade gracefully ("AI is busy, try again").
-
-**Q: How did you handle bilingual support?**
-next-intl with two message files and a test that keeps their keys identical. There's no locale in the URL, so printed QR codes stay valid. Emails go out in each registrant's language, and event content can carry a translation.
-
-**Q: How did you test it?**
-Unit tests for pure logic; RLS tests against a real local Postgres with real users from two orgs; and end-to-end runs in headless Chrome for every role, in both languages and at mobile width. Each phase ended with lint, type-check, tests and build.
-
-**Q: How did you make it accessible?**
-I ran axe-core on every page as every role, in both languages and both themes, at phone and desktop width, and fixed everything until it reported zero. The main fixes: brand colours are adjusted automatically to keep 4.5:1 contrast; there's one `main` landmark per page and headings are in order; buttons' accessible names contain their visible text; form errors are linked to their fields and focus moves to the first error; scrollable tables are keyboard-reachable; reduced motion is respected. Automated tools catch only part of the problems, so I also tabbed through every page.
-
-**Q: What security headers does it send, and why a nonce?**
-A Content Security Policy with a fresh random nonce per request: only scripts carrying that nonce run, so an injected `<script>` is inert even if sanitizing ever failed. `'strict-dynamic'` lets trusted scripts load what they need, such as Turnstile. Also HSTS, `X-Frame-Options: DENY` plus `frame-ancestors 'none'` against clickjacking, `nosniff`, a strict referrer policy, and a permissions policy that only allows the camera for the scanner. The cost is that every page is rendered per request, which this app already did.
-
-**Q: What would you do with more time or money?**
-- A custom email domain (better deliverability; Resend becomes possible).
-- An hourly cron for true "24 h before" reminders.
-- An offline-capable (PWA) scanner.
-- Certificates and an approval-workflow UI.
-- Error monitoring (Sentry).
-- Rate limiting at the edge.
-
-**Q: What was the hardest part?**
-Pick one story from section 10. The dashboard RLS-OR bug and the email-scanner problem are good ones: each shows a non-obvious failure and a principled fix.
-
-**Q: How does a moderator's data stay separate from another club's?**
-RLS: a moderator can only insert events for groups they moderate (`is_group_moderator`). They can only see or update events they own or co-moderate. Registrations are readable only through `can_manage_event`. The `events_guard` trigger also blocks moving an event to a group they don't moderate.
-
-**Q: What happens when an Admin removes a moderator?**
-`remove_moderator()` moves their events to a new owner the Admin chose and removes their group and co-moderator links and their membership, all in one transaction. `created_by` keeps the history.

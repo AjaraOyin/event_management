@@ -1,6 +1,6 @@
 # Production auth settings for the hosted Supabase project.
 # Only what's declared here is pushed (everything else is left untouched):
-#   bash scripts/push-production-auth.sh   (copies the email templates in, then pushes)
+#   bash scripts/push-production-auth.sh <project-ref>   (copies the email templates in, then pushes)
 # Secrets are read from environment variables via env(), never written here.
 project_id = "gather-production"
 
@@ -21,9 +21,9 @@ otp_expiry = 3600
 enabled = true
 host = "smtp-relay.brevo.com"
 port = 587
-user = "c48655001@smtp-brevo.com"
+user = "env(SUPABASE_AUTH_SMTP_USER)"
 pass = "env(SUPABASE_AUTH_SMTP_PASS)"
-admin_email = "oyinhajj1@gmail.com"
+admin_email = "env(EMAIL_FROM_ADDRESS)"
 sender_name = "Gather"
 
 [auth.email.template.magic_link]

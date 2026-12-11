@@ -1,6 +1,6 @@
 # Gather: architecture & plan (step 1 of the brief)
 
-Status: **approved 2026-11-21, Phase 1 starting.** Schema: [schema-draft.sql](schema-draft.sql).
+Status: **approved 2026-11-21, Phase 1 starting.** Schema: `supabase/migrations/`.
 
 ### Resolved answers (2026-11-21)
 - **Email: no domain → Brevo free** (300/day). We use the API for app mail and SMTP for Supabase auth mail (magic links). The app-side daily cap is set to **250** because auth emails go straight through SMTP and bypass our counter. Sender: a verified single address (ideally a dedicated Gmail for the project). Brevo sends mail from free-mail addresses via its own domain, so some messages may land in spam. A CMU subdomain later would fix that, and switching only touches the email adapter.
@@ -97,7 +97,7 @@ Status: **approved 2026-11-21, Phase 1 starting.** Schema: [schema-draft.sql](sc
 gather/
 ├─ .env.example
 ├─ README.md
-├─ docs/                          PLAN.md, schema-draft.sql, decisions
+├─ docs/                          PLAN.md, SYSTEM_GUIDE.md
 ├─ messages/
 │  ├─ en.json                     all UI strings (next-intl)
 │  └─ fr.json

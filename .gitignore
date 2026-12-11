@@ -38,3 +38,12 @@ deploy/production/supabase/.temp/
 
 .vercel
 .env*
+
+# local-only working notes (kept on disk, never pushed)
+AGENTS.md
+CLAUDE.md
+.claude/
+event-management-system-prompt.md
+docs/HANDOFF.md
+docs/INTERVIEW_PREP.md
+docs/schema-draft.sql
